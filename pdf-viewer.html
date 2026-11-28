@@ -6,6 +6,7 @@
 .x{width:40px;height:40px;border-radius:50%;border:1px solid #d4af37;background:#d4af37;color:#091426;font:700 1.35rem/1 Arial,sans-serif;cursor:pointer}.x:hover,.x:focus-visible{background:#fff;outline:none}
 .pg{flex:1 1 auto;overflow:auto;padding:14px 8px 40px;-webkit-overflow-scrolling:touch}
 .pg canvas{display:block;margin:0 auto 14px;max-width:100%;height:auto;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.pgw{position:relative;margin:0 auto 14px;max-width:100%}.pgw canvas{margin:0}.pgw a.lk{position:absolute;display:block;z-index:2}
 .msg{color:#dfe5ee;text-align:center;padding:40px 16px;font-size:15px;line-height:1.6}.msg a{color:#d4af37;font-weight:700}
 @media(max-width:480px){.bar span{font-size:14px}}</style></head><body>
 <div class="bar"><span id="t">PDF</span><div class="r"><a class="dl" id="dl" href="#" download>Download PDF</a><button class="x" type="button" id="x" aria-label="Close and return">&times;</button></div></div>
@@ -27,8 +28,8 @@ try{
  var doc=await lib.getDocument({url:f[1]}).promise;m.remove();
  var dpr=Math.min(window.devicePixelRatio||1,2),w=Math.min(pg.clientWidth-16,900);
  var holders=[];
- for(var i=1;i<=doc.numPages;i++){var c=document.createElement('canvas');c.dataset.p=i;c.width=w;c.height=Math.round(w*1.5);c.style.width=w+'px';c.style.maxWidth='100%';pg.appendChild(c);holders.push(c)}
- async function draw(c){if(c.dataset.done)return;c.dataset.done=1;var p=await doc.getPage(+c.dataset.p),v0=p.getViewport({scale:1}),s=(w/v0.width)*dpr,v=p.getViewport({scale:s});c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.style.aspectRatio=c.width+' / '+c.height;c.style.height='auto';await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise}
+ for(var i=1;i<=doc.numPages;i++){var c=document.createElement('canvas');c.dataset.p=i;c.width=w;c.height=Math.round(w*1.5);c.style.width=w+'px';c.style.maxWidth='100%';var wr=document.createElement('div');wr.className='pgw';wr.style.width=w+'px';wr.appendChild(c);pg.appendChild(wr);holders.push(c)}
+ async function draw(c){if(c.dataset.done)return;c.dataset.done=1;var p=await doc.getPage(+c.dataset.p),v0=p.getViewport({scale:1}),s=(w/v0.width)*dpr,v=p.getViewport({scale:s});c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.style.aspectRatio=c.width+' / '+c.height;c.style.height='auto';await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;try{var an=await p.getAnnotations(),pv=p.view,PW=pv[2]-pv[0],PH=pv[3]-pv[1];if(p.rotate)an=[];an.forEach(function(a){if(a.subtype!=='Link'||!a.url||!/^https?:/i.test(a.url))return;var l=document.createElement('a');l.className='lk';l.href=a.url;l.target='_blank';l.rel='noopener';l.setAttribute('aria-label',a.url);l.style.cssText='left:'+((a.rect[0]-pv[0])/PW*100)+'%;top:'+((pv[3]-a.rect[3])/PH*100)+'%;width:'+((a.rect[2]-a.rect[0])/PW*100)+'%;height:'+((a.rect[3]-a.rect[1])/PH*100)+'%';c.parentNode.appendChild(l)})}catch(e){console.error(e)}}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)draw(e.target)})},{root:pg,rootMargin:'800px 0px'});
  holders.forEach(function(c){io.observe(c)});
 }catch(e){console.error(e);fail()}
