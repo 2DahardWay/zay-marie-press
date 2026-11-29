@@ -128,7 +128,7 @@ main=('<main>'
  '<div class="com-zoom" id="com-zoom" role="dialog" aria-modal="true" aria-label="Enlarged covers"><button class="com-zoom-close" type="button" aria-label="Close">×</button><h3 id="com-zoom-title"></h3><div class="com-zoom-grid" id="com-zoom-grid"></div></div>'
  )
 # the old page ended its library section before </main>; reuse tail from </main>
-head=head.replace('<link href="packets.css" rel="stylesheet">','<link href="packets.css?v=20261129-hub3" rel="stylesheet">')
+head=head.replace('<link href="packets.css" rel="stylesheet">','<link href="packets.css?v=20261129-hub5" rel="stylesheet">')
 head=head.replace('<link rel="stylesheet" href="styles.css?v=20260921-4">','<link rel="stylesheet" href="styles.css?v=20260921-4">')
 # add the commentary-page scripts after the existing packet-search script reference
 scripts=('<script>(function(){var n=document.getElementById("com-jump"),h=document.querySelector(".site-header"),ix=document.querySelector(".set-index");if(!n||!h||!ix)return;function pos(){var hh=h.getBoundingClientRect().height;n.style.setProperty("--hh",hh+"px");n.classList.toggle("show",ix.getBoundingClientRect().bottom<hh);}window.addEventListener("scroll",pos,{passive:true});window.addEventListener("resize",pos);pos();})();'
