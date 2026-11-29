@@ -1,0 +1,23 @@
+"""Hero narratives, Batch 1 (Genesis through 2 Samuel). Applied by apply_hero.py; touches only the hero copy paragraphs."""
+HERO = {
+'genesis': ("Genesis moves from creation, the fall, the flood, and the scattering of the nations to Abraham and the family through whom God’s covenant promises begin to take shape.",
+ "Follow that movement without confusing the universal beginnings of Genesis 1–11 with the covenant line that begins with Abraham and leads to the family called Israel."),
+'exodus': ("Exodus follows Israel from bondage in Egypt through Passover and deliverance to Sinai, where the redeemed nation receives the Law and the pattern of the tabernacle in which the LORD will dwell among them.",
+ "See redemption, covenant, priesthood, and worship in their proper setting, along with the witness Exodus gives to Christ."),
+'leviticus': ("Leviticus answers a central question raised at Sinai: how can a holy God dwell among His covenant people? Its offerings, priesthood, Day of Atonement, laws of holiness, and appointed feasts order Israel’s worship around the presence of the LORD.",
+ "Read those ordinances within Israel’s covenant setting while seeing how Leviticus reveals the holiness of God and points forward to Christ."),
+'numbers': ("Numbers follows Israel from Sinai to the edge of the promised land, through rebellion, judgment, forty years in the wilderness, and the raising of a new generation prepared to enter the inheritance sworn to their fathers.",
+ "Follow judgment and preservation together as Israel’s unbelief brings real consequences without overturning the LORD’s promise."),
+'deuteronomy': ("Deuteronomy records Moses’ final words to Israel before the nation enters the land, rehearsing the journey from Horeb, restating the Law, and setting before the people blessing, curse, scattering, and promised restoration.",
+ "Hear that covenant address in its setting as Moses prepares Israel for life in the land and points ahead to the Prophet who would come after him."),
+'joshua': ("Moses is dead, and the Jordan lies ahead. Under Joshua, Israel crosses on dry ground, Jericho falls, the land is taken, and the tribes receive their inheritance by lot, until the nation gathers at Shechem to choose whom it will serve.",
+ "Follow the oath sworn to the fathers from the command to cross to the declaration that not one good thing the LORD promised had failed, and see the land given as the book presents it: to Israel, tribe by tribe."),
+'judges': ("Israel is in the land but only half possesses it. Again and again the people turn to other gods, fall under their enemies, cry out to the LORD, and are rescued by a deliverer He raises up, from Othniel and Deborah to Gideon and Samson, until the book ends in idolatry, violence, and civil war.",
+ "Follow that cycle as one national story, so that the closing refrain, “no king in Israel,” is heard as the book’s own question about who will rule the people rightly."),
+'ruth': ("In the days when the judges ruled, Naomi returns to Bethlehem widowed and empty, with Ruth the Moabitess beside her: “thy people shall be my people.” In the barley fields Ruth gleans, Boaz takes notice, and a near kinsman redeems the family’s inheritance, until a son is born who will become the grandfather of David.",
+ "Follow loyal love and lawful redemption through four short chapters, and see how a quiet account in Israel’s land becomes a link in the line to the king."),
+'1samuel': ("1 Samuel opens with a barren woman’s prayer and closes with the fall of Israel’s first king. Between them Samuel judges the people, the elders demand a king like the nations, Saul is anointed and then rejected, and a shepherd named David is anointed while Saul still reigns.",
+ "Beneath the whole movement runs one question: what does it mean for a people whose King is the LORD to ask for a king of their own?"),
+'2samuel': ("2 Samuel sets David on the throne, first over Judah at Hebron and then over all Israel, and through Nathan the LORD promises him a house, a kingdom, and a throne for ever. Then David takes Bathsheba, and the troubles that follow break open his own household.",
+ "The covenant promise and the flawed king stand side by side: David’s sin has devastating consequences, but the promise rests upon the LORD’s word rather than upon David’s perfection."),
+}
