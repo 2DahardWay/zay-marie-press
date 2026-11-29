@@ -44,15 +44,15 @@ GENRES=[
 assert sorted(sum([g[3] for g in GENRES],[]))==sorted(cards)
 
 FIND=[
- ('How do Israel’s program and the Body’s program run side by side?','acts'),
- ('What does Paul teach the Body about grace, justification and standing?','romans'),
- ('What is the Mystery revealed to Paul?','ephesians'),
- ('What did the Lord teach and do for Israel in his ministry?','matthew'),
- ('What do the prophets say about Israel’s judgment and restoration?','isaiah'),
- ('What does Revelation present, and to whom is it written?','revelation'),
- ('How does the Bible’s first book set out creation, covenant and promise?','genesis'),
- ('To whom is Hebrews written, and what does it say?','hebrews'),
- ('How should I read the Psalms?','psalms'),
+ ('genesis','How does Genesis move from the beginnings of humanity to the covenant family called Israel?'),
+ ('psalms','How do the Psalms express Israel’s covenant worship, suffering, hope, and expectation of the coming King?'),
+ ('isaiah','How does Isaiah move from Israel’s judgment to restoration through the promised King and suffering Servant?'),
+ ('matthew','How does Matthew present Jesus as Israel’s promised King and the fulfiller of prophecy?'),
+ ('acts','How do Israel’s kingdom witness and Paul’s Mystery ministry operate concurrently without becoming one program?'),
+ ('romans','How does Romans establish the Body of Christ in justification by faith while preserving Israel’s distinct prophetic future?'),
+ ('ephesians','How does Ephesians define the Mystery, the one Body’s heavenly calling, and the walk worthy of that calling?'),
+ ('hebrews','How does Hebrews present Christ’s better priesthood, sacrifice, and covenant within Israel’s prophetic program?'),
+ ('revelation','How does Revelation bring Israel’s prophetic program to fulfillment through judgment, Christ’s return, the kingdom, and the new creation?'),
 ]
 FAQ=[
  ('What is a Bible Book Companion?','A short, printable guide to one book of the Bible. It gives the book’s setting, narrative flow and themes, Christ in the book, the truths it carries for its own program, the truths that apply to every reader, an application grid and a teaching outline.'),
@@ -76,7 +76,7 @@ n=lambda g:len(g[3])
 
 strip=''.join('<a href="#%s"><strong>%s</strong><span>%d companions</span><em>%s · %s bundle</em></a>'%(g[0],g[1],n(g),g[2],g[4]) for g in GENRES)
 jump=''.join('<li><a href="#%s">%s</a></li>'%(g[0],g[1].replace('&','&amp;')) for g in GENRES)
-find_rows=''.join('<tr><td>%s</td><td><a href="packet-%s.html">%s Companion</a></td></tr>'%(esc(q),sl,title(sl)) for q,sl in FIND)
+find_rows=''.join('<tr><td><a href="packet-%s.html">%s</a></td><td>%s</td></tr>'%(sl,title(sl),esc(q)) for sl,q in FIND)
 faq=''.join('<details><summary>%s</summary><p>%s</p></details>'%(esc(q),esc(a)) for q,a in FAQ)
 incl=''.join('<div class="study-point"><p>%s</p></div>'%esc(t) for t in INCL)
 
@@ -117,7 +117,7 @@ main=('<main>'
  '<nav class="com-jump" id="com-jump" aria-label="Jump to a genre"><ul>'+jump+'<li><a class="price" href="#packets-bundles">Collections &amp; pricing</a></li></ul></nav>'
  '<section class="detail-section com-intro" id="start-here" style="padding:26px 0 8px"><div class="wrap"><p class="com-begin"><strong>New here?</strong> Begin with <a href="packet-acts.html">Acts</a>, where Israel’s program and the Mystery run side by side. Or go straight to the book you are reading: <a href="packet-romans.html">Romans</a> · <a href="packet-matthew.html">Matthew</a> · <a href="packet-revelation.html">Revelation</a> · <a href="packet-genesis.html">Genesis</a>.</p>'
  '<div class="packet-search"><label for="packet-search-input">Find a Bible Book Companion</label><input id="packet-search-input" type="search" placeholder="Book name or topic, e.g. thess" autocomplete="off" hidden><p class="packet-search-count" id="packet-search-count" aria-live="polite" hidden></p><p class="packet-search-none" id="packet-search-none" hidden>No Bible Book Companions match that search. Clear the box to see all 66.</p></div></div></section>'
- '<section class="detail-section com-intro" id="which-companion"><div class="wrap"><h2>Which companion should I start with?</h2><div class="com-compare-wrap"><table class="com-compare com-guide"><thead><tr><th scope="col">If your question is…</th><th scope="col">Start with</th></tr></thead><tbody>'+find_rows+'</tbody></table></div></div></section>'
+ '<section class="detail-section com-intro" id="which-companion"><div class="wrap"><h2>Which companion should I start with?</h2><div class="com-compare-wrap"><table class="com-compare com-guide"><thead><tr><th scope="col">Bible Book Companion</th><th scope="col">The specific question it answers</th></tr></thead><tbody>'+find_rows+'</tbody></table></div></div></section>'
  '<section class="detail-section soft com-intro" id="faq"><div class="wrap"><h2>Questions Before You Buy</h2><div class="com-faq">'+faq+'</div></div></section>'
  +''.join(sections)+
  '<section class="detail-section com-intro" id="every-companion"><div class="wrap"><div class="eyebrow">EVERY BIBLE BOOK COMPANION</div><h2>Every Companion Includes</h2><div class="com-includes">'+incl+'</div></div></section>'
@@ -128,7 +128,7 @@ main=('<main>'
  '<div class="com-zoom" id="com-zoom" role="dialog" aria-modal="true" aria-label="Enlarged covers"><button class="com-zoom-close" type="button" aria-label="Close">×</button><h3 id="com-zoom-title"></h3><div class="com-zoom-grid" id="com-zoom-grid"></div></div>'
  )
 # the old page ended its library section before </main>; reuse tail from </main>
-head=head.replace('<link href="packets.css" rel="stylesheet">','<link href="packets.css?v=20261129-hub5" rel="stylesheet">')
+head=head.replace('<link href="packets.css" rel="stylesheet">','<link href="packets.css?v=20261129-hub6" rel="stylesheet">')
 head=head.replace('<link rel="stylesheet" href="styles.css?v=20260921-4">','<link rel="stylesheet" href="styles.css?v=20260921-4">')
 # add the commentary-page scripts after the existing packet-search script reference
 scripts=('<script>(function(){var n=document.getElementById("com-jump"),h=document.querySelector(".site-header"),ix=document.querySelector(".set-index");if(!n||!h||!ix)return;function pos(){var hh=h.getBoundingClientRect().height;n.style.setProperty("--hh",hh+"px");n.classList.toggle("show",ix.getBoundingClientRect().bottom<hh);}window.addEventListener("scroll",pos,{passive:true});window.addEventListener("resize",pos);pos();})();'
