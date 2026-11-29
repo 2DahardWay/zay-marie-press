@@ -15,10 +15,16 @@ assert len(cards)==66,len(cards)
 bb_style=re.search(r'(<style>\.bb-wrap.*?</style>)',s,flags=re.S).group(1)
 bb_wrap=re.search(r'(<div class="bb-wrap" id="packets-bundles">.*?<p class="bb-note">.*?</p></div>)',s,flags=re.S).group(1).replace('$2.99 each below.','$2.99 each above.')
 cl_sec=re.search(r'<section class="detail-section"><div class="wrap">(<style>\.cl-wrap.*?<p class="cl-note">.*?</p></div>)</div></section>',s,flags=re.S).group(1)
-compare=re.search(r'(<table class="packet-compare">.*?</table>)',s,flags=re.S).group(1)
+compare=('<table class="packet-compare"><thead><tr><th>Piece</th><th>What it does</th><th>Length and price</th></tr></thead><tbody>'
+ '<tr><td><a href="bible-book-summaries.html">Bible Book Summary</a></td><td>A free overview of an entire biblical book: its setting, structure, themes, and key passages.</td><td>Free</td></tr>'
+ '<tr><td>Bible Book Companion</td><td>A structured guide to the doctrinal architecture of one biblical book: its Program‑Specific and Universal Truths, its place in the Prophecy–Mystery storyline, and charts and a teaching outline.</td><td>6–8 pages · $2.99</td></tr>'
+ '<tr><td><a href="digital-studies.html">Digital Study</a></td><td>A focused investigation of one biblical question, doctrine, passage, or interpretive issue, followed carefully through the text.</td><td>About 16 pages · $5.99</td></tr>'
+ '<tr><td><a href="commentary.html">Commentary</a></td><td>An extended doctrinal argument tested across the whole of Scripture.</td><td>50–66 pages · $14.99</td></tr>'
+ '</tbody></table>')
 hero=re.search(r'<section class="detail-hero">.*?</section>',s,flags=re.S).group(0)
 copy=re.findall(r'<p class="detail-copy">.*?</p>',hero,flags=re.S)
 sub=re.search(r'<p class="detail-subtitle">.*?</p>',hero).group(0)
+copy[0]='<p class="detail-copy">A Bible Book Companion helps you understand one book of Scripture as a whole: its setting, structure, major themes, presentation of Christ, program placement, application, and teaching flow. Each is a concise, printable doctrinal guide for personal study, reference, or teaching. It identifies the book’s Program‑Specific Truth (Israel’s Prophecy Program or the Body of Christ’s Mystery Program) and its Universal Truth, keeping the book in its proper program so you can read it clearly, without blending Israel’s covenants with the Mystery revealed to Paul.</p>'
 head=s[:s.index('<main>')]
 tail=s[s.index('</main>'):]
 
@@ -44,31 +50,28 @@ GENRES=[
 assert sorted(sum([g[3] for g in GENRES],[]))==sorted(cards)
 
 FIND=[
- ('genesis','How does Genesis move from the beginnings of humanity to the covenant family called Israel?'),
- ('psalms','How do the Psalms express Israel’s covenant worship, suffering, hope, and expectation of the coming King?'),
- ('isaiah','How does Isaiah move from Israel’s judgment to restoration through the promised King and suffering Servant?'),
+ ('acts','How do Israel’s Prophecy Program and the Body of Christ’s Mystery Program operate concurrently in Acts?'),
+ ('romans','How does Romans establish justification by faith for the Body of Christ while preserving Israel’s distinct prophetic future?'),
+ ('ephesians','How does Ephesians reveal the Mystery, the one Body, and its heavenly calling?'),
  ('matthew','How does Matthew present Jesus as Israel’s promised King and the fulfiller of prophecy?'),
- ('acts','How do Israel’s kingdom witness and Paul’s Mystery ministry operate concurrently without becoming one program?'),
- ('romans','How does Romans establish the Body of Christ in justification by faith while preserving Israel’s distinct prophetic future?'),
- ('ephesians','How does Ephesians define the Mystery, the one Body’s heavenly calling, and the walk worthy of that calling?'),
+ ('isaiah','How does Isaiah move from Israel’s judgment to restoration through the promised King and suffering Servant?'),
+ ('genesis','How does Genesis move from humanity’s beginnings to God’s covenant line through Abraham and Israel?'),
  ('hebrews','How does Hebrews present Christ’s better priesthood, sacrifice, and covenant within Israel’s prophetic program?'),
+ ('psalms','How do the Psalms express Israel’s covenant worship, suffering, hope, and expectation of the coming King?'),
  ('revelation','How does Revelation bring Israel’s prophetic program to fulfillment through judgment, Christ’s return, the kingdom, and the new creation?'),
 ]
 FAQ=[
- ('What is a Bible Book Companion?','A short, printable guide to one book of the Bible. It gives the book’s setting, narrative flow and themes, Christ in the book, the truths it carries for its own program, the truths that apply to every reader, an application grid and a teaching outline.'),
- ('How is it different from a Bible Book Summary or a Digital Study?','A Bible Book Summary is a free overview of the whole book. A Companion works through the book’s doctrinal core in 6–8 pages. A Digital Study follows one question or passage in about 16 pages.'),
- ('Do I need a Summary or a Digital Study first?','No. Each Companion stands on its own. The Summaries and Digital Studies are there when you want a wider overview or a closer look at one passage.'),
- ('How long is a Companion, and what does it cost?','Each Companion runs 6–8 pages with its cover and is $2.99. Collections by genre, by testament, or for all 66 books cost less than buying one at a time.'),
- ('What format are they, and who may use them?','Each Companion is a digital PDF, licensed for the personal use of the purchaser. Scripture is quoted from the King James Version.'),
- ('How do I buy?','Choose a Companion or a collection and use its Add to Cart or Buy button. Checkout and the PDF download are handled securely by Payhip.'),
+ ('What is a Bible Book Companion?','A short, printable guide to one book of the Bible. It gives you the book’s setting, narrative flow and major themes, shows how Christ is presented, identifies its place in the Prophecy or Mystery Program, and provides an application grid and teaching outline.'),
+ ('How is it different from a Bible Book Summary or a Digital Study?','A Bible Book Summary gives you a free overview of the whole book. A Bible Book Companion guides you through the book’s doctrinal structure in 6–8 pages. A Digital Study examines one biblical question, doctrine, passage, or interpretive issue in greater depth.'),
+ ('Do I need a Summary or a Digital Study first?','No. Each Companion stands on its own. Use a Bible Book Summary when you want a broader overview, or a Digital Study when you want to investigate a particular question, doctrine, passage, or interpretive issue more closely.'),
+ ('How long is a Companion, and what does it cost?','Each Companion runs 6–8 pages, including its cover, and costs $2.99. Collections by genre, Testament, or all 66 books offer a lower per-book cost than purchasing Companions individually.'),
+ ('What format are the Companions, and how are they licensed?','Each Companion is a downloadable PDF licensed for the purchaser’s personal use. Scripture quotations are from the King James Version.'),
+ ('How do I purchase a Companion or collection?','Choose the Companion or collection you want and select Add to Cart or Buy. Checkout and delivery of the PDF are handled securely through Payhip.'),
 ]
 INCL=[
- 'An eleven-section guide to one book, from its setting to a teaching outline',
- 'A Truths Table marking what belongs to Israel’s program or to the Body of Christ',
- 'A Universal Truths Table of what applies to every reader',
- 'The book’s place in the Prophecy–Mystery storyline',
- 'A program-safe application grid and a teaching outline',
- 'Digital PDF format, 6–8 pages, with King James Version quotations',
+ ('Book orientation','Setting, structure, narrative flow, and major themes.'),
+ ('Doctrinal placement','Christ in the book and its relationship to the Prophecy or Mystery Program, with tables of its Program-Specific and Universal Truths.'),
+ ('Teaching tools','An application grid and teaching outline for continued study.'),
 ]
 
 def esc(t): return html.escape(t,quote=False)
@@ -76,9 +79,9 @@ n=lambda g:len(g[3])
 
 strip=''.join('<a href="#%s"><strong>%s</strong><span>%d companions</span><em>%s · %s bundle</em></a>'%(g[0],g[1],n(g),g[2],g[4]) for g in GENRES)
 jump=''.join('<li><a href="#%s">%s</a></li>'%(g[0],g[1].replace('&','&amp;')) for g in GENRES)
-find_rows=''.join('<tr><td>%s</td><td><a href="packet-%s.html">%s</a></td></tr>'%(esc(q),sl,title(sl)) for sl,q in FIND)
+find_rows=''.join('<tr><td>%s</td><td><a href="packet-%s.html">%s Companion</a></td></tr>'%(esc(q),sl,title(sl)) for sl,q in FIND)
 faq=''.join('<details><summary>%s</summary><p>%s</p></details>'%(esc(q),esc(a)) for q,a in FAQ)
-incl=''.join('<div class="study-point"><p>%s</p></div>'%esc(t) for t in INCL)
+incl=''.join('<div class="study-point"><h3>%s</h3><p>%s</p></div>'%(esc(h),esc(x)) for h,x in INCL)
 
 
 OT=GENRES[0][3]+[x for x in GENRES[1][3] if x!='acts']+GENRES[2][3]+[x for x in GENRES[3][3] if x!='revelation']
@@ -117,18 +120,18 @@ main=('<main>'
  '<nav class="com-jump" id="com-jump" aria-label="Jump to a genre"><ul>'+jump+'<li><a class="price" href="#packets-bundles">Collections &amp; pricing</a></li></ul></nav>'
  '<section class="detail-section com-intro" id="start-here" style="padding:26px 0 8px"><div class="wrap"><p class="com-begin"><strong>New here?</strong> Begin with <a href="packet-acts.html">Acts</a>, where Israel’s program and the Mystery run side by side. Or go straight to the book you are reading: <a href="packet-romans.html">Romans</a> · <a href="packet-matthew.html">Matthew</a> · <a href="packet-revelation.html">Revelation</a> · <a href="packet-genesis.html">Genesis</a>.</p>'
  '<div class="packet-search"><label for="packet-search-input">Find a Bible Book Companion</label><input id="packet-search-input" type="search" placeholder="Book name or topic, e.g. thess" autocomplete="off" hidden><p class="packet-search-count" id="packet-search-count" aria-live="polite" hidden></p><p class="packet-search-none" id="packet-search-none" hidden>No Bible Book Companions match that search. Clear the box to see all 66.</p></div></div></section>'
- '<section class="detail-section com-intro" id="which-companion"><div class="wrap"><h2>Which companion should I start with?</h2><div class="com-compare-wrap"><table class="com-compare com-guide"><thead><tr><th scope="col">The specific question it answers</th><th scope="col">Bible Book Companion</th></tr></thead><tbody>'+find_rows+'</tbody></table></div></div></section>'
- '<section class="detail-section soft com-intro" id="faq"><div class="wrap"><h2>Questions Before You Buy</h2><div class="com-faq">'+faq+'</div></div></section>'
+ '<section class="detail-section com-intro" id="which-companion"><div class="wrap"><h2>Which companion should I start with?</h2><div class="com-compare-wrap"><table class="com-compare com-guide"><thead><tr><th scope="col">If your question is…</th><th scope="col">Start with</th></tr></thead><tbody>'+find_rows+'</tbody></table></div></div></section>'
  +''.join(sections)+
  '<section class="detail-section com-intro" id="every-companion"><div class="wrap"><div class="eyebrow">EVERY BIBLE BOOK COMPANION</div><h2>Every Companion Includes</h2><div class="com-includes">'+incl+'</div></div></section>'
- '<section class="detail-section soft com-intro" id="pieces-fit"><div class="wrap"><div class="eyebrow">SUMMARY, COMPANION, STUDY</div><h2>How the Pieces Fit</h2><p class="lead">Each resource serves a different part of your study. Choose according to what you need.</p>'+compare+'</div></section>'
- '<section class="detail-section com-intro" id="who-for"><div class="wrap"><h2>Who These Companions Are For</h2><p class="com-who">Readers who want to study one book of the Bible at a time with its audience and program kept clear; teachers preparing a lesson or a class; and anyone who has found the distinctions in the Digital Studies helpful and wants them applied book by book.</p></div></section>'
+ '<section class="detail-section soft com-intro" id="pieces-fit"><div class="wrap"><div class="eyebrow">SUMMARY, COMPANION, STUDY, COMMENTARY</div><h2>How the Pieces Fit</h2><p class="lead">Each resource serves a different part of your study. Choose according to what you need.</p>'+compare+'</div></section>'
+ '<section class="detail-section com-intro" id="who-for"><div class="wrap"><h2>Who These Companions Are For</h2><p class="com-who">These Companions are for readers who want to:</p><ul class="com-who-list"><li>understand a biblical book as a whole;</li><li>see its place within Scripture’s larger structure;</li><li>distinguish Prophecy from Mystery where applicable;</li><li>prepare to teach or discuss the book;</li><li>keep a concise reference beside the biblical text.</li></ul></div></section>'
+ '<section class="detail-section soft com-intro" id="faq"><div class="wrap"><h2>Questions Before You Buy</h2><div class="com-faq">'+faq+'</div></div></section>'
  '<section class="com-bundles" id="packets-bundles" aria-labelledby="com-bundles-h"><div class="wrap">'+bundle_html+'<div class="cl-sec">'+cl_sec+'</div>'
  '<a class="back-link" href="bible-book-summaries.html">← Back to Bible Book Summaries</a><br><p class="com-totop"><a href="#companions-top">↑ Back to the top</a></p></div></section>'
  '<div class="com-zoom" id="com-zoom" role="dialog" aria-modal="true" aria-label="Enlarged covers"><button class="com-zoom-close" type="button" aria-label="Close">×</button><h3 id="com-zoom-title"></h3><div class="com-zoom-grid" id="com-zoom-grid"></div></div>'
  )
 # the old page ended its library section before </main>; reuse tail from </main>
-head=head.replace('<link href="packets.css" rel="stylesheet">','<link href="packets.css?v=20261129-hub7" rel="stylesheet">')
+head=head.replace('<link href="packets.css" rel="stylesheet">','<link href="packets.css?v=20261129-hub9" rel="stylesheet">')
 head=head.replace('<link rel="stylesheet" href="styles.css?v=20260921-4">','<link rel="stylesheet" href="styles.css?v=20260921-4">')
 # add the commentary-page scripts after the existing packet-search script reference
 scripts=('<script>(function(){var n=document.getElementById("com-jump"),h=document.querySelector(".site-header"),ix=document.querySelector(".set-index");if(!n||!h||!ix)return;function pos(){var hh=h.getBoundingClientRect().height;n.style.setProperty("--hh",hh+"px");n.classList.toggle("show",ix.getBoundingClientRect().bottom<hh);}window.addEventListener("scroll",pos,{passive:true});window.addEventListener("resize",pos);pos();})();'

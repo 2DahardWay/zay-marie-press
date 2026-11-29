@@ -177,3 +177,6 @@ html{scroll-padding-top:215px}@media(max-width:900px){html{scroll-padding-top:17
 .com-bundle-grid article a.com-bundle-link[href*="cart_links"],.com-bundle-grid article .zmp-cart-btn{box-sizing:border-box;width:260px;max-width:100%;text-align:center;align-self:flex-start}
 .com-guide td:last-child{width:22%;white-space:nowrap}
 @media(max-width:640px){.com-guide td:last-child{width:auto;white-space:normal}}
+.com-includes .study-point h3{margin:0 0 6px;font:700 .78rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#176b3a}.com-includes .study-point p{font-weight:400;color:#252525}
+.com-who-list{max-width:760px;margin:0 0 14px;padding-left:22px;line-height:1.65}
+.com-guide td:last-child{width:26%}
