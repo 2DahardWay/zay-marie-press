@@ -80,6 +80,31 @@ find_rows=''.join('<tr><td>%s</td><td><a href="packet-%s.html">%s Companion</a><
 faq=''.join('<details><summary>%s</summary><p>%s</p></details>'%(esc(q),esc(a)) for q,a in FAQ)
 incl=''.join('<div class="study-point"><p>%s</p></div>'%esc(t) for t in INCL)
 
+
+OT=GENRES[0][3]+[x for x in GENRES[1][3] if x!='acts']+GENRES[2][3]+[x for x in GENRES[3][3] if x!='revelation']
+NT=GENRES[4][3]+['acts']+GENRES[5][3]+GENRES[6][3]+['revelation']
+ALL=OT+NT
+assert len(OT)==39 and len(NT)==27 and sorted(ALL)==sorted(cards)
+BUNDLES=[ # key, name, books, price, individually, save, payhip bundle id, product (cart) id, browse anchor, browse label
+ ('old-testament','Old Testament',OT,'$74.99','$116.61','$41.62','VJebN','6vmBe','law','Browse the Old Testament companions →'),
+ ('new-testament','New Testament',NT,'$49.99','$80.73','$30.74','c0fk2','QAh32','gospels','Browse the New Testament companions →'),
+]
+for g in GENRES:
+    ids={'law':('hT2tj','p463N'),'history':('6YH5S','AeCZG'),'wisdom':('u80ws','6kiSC'),'prophets':('7ciJM','4WB9g'),'gospels':('b8Tc4','9ojI0'),'pauline':('nuSPv','IMnJ3'),'general':('VoZTD','TMCwK')}[g[0]]
+    ind='$%.2f'%(len(g[3])*2.99); sv='$%.2f'%(len(g[3])*2.99-float(g[4][1:]))
+    BUNDLES.append((g[0],g[1],g[3],g[4],ind,sv,ids[0],ids[1],g[0],'Browse the %s companions →'%g[1]))
+def sample(books,k=5):
+    if len(books)<=k: return books
+    return [books[round(i*(len(books)-1)/(k-1))] for i in range(k)]
+def cstrip(books):
+    return '<div class="com-covers" aria-hidden="true">'+''.join('<picture><source srcset="assets/companion-%s-cover-thumb.webp" type="image/webp"><img src="assets/companion-%s-cover-thumb.jpg" alt="" loading="lazy" decoding="async" width="240" height="360"></picture>'%(b,b) for b in sample(books))+'</div>'
+arts=[]
+for key,name,books,price,ind,sv,pid,cid,anchor,blabel in BUNDLES:
+    data='|'.join('%s:%s'%(b,title(b)) for b in books)
+    inc=''.join('<li><a href="packet-%s.html">%s</a></li>'%(b,esc(title(b))) for b in books)
+    arts.append('<article class="bb-tile" id="bundle-%s" data-cart="%s" data-books="%s"><h3>%s</h3>%s<p>%d companions · 6–8 pages each</p><p><strong>%s</strong> <span>individually %s · save %s</span></p><details class="com-bundle-includes"><summary>What’s included</summary><ol>%s</ol></details><a class="com-bundle-link" href="#%s">%s</a><a class="com-bundle-link" style="display:inline-block;margin-top:10px;background:#176b3a;color:#fff;padding:11px 18px;text-decoration:none;font-weight:700" href="https://shop.zaymariepress.com/order?s=1&amp;cart_links%%5B%%5D=%s&amp;qty%%5B%s%%5D=1" target="_blank" rel="noopener">Buy the %s bundle</a></article>'%(key,cid,esc(data).replace('"','&quot;'),esc(name) if key!='complete' else 'Complete Set: all 66 companions',cstrip(books),len(books),price,ind,sv,inc,anchor,esc(blabel),pid,pid,esc(name) if key!='complete' else 'Complete Set'))
+bundle_html='<p class="com-pill">Pricing &amp; bundles</p><h2 id="com-bundles-h">Read one genre or collect the complete set</h2><p>Each bundle contains all the companions in its genre or testament. Every companion is $2.99 on its own.</p><div class="com-bundle-grid">'+''.join(arts)+'</div><p class="bb-note" style="margin:0 0 30px">Genres follow the Bible Book Summaries: Acts is counted with History, and Revelation with the Prophets.</p>'
+
 sections=[]
 for i,g in enumerate(GENRES):
     cls='set-series'+(' alt' if i%2 else '')
@@ -98,15 +123,17 @@ main=('<main>'
  '<section class="detail-section com-intro" id="every-companion"><div class="wrap"><div class="eyebrow">EVERY BIBLE BOOK COMPANION</div><h2>Every Companion Includes</h2><div class="com-includes">'+incl+'</div></div></section>'
  '<section class="detail-section soft com-intro" id="pieces-fit"><div class="wrap"><div class="eyebrow">SUMMARY, COMPANION, STUDY</div><h2>How the Pieces Fit</h2><p class="lead">Each resource serves a different part of your study. Choose according to what you need.</p>'+compare+'</div></section>'
  '<section class="detail-section com-intro" id="who-for"><div class="wrap"><h2>Who These Companions Are For</h2><p class="com-who">Readers who want to study one book of the Bible at a time with its audience and program kept clear; teachers preparing a lesson or a class; and anyone who has found the distinctions in the Digital Studies helpful and wants them applied book by book.</p></div></section>'
- '<section class="com-bundles" id="companion-collections"><div class="wrap">'+bb_style+bb_wrap+'<div class="cl-sec">'+cl_sec+'</div>'
+ '<section class="com-bundles" id="packets-bundles" aria-labelledby="com-bundles-h"><div class="wrap">'+bundle_html+'<div class="cl-sec">'+cl_sec+'</div>'
  '<a class="back-link" href="bible-book-summaries.html">← Back to Bible Book Summaries</a><br><p class="com-totop"><a href="#companions-top">↑ Back to the top</a></p></div></section>'
+ '<div class="com-zoom" id="com-zoom" role="dialog" aria-modal="true" aria-label="Enlarged covers"><button class="com-zoom-close" type="button" aria-label="Close">×</button><h3 id="com-zoom-title"></h3><div class="com-zoom-grid" id="com-zoom-grid"></div></div>'
  )
 # the old page ended its library section before </main>; reuse tail from </main>
-head=head.replace('<link href="packets.css" rel="stylesheet">','<link href="packets.css?v=20261129-hub1" rel="stylesheet">')
+head=head.replace('<link href="packets.css" rel="stylesheet">','<link href="packets.css?v=20261129-hub3" rel="stylesheet">')
 head=head.replace('<link rel="stylesheet" href="styles.css?v=20260921-4">','<link rel="stylesheet" href="styles.css?v=20260921-4">')
 # add the commentary-page scripts after the existing packet-search script reference
 scripts=('<script>(function(){var n=document.getElementById("com-jump"),h=document.querySelector(".site-header"),ix=document.querySelector(".set-index");if(!n||!h||!ix)return;function pos(){var hh=h.getBoundingClientRect().height;n.style.setProperty("--hh",hh+"px");n.classList.toggle("show",ix.getBoundingClientRect().bottom<hh);}window.addEventListener("scroll",pos,{passive:true});window.addEventListener("resize",pos);pos();})();'
  '(function(){var n=document.getElementById("com-jump");if(!n)return;var links=[].slice.call(n.querySelectorAll("a[href^=\\"#\\"]")),ul=n.querySelector("ul"),lock=0,cur=null;function secs(){return links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1));});}function mark(a){if(a===cur)return;cur=a;links.forEach(function(l){var on=l===a;l.classList.toggle("active",on);if(on)l.setAttribute("aria-current","true");else l.removeAttribute("aria-current");});if(a&&ul&&ul.scrollWidth>ul.clientWidth){ul.scrollLeft=Math.max(0,a.offsetLeft-24);}}function spy(){if(Date.now()<lock)return;var sp=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||170,line=sp+12,s=secs(),best=null;for(var i=0;i<s.length;i++){if(s[i]&&s[i].getBoundingClientRect().top-(parseFloat(getComputedStyle(s[i]).scrollMarginTop)||0)<=line)best=links[i];}mark(best);}links.forEach(function(a){a.addEventListener("click",function(){lock=Date.now()+900;mark(a);setTimeout(spy,950);});});window.addEventListener("scroll",spy,{passive:true});window.addEventListener("resize",spy);spy();})();</script>')
+scripts+=open('/home/claude/zay-marie-press/build-tools/companions-hub/zoom.js').read()
 tail=tail.replace('</body>',scripts+'</body>',1) if '</body>' in tail else tail+scripts
 open('doctrinal-packets.html','w').write(head+main+tail)
 print('ok',len(head+main+tail))
