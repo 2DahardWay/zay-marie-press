@@ -1,5 +1,12 @@
 """Convert a packet-<slug>.html page to the Bible Book Companion format.
-Usage: python3 convert_page.py <slug> <book name> <pdf> <cover.png> ; run from repo root."""
+Usage: python3 convert_page.py <slug> <book name> <pdf> <cover.png> ; run from repo root.
+
+LEGACY SCRIPT. It must not author Bible Book Companion metadata descriptions (meta description, og:description,
+twitter:description). Those three fields are controlled only through metadata_control.json and applied by
+apply_metadata.py (Master Standard v1.183, Companion Standard v1.25). Its former description f-string and
+description re.sub were removed in v1.183; the rest of the conversion is unchanged. It also still resets the
+subtitle from the PDF builder source, which the subtitle control (subtitle_control.json, apply_subtitle.py)
+governs, so do not re-run it against a finished page."""
 import re,sys,subprocess,glob,shutil,tempfile
 from PIL import Image
 slug,name,pdf,coverpng=sys.argv[1:5]
@@ -16,8 +23,7 @@ mod={}; exec(open(f'build-tools/packets/content_{("1chr" if slug=="1-chronicles"
 sub=mod['SUBTITLE']
 old=re.search(r'detail-subtitle">([^<]*)',s).group(1)
 s=s.replace(old,sub)
-desc=f'A {n}-page printable Bible Book Companion on {name}: book overview, narrative flow, program-specific and universal truths tables, an application grid, and a teaching outline. Preview page 1.'
-s=re.sub(r'A \d-page printable Bible Book Companion on [^"]*?Preview the packet\.',desc,s)
+# (metadata description authoring removed: see header; descriptions come from metadata_control.json via apply_metadata.py)
 s=re.sub(r'Digital PDF · \d+ Pages',f'Digital PDF · {n} Pages',s)
 s=re.sub(r'\d-page digital PDF',f'{n}-page digital PDF',s)
 s=re.sub(r'takes the next step and interprets\. It selects the passages that carry the book’s doctrine, reads them in the King James Version, and sets them in a structure you can teach from\.','takes the next step and interprets. It reads the book’s doctrine in the King James Version and sets it in a structure you can teach from.',s)
