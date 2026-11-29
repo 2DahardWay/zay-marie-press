@@ -76,7 +76,7 @@ n=lambda g:len(g[3])
 
 strip=''.join('<a href="#%s"><strong>%s</strong><span>%d companions</span><em>%s · %s bundle</em></a>'%(g[0],g[1],n(g),g[2],g[4]) for g in GENRES)
 jump=''.join('<li><a href="#%s">%s</a></li>'%(g[0],g[1].replace('&','&amp;')) for g in GENRES)
-find_rows=''.join('<tr><td><a href="packet-%s.html">%s</a></td><td>%s</td></tr>'%(sl,title(sl),esc(q)) for sl,q in FIND)
+find_rows=''.join('<tr><td>%s</td><td><a href="packet-%s.html">%s</a></td></tr>'%(esc(q),sl,title(sl)) for sl,q in FIND)
 faq=''.join('<details><summary>%s</summary><p>%s</p></details>'%(esc(q),esc(a)) for q,a in FAQ)
 incl=''.join('<div class="study-point"><p>%s</p></div>'%esc(t) for t in INCL)
 
@@ -117,7 +117,7 @@ main=('<main>'
  '<nav class="com-jump" id="com-jump" aria-label="Jump to a genre"><ul>'+jump+'<li><a class="price" href="#packets-bundles">Collections &amp; pricing</a></li></ul></nav>'
  '<section class="detail-section com-intro" id="start-here" style="padding:26px 0 8px"><div class="wrap"><p class="com-begin"><strong>New here?</strong> Begin with <a href="packet-acts.html">Acts</a>, where Israel’s program and the Mystery run side by side. Or go straight to the book you are reading: <a href="packet-romans.html">Romans</a> · <a href="packet-matthew.html">Matthew</a> · <a href="packet-revelation.html">Revelation</a> · <a href="packet-genesis.html">Genesis</a>.</p>'
  '<div class="packet-search"><label for="packet-search-input">Find a Bible Book Companion</label><input id="packet-search-input" type="search" placeholder="Book name or topic, e.g. thess" autocomplete="off" hidden><p class="packet-search-count" id="packet-search-count" aria-live="polite" hidden></p><p class="packet-search-none" id="packet-search-none" hidden>No Bible Book Companions match that search. Clear the box to see all 66.</p></div></div></section>'
- '<section class="detail-section com-intro" id="which-companion"><div class="wrap"><h2>Which companion should I start with?</h2><div class="com-compare-wrap"><table class="com-compare com-guide"><thead><tr><th scope="col">Bible Book Companion</th><th scope="col">The specific question it answers</th></tr></thead><tbody>'+find_rows+'</tbody></table></div></div></section>'
+ '<section class="detail-section com-intro" id="which-companion"><div class="wrap"><h2>Which companion should I start with?</h2><div class="com-compare-wrap"><table class="com-compare com-guide"><thead><tr><th scope="col">The specific question it answers</th><th scope="col">Bible Book Companion</th></tr></thead><tbody>'+find_rows+'</tbody></table></div></div></section>'
  '<section class="detail-section soft com-intro" id="faq"><div class="wrap"><h2>Questions Before You Buy</h2><div class="com-faq">'+faq+'</div></div></section>'
  +''.join(sections)+
  '<section class="detail-section com-intro" id="every-companion"><div class="wrap"><div class="eyebrow">EVERY BIBLE BOOK COMPANION</div><h2>Every Companion Includes</h2><div class="com-includes">'+incl+'</div></div></section>'
@@ -128,7 +128,7 @@ main=('<main>'
  '<div class="com-zoom" id="com-zoom" role="dialog" aria-modal="true" aria-label="Enlarged covers"><button class="com-zoom-close" type="button" aria-label="Close">×</button><h3 id="com-zoom-title"></h3><div class="com-zoom-grid" id="com-zoom-grid"></div></div>'
  )
 # the old page ended its library section before </main>; reuse tail from </main>
-head=head.replace('<link href="packets.css" rel="stylesheet">','<link href="packets.css?v=20261129-hub6" rel="stylesheet">')
+head=head.replace('<link href="packets.css" rel="stylesheet">','<link href="packets.css?v=20261129-hub7" rel="stylesheet">')
 head=head.replace('<link rel="stylesheet" href="styles.css?v=20260921-4">','<link rel="stylesheet" href="styles.css?v=20260921-4">')
 # add the commentary-page scripts after the existing packet-search script reference
 scripts=('<script>(function(){var n=document.getElementById("com-jump"),h=document.querySelector(".site-header"),ix=document.querySelector(".set-index");if(!n||!h||!ix)return;function pos(){var hh=h.getBoundingClientRect().height;n.style.setProperty("--hh",hh+"px");n.classList.toggle("show",ix.getBoundingClientRect().bottom<hh);}window.addEventListener("scroll",pos,{passive:true});window.addEventListener("resize",pos);pos();})();'
