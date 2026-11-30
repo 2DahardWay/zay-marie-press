@@ -29,7 +29,7 @@ LOCKED = {  # slug -> approved final wording (editorial rulings, Phase 2A)
     'obadiah': "Edom Brought Down and the Kingdom the LORD’s",
     'mark': "The Son of God and the Gospel of the Kingdom",
     'acts': "The Kingdom Witness, the Calling of Paul, and the Overlap of Two Programs",
-    'romans': "Righteousness by Faith, Life in the Spirit, and the Walk of the Body",
+    'romans': "The Gospel of Grace, Righteousness by Faith, and the Architecture of the Body of Christ",
     '2-thessalonians': "Steadfast Under Pressure, and the Day of Christ Set in Order",
     '1-timothy': "Sound Doctrine, Order in the Church, and the Good Fight",
     '1-peter': "A Holy Walk and Glory After Suffering",
