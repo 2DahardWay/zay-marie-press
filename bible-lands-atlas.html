@@ -90,7 +90,7 @@ ul.silent{margin:0;padding-left:20px}ul.silent li{margin:6px 0}
 <section id="pick"><div class="wrap"><h2 class="section-title">Choose a Map</h2><p class="section-sub">Four groups, seven maps. Each map keeps its own stops, views and timeline.</p><div id="maps" class="mapgroups"></div></div></section>
 <section id="map"><div class="wrap"><h2 class="section-title" id="mtitle"></h2><p class="section-sub" id="msub"></p><div class="tl" id="tl"></div>
 <div class="ctl" id="phases"></div><div class="ctl" id="nowctl"></div>
-<div class="layout"><div class="mapcol"><div class="mapbox"><div class="views" id="views"></div><svg id="svg" role="img" aria-label="Map"></svg><div class="maplegend"><b>Numbers</b> are the order of the stops; a place visited more than once shows the first number and a count. <b>Solid line</b>: between places the text names. <b>Dashed line</b>: a leg that ends at a place the map has placed. Lines show order, not roads.</div></div></div>
+<div class="layout"><div class="mapcol"><div class="mapbox"><div class="views" id="views"></div><svg id="svg" role="img" aria-label="Map"></svg><div class="maplegend"><b>Numbers</b> are the order of the stops; a place visited more than once shows the first number and a count. <b>Solid line</b>: between places the text names. <b>Dashed line</b>: a leg that ends at a place the map has placed. Lines show order, not roads. Where places lie close together, a marker is moved aside and a small dot with a thin line shows the true spot.</div></div></div>
 <div class="panelcol"><div class="panel" id="panel" tabindex="-1"></div></div></div></div></section>
 <section id="route"><div class="wrap"><h2 class="section-title">The Stops in Order</h2><p class="section-sub" id="rsub"></p><div class="list" id="seq"></div></div></section>
 <section id="limits"><div class="wrap"><h2 class="section-title">What the Map Does Not Claim</h2><p class="section-sub">Where Scripture gives no date, no site or no single order, the map says so instead of filling it in.</p><div class="nc"><ul id="nc"></ul></div></div></section>
@@ -121,12 +121,16 @@ function panel(){var el=document.getElementById('panel');
  el.innerHTML=h}
 function svgEl(n,a,t){var x=document.createElementNS(NS,n);for(var k in a)x.setAttribute(k,a[k]);if(t!=null)x.textContent=t;return x}
 function visible(s){return !hidden[s.ph]}
+function dsp(t){var p=PL[t.pk];return {x:p.px,y:p.py,loc:t.loc,ph:t.ph,pk:t.pk}}
 function foc(c){return !cur||cur.ph===c.ph}
 var placed,VB;
+function spread(s){var a=PLK.map(function(k){var p=PL[k];p.px=p.x;p.py=p.y;return p}).filter(function(p){return inView(view,p.x,p.y)&&PL[p.k].stops.some(visible)}),D0=33*s;
+ for(var it=0;it<80;it++){var mv=false;for(var i=0;i<a.length;i++)for(var j=i+1;j<a.length;j++){var p=a[i],q=a[j],dx=q.px-p.px,dy=q.py-p.py,d=Math.sqrt(dx*dx+dy*dy);
+  if(d<D0){if(d<0.01){dx=Math.cos(i+j);dy=Math.sin(i+j);d=1}var f=(D0-d)/2/d;p.px-=dx*f;p.py-=dy*f;q.px+=dx*f;q.py+=dy*f;mv=true}}if(!mv)break}}
 function free(r){if(r[0]<VB[0]+2||r[2]>VB[0]+VB[2]-2||r[1]<VB[1]||r[3]>VB[1]+VB[3])return false;for(var i=0;i<placed.length;i++){var q=placed[i];if(r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])return false}return true}
 function draw(){placed=[];VB=VW(view);var G=M.geo;
  var svg=document.getElementById('svg'),b=VB;svg.setAttribute('viewBox',b.join(' '));svg.setAttribute('aria-label','Map: '+M.title);
- var cw=svg.clientWidth||440,s=b[2]/cw;svg.innerHTML='';
+ var cw=svg.clientWidth||440,s=b[2]/cw;svg.innerHTML='';spread(s);
  svg.appendChild(svgEl('rect',{x:0,y:0,width:PR.W,height:PR.H,fill:'#0e2a4a'}));
  svg.appendChild(svgEl('path',{d:G.land,fill:'#22395a','fill-rule':'evenodd',stroke:'#3a5780','stroke-width':1.2*s}));
  if(G.lakes)svg.appendChild(svgEl('path',{d:G.lakes,fill:'#0e2a4a',stroke:'#3a5780','stroke-width':1*s}));
@@ -136,7 +140,7 @@ function draw(){placed=[];VB=VW(view);var G=M.geo;
  var anc={};(D.labels[M.id]||[]).forEach(function(l){anc[l[0].toUpperCase()]=1});
  if(nowOn)(G.countries||[]).forEach(function(c){if(anc[c.name.toUpperCase()])return;if(c.x<VB[0]||c.x>VB[0]+VB[2]||c.y<VB[1]||c.y>VB[1]+VB[3])return;lab(c.name.toUpperCase(),c.x,c.y,(M.id==='lands'?15:12),'#5fc4c4',true)});
  if(M.legs!==false){var seen={},legs=[];
-  for(var i=1;i<ST.length;i++){var a=ST[i-1],c=ST[i];if(a.pk===c.pk||hidden[c.ph])continue;var pk=[a.pk,c.pk].sort().join('|');seen[pk]=(seen[pk]||0);var k=seen[pk]++;legs.push([a,c,k])}
+  for(var i=1;i<ST.length;i++){var a=ST[i-1],c=ST[i];if(a.pk===c.pk||hidden[c.ph])continue;a=dsp(a);c=dsp(c);a.pk=ST[i-1].pk;c.pk=ST[i].pk;var pk=[a.pk,c.pk].sort().join('|');seen[pk]=(seen[pk]||0);var k=seen[pk]++;legs.push([a,c,k])}
   legs.forEach(function(l){var a=l[0],c=l[1],k=l[2],dx=c.x-a.x,dy=c.y-a.y,L=Math.sqrt(dx*dx+dy*dy);if(L<0.5)return;
    var off=(k===0?0:(k%2?1:-1)*Math.ceil(k/2)*4.5*s),nx=-dy/L*off,ny=dx/L*off,mx=(a.x+c.x)/2+nx,my=(a.y+c.y)/2+ny;
    var col=PH[c.ph].color,dash=(a.loc!=='S'||c.loc!=='S')?(5*s)+' '+(4*s):'';
@@ -148,22 +152,22 @@ function draw(){placed=[];VB=VW(view);var G=M.geo;
  PLK.forEach(function(k){var pl=PL[k],vs=pl.stops.filter(visible);if(!vs.length)return;if(!inView(view,pl.x,pl.y))return;
   var first=vs[0];
   var g=svgEl('g',{class:'mk',tabindex:0,role:'button','aria-label':pl.name+', stop'+(vs.length>1?'s ':' ')+vs.map(function(x){return x.n}).join(', '),'data-pk':k});
-  var sel=cur&&cur.pk===k;
-  if(sel)g.appendChild(svgEl('circle',{cx:pl.x,cy:pl.y,r:17*s,fill:'none',stroke:'#fff','stroke-width':2.2*s}));
-  g.appendChild(svgEl('circle',{class:'body',cx:pl.x,cy:pl.y,r:11*s,fill:PH[first.ph].color,stroke:'#0b1628','stroke-width':2*s}));
-  g.appendChild(svgEl('text',{x:pl.x,y:pl.y+4*s,'text-anchor':'middle','font-size':(first.n>9?11:12)*s,'font-weight':700,fill:'#0b1628','font-family':'Arial,sans-serif'},first.n));
-  if(vs.length>1){g.appendChild(svgEl('circle',{cx:pl.x+10*s,cy:pl.y-10*s,r:6.5*s,fill:'#0b1628',stroke:'#d4af37','stroke-width':1.2*s}));g.appendChild(svgEl('text',{x:pl.x+10*s,y:pl.y-7.4*s,'text-anchor':'middle','font-size':8.5*s,'font-weight':700,fill:'#d4af37','font-family':'Arial,sans-serif'},'×'+vs.length))}
+  var sel=cur&&cur.pk===k;if(Math.hypot(pl.px-pl.x,pl.py-pl.y)>4*s){g.appendChild(svgEl('line',{x1:pl.x,y1:pl.y,x2:pl.px,y2:pl.py,stroke:'#f7f7f2','stroke-width':1.2*s,opacity:.8}));g.appendChild(svgEl('circle',{cx:pl.x,cy:pl.y,r:2.6*s,fill:'#f7f7f2'}))}
+  if(sel)g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:17*s,fill:'none',stroke:'#fff','stroke-width':2.2*s}));
+  g.appendChild(svgEl('circle',{class:'body',cx:pl.px,cy:pl.py,r:11*s,fill:PH[first.ph].color,stroke:'#0b1628','stroke-width':2*s}));
+  g.appendChild(svgEl('text',{x:pl.px,y:pl.py+4*s,'text-anchor':'middle','font-size':(first.n>9?11:12)*s,'font-weight':700,fill:'#0b1628','font-family':'Arial,sans-serif'},first.n));
+  if(vs.length>1){g.appendChild(svgEl('circle',{cx:pl.px+10*s,cy:pl.py-10*s,r:6.5*s,fill:'#0b1628',stroke:'#d4af37','stroke-width':1.2*s}));g.appendChild(svgEl('text',{x:pl.px+10*s,y:pl.y-7.4*s,'text-anchor':'middle','font-size':8.5*s,'font-weight':700,fill:'#d4af37','font-family':'Arial,sans-serif'},'×'+vs.length))}
   g.appendChild(svgEl('title',{},pl.name));
   g._lab=pl.name;g._pl=pl;g._sel=sel;g._now=first.now;
   svg.appendChild(g);gs.push(g)});
  labels(svg,gs,s)}
 function labels(svg,gs,s){
- gs.forEach(function(g){var p=g._pl;placed.push([p.x-14*s,p.y-14*s,p.x+14*s,p.y+14*s])});
+ gs.forEach(function(g){var p=g._pl;placed.push([p.px-14*s,p.py-14*s,p.px+14*s,p.py+14*s])});
  gs.sort(function(a,b){return (b._sel?1:0)-(a._sel?1:0)});
  gs.forEach(function(g){var p=g._pl,fs=12.5*s,w=g._lab.length*fs*.6+4*s,h=fs*1.2,ok=false;
-  var pos=[[p.x+15*s,0],[p.x-15*s-w,0],[p.x-w/2,17*s+h/2],[p.x-w/2,-17*s-h/2]];
-  for(var i=0;i<pos.length;i++){var dy=pos[i][1],r=[pos[i][0],p.y+dy-h/2,pos[i][0]+w,p.y+dy+h/2];if(free(r)){placed.push(r);g.appendChild(svgEl('text',{x:pos[i][0],y:p.y+dy+4*s,'font-size':fs,'font-weight':700,fill:'#f7f7f2','font-family':'Arial,sans-serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3.4*s,'stroke-linejoin':'round','pointer-events':'none'},g._lab));ok=true;
-    if(nowOn){var fs2=10.5*s,w2=g._now.length*fs2*.56+4*s,r2=[pos[i][0],p.y+dy+h/2+0.5*s,pos[i][0]+w2,p.y+dy+h/2+fs2*1.25];if(free(r2)){placed.push(r2);g.appendChild(svgEl('text',{x:pos[i][0],y:p.y+dy+h/2+fs2*.95,'font-size':fs2,fill:'#8fe0e0','font-style':'italic','font-family':'Georgia,serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3*s,'stroke-linejoin':'round','pointer-events':'none'},g._now))}}
+  var pos=[[p.px+15*s,0],[p.px-15*s-w,0],[p.px-w/2,17*s+h/2],[p.px-w/2,-17*s-h/2]];
+  for(var i=0;i<pos.length;i++){var dy=pos[i][1],r=[pos[i][0],p.py+dy-h/2,pos[i][0]+w,p.py+dy+h/2];if(free(r)){placed.push(r);g.appendChild(svgEl('text',{x:pos[i][0],y:p.py+dy+4*s,'font-size':fs,'font-weight':700,fill:'#f7f7f2','font-family':'Arial,sans-serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3.4*s,'stroke-linejoin':'round','pointer-events':'none'},g._lab));ok=true;
+    if(nowOn){var fs2=10.5*s,w2=g._now.length*fs2*.56+4*s,r2=[pos[i][0],p.py+dy+h/2+0.5*s,pos[i][0]+w2,p.py+dy+h/2+fs2*1.25];if(free(r2)){placed.push(r2);g.appendChild(svgEl('text',{x:pos[i][0],y:p.py+dy+h/2+fs2*.95,'font-size':fs2,fill:'#8fe0e0','font-style':'italic','font-family':'Georgia,serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3*s,'stroke-linejoin':'round','pointer-events':'none'},g._now))}}
     break}}})}
 function chips(){
  var h='<span class="lab">Parts of the story (tap to hide or show)</span>';M.phases.forEach(function(p){h+='<button class="chip" data-ph="'+p.id+'" aria-pressed="'+!hidden[p.id]+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});h+='<button class="chip" data-all="1">Show all</button><button class="chip" data-all="0">Hide all</button>';document.getElementById('phases').innerHTML=h;
