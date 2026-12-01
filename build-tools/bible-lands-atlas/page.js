@@ -1,0 +1,111 @@
+(function(){
+var D=__DATA__,NS='http://www.w3.org/2000/svg',MP={},ST=[],PH={},cur=null,M=null,PR=null,view='whole',hidden={},nowOn=false,PL={},PLK=[];
+var LOC={S:['Named','Place named in the text'],C:['Shown by the context','Region named; the marker is a placement'],I:['Inferred','Site uncertain; the marker is a placement']};
+D.maps.forEach(function(m){MP[m.id]=m});
+function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function X(lon){return (lon-PR.lo0)*PR.K*PR.C}function Y(lat){return (PR.la1-lat)*PR.K}
+function vb(b){return [X(b[2]),Y(b[1]),X(b[3])-X(b[2]),Y(b[0])-Y(b[1])]}
+function VW(v){return vb(M.views[v][1])}
+function inView(v,x,y){var b=VW(v);return x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3]}
+function kjv(vs){var h='',c=null;vs.forEach(function(v){if(c!==null&&v.c!==c)h+='<span class="chp">Chapter '+v.c+'</span>';c=v.c;h+='<sup>'+v.v+'</sup>'+e(v.t)+' '});return '<div class="kjv">'+h+'</div>'}
+function pass(p,open){return '<details class="pass"'+(open?' open':'')+'><summary><span class="ref">'+e(p.ref)+'</span></summary>'+kjv(p.vs)+'</details>'}
+function visit(s,open){var p=PH[s.ph];
+ var h='<details class="visit"'+(open?' open':'')+' id="v-'+s.id+'"><summary><span class="pill" style="background:'+p.color+'">'+e(p.name)+'</span><span class="tag t-'+s.loc+'" title="'+e(LOC[s.loc][1])+'">'+LOC[s.loc][0]+'</span><div class="vt">'+s.n+'. '+e(s.label)+'</div></summary><div class="vb">';
+ h+='<div class="now"><b>Today:</b> '+e(s.now)+'</div><p>'+e(s.happens)+'</p><h4>The passages</h4>';
+ s.passages.forEach(function(q){h+=pass(q,open&&s.passages.length===1)});
+ if(s.silent.length){h+='<h4>What Scripture does not say</h4><ul class="silent">';s.silent.forEach(function(t){h+='<li>'+e(t)+'</li>'});h+='</ul>'}
+ return h+'</div></details>'}
+function panel(){var el=document.getElementById('panel');
+ if(!cur){var f=ST[0],l=ST[ST.length-1];el.innerHTML='<h3>Start Anywhere</h3><p class="sub">'+ST.length+' stops on this map.</p><p>'+e(M.intro)+'</p><p>Tap a marker on the map, or choose a stop from the list below it. Each stop shows what happens there, the passage in the KJV, and what Scripture does not say about it.</p><p><button class="btn" data-go="'+f.id+'">Begin at '+e(f.label)+'</button> <button class="btn alt" data-go="'+l.id+'">Go to '+e(l.label)+'</button></p>';return}
+ var pl=PL[cur.pk],i=cur.n-1,h='<h3>'+e(pl.name)+'</h3><p class="sub">'+(pl.stops.length>1?pl.stops.length+' stops here; the one you chose is open.':'Stop '+cur.n+' of '+ST.length)+'</p>';
+ pl.stops.forEach(function(s){h+=visit(s,s===cur)});
+ h+='<div class="nav2"><button class="btn alt" data-nav="-1"'+(i<1?' disabled':'')+'>← Previous stop</button><button class="btn alt" data-nav="1"'+(i>=ST.length-1?' disabled':'')+'>Next stop →</button></div>';
+ el.innerHTML=h}
+function svgEl(n,a,t){var x=document.createElementNS(NS,n);for(var k in a)x.setAttribute(k,a[k]);if(t!=null)x.textContent=t;return x}
+function visible(s){return !hidden[s.ph]}
+function foc(c){return !cur||cur.ph===c.ph}
+var placed,VB;
+function free(r){if(r[0]<VB[0]+2||r[2]>VB[0]+VB[2]-2||r[1]<VB[1]||r[3]>VB[1]+VB[3])return false;for(var i=0;i<placed.length;i++){var q=placed[i];if(r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])return false}return true}
+function draw(){placed=[];VB=VW(view);var G=M.geo;
+ var svg=document.getElementById('svg'),b=VB;svg.setAttribute('viewBox',b.join(' '));svg.setAttribute('aria-label','Map: '+M.title);
+ var cw=svg.clientWidth||440,s=b[2]/cw;svg.innerHTML='';
+ svg.appendChild(svgEl('rect',{x:0,y:0,width:PR.W,height:PR.H,fill:'#0e2a4a'}));
+ svg.appendChild(svgEl('path',{d:G.land,fill:'#22395a','fill-rule':'evenodd',stroke:'#3a5780','stroke-width':1.2*s}));
+ if(G.lakes)svg.appendChild(svgEl('path',{d:G.lakes,fill:'#0e2a4a',stroke:'#3a5780','stroke-width':1*s}));
+ if(G.rivers)svg.appendChild(svgEl('path',{d:G.rivers,fill:'none',stroke:'#4a78b0','stroke-width':1.5*s,'stroke-linecap':'round'}));
+ function lab(t,x,y,f,c,up){svg.appendChild(svgEl('text',{x:x,y:y,'font-size':f*s,fill:c,'font-style':up?'normal':'italic','letter-spacing':up?(1.5*s):0,'text-anchor':'middle','font-family':'Georgia,serif','pointer-events':'none'},t))}
+ (D.labels[M.id]||[]).forEach(function(l){var sea=/Sea|Gulf/.test(l[0]);var x=X(l[1]),y=Y(l[2]);if(x<VB[0]||x>VB[0]+VB[2]||y<VB[1]||y>VB[1]+VB[3])return;lab(l[0],x,y,(l[3]||11)*(M.id==='lands'?1.4:1),sea?'#8fb2dd':'#7f9cc4',!sea&&l[0]===l[0].toUpperCase())});
+ var anc={};(D.labels[M.id]||[]).forEach(function(l){anc[l[0].toUpperCase()]=1});
+ if(nowOn)(G.countries||[]).forEach(function(c){if(anc[c.name.toUpperCase()])return;if(c.x<VB[0]||c.x>VB[0]+VB[2]||c.y<VB[1]||c.y>VB[1]+VB[3])return;lab(c.name.toUpperCase(),c.x,c.y,(M.id==='lands'?15:12),'#5fc4c4',true)});
+ if(M.legs!==false){var seen={},legs=[];
+  for(var i=1;i<ST.length;i++){var a=ST[i-1],c=ST[i];if(a.pk===c.pk||hidden[c.ph])continue;var pk=[a.pk,c.pk].sort().join('|');seen[pk]=(seen[pk]||0);var k=seen[pk]++;legs.push([a,c,k])}
+  legs.forEach(function(l){var a=l[0],c=l[1],k=l[2],dx=c.x-a.x,dy=c.y-a.y,L=Math.sqrt(dx*dx+dy*dy);if(L<0.5)return;
+   var off=(k===0?0:(k%2?1:-1)*Math.ceil(k/2)*4.5*s),nx=-dy/L*off,ny=dx/L*off,mx=(a.x+c.x)/2+nx,my=(a.y+c.y)/2+ny;
+   var col=PH[c.ph].color,dash=(a.loc!=='S'||c.loc!=='S')?(5*s)+' '+(4*s):'';
+   var d='M'+a.x+','+a.y+' Q'+mx+','+my+' '+c.x+','+c.y;
+   var pth=svgEl('path',{d:d,fill:'none',stroke:col,'stroke-width':(foc(c)?3*s:1.7*s),opacity:(foc(c)?.95:.5),'stroke-linecap':'round'});if(dash)pth.setAttribute('stroke-dasharray',dash);svg.appendChild(pth);
+   if(L>34*s){var t=.5,bx=(1-t)*(1-t)*a.x+2*(1-t)*t*mx+t*t*c.x,by=(1-t)*(1-t)*a.y+2*(1-t)*t*my+t*t*c.y,tx=2*(1-t)*(mx-a.x)+2*t*(c.x-mx),ty=2*(1-t)*(my-a.y)+2*t*(c.y-my),tl=Math.sqrt(tx*tx+ty*ty)||1;tx/=tl;ty/=tl;var z=5*s;
+    svg.appendChild(svgEl('path',{d:'M'+(bx+tx*z)+','+(by+ty*z)+' L'+(bx-tx*z-ty*z*.8)+','+(by-ty*z+tx*z*.8)+' L'+(bx-tx*z+ty*z*.8)+','+(by-ty*z-tx*z*.8)+'Z',fill:col}))}})}
+ var gs=[];
+ PLK.forEach(function(k){var pl=PL[k],vs=pl.stops.filter(visible);if(!vs.length)return;if(!inView(view,pl.x,pl.y))return;
+  var first=vs[0];
+  var g=svgEl('g',{class:'mk',tabindex:0,role:'button','aria-label':pl.name+', stop'+(vs.length>1?'s ':' ')+vs.map(function(x){return x.n}).join(', '),'data-pk':k});
+  var sel=cur&&cur.pk===k;
+  if(sel)g.appendChild(svgEl('circle',{cx:pl.x,cy:pl.y,r:17*s,fill:'none',stroke:'#fff','stroke-width':2.2*s}));
+  g.appendChild(svgEl('circle',{class:'body',cx:pl.x,cy:pl.y,r:11*s,fill:PH[first.ph].color,stroke:'#0b1628','stroke-width':2*s}));
+  g.appendChild(svgEl('text',{x:pl.x,y:pl.y+4*s,'text-anchor':'middle','font-size':(first.n>9?11:12)*s,'font-weight':700,fill:'#0b1628','font-family':'Arial,sans-serif'},first.n));
+  if(vs.length>1){g.appendChild(svgEl('circle',{cx:pl.x+10*s,cy:pl.y-10*s,r:6.5*s,fill:'#0b1628',stroke:'#d4af37','stroke-width':1.2*s}));g.appendChild(svgEl('text',{x:pl.x+10*s,y:pl.y-7.4*s,'text-anchor':'middle','font-size':8.5*s,'font-weight':700,fill:'#d4af37','font-family':'Arial,sans-serif'},'×'+vs.length))}
+  g.appendChild(svgEl('title',{},pl.name));
+  g._lab=pl.name;g._pl=pl;g._sel=sel;g._now=first.now;
+  svg.appendChild(g);gs.push(g)});
+ labels(svg,gs,s)}
+function labels(svg,gs,s){
+ gs.forEach(function(g){var p=g._pl;placed.push([p.x-14*s,p.y-14*s,p.x+14*s,p.y+14*s])});
+ gs.sort(function(a,b){return (b._sel?1:0)-(a._sel?1:0)});
+ gs.forEach(function(g){var p=g._pl,fs=12.5*s,w=g._lab.length*fs*.6+4*s,h=fs*1.2,ok=false;
+  var pos=[[p.x+15*s,0],[p.x-15*s-w,0],[p.x-w/2,17*s+h/2],[p.x-w/2,-17*s-h/2]];
+  for(var i=0;i<pos.length;i++){var dy=pos[i][1],r=[pos[i][0],p.y+dy-h/2,pos[i][0]+w,p.y+dy+h/2];if(free(r)){placed.push(r);g.appendChild(svgEl('text',{x:pos[i][0],y:p.y+dy+4*s,'font-size':fs,'font-weight':700,fill:'#f7f7f2','font-family':'Arial,sans-serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3.4*s,'stroke-linejoin':'round','pointer-events':'none'},g._lab));ok=true;
+    if(nowOn){var fs2=10.5*s,w2=g._now.length*fs2*.56+4*s,r2=[pos[i][0],p.y+dy+h/2+0.5*s,pos[i][0]+w2,p.y+dy+h/2+fs2*1.25];if(free(r2)){placed.push(r2);g.appendChild(svgEl('text',{x:pos[i][0],y:p.y+dy+h/2+fs2*.95,'font-size':fs2,fill:'#8fe0e0','font-style':'italic','font-family':'Georgia,serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3*s,'stroke-linejoin':'round','pointer-events':'none'},g._now))}}
+    break}}})}
+function chips(){
+ var h='<span class="lab">Parts of the story (tap to hide or show)</span>';M.phases.forEach(function(p){h+='<button class="chip" data-ph="'+p.id+'" aria-pressed="'+!hidden[p.id]+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});h+='<button class="chip" data-all="1">Show all</button><button class="chip" data-all="0">Hide all</button>';document.getElementById('phases').innerHTML=h;
+ document.getElementById('nowctl').innerHTML='<button class="chip" data-now="1" aria-pressed="'+nowOn+'">Then and Now: show today’s names</button>';
+ h='';M.vkeys.forEach(function(v){h+='<button class="chip" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+e(M.views[v][0])+'</button>'});document.getElementById('views').innerHTML=h}
+function seq(){var h='',last='';ST.forEach(function(s){if(s.ph!==last){last=s.ph;var p=PH[s.ph];h+='<div class="seqph">'+e(p.name)+'<small>'+e(p.sub)+'</small></div><ul class="seq">'}
+ h+='<li><button style="--c:'+PH[s.ph].color+'" data-go="'+s.id+'" aria-pressed="'+(cur===s)+'"><span class="n">'+s.n+'</span><span>'+e(s.label)+'</span><span class="q">'+LOC[s.loc][0]+'</span></button></li>';
+ var nx=ST[s.n];if(!nx||nx.ph!==s.ph)h+='</ul>'});document.getElementById('seq').innerHTML=h}
+function maps(){var h='',gs=[],by={};D.maps.forEach(function(m){if(!by[m.group]){by[m.group]=[];gs.push(m.group)}by[m.group].push(m)});
+ var SUB={'Lands and Empires':'The powers around the land','Routes into the Promised Land':'Egypt, Sinai and Canaan','Bible Story Maps':'Four stories on the land','The Seven Churches':'Patmos and Asia'};
+ gs.forEach(function(g){h+='<div class="mgrp"><h3>'+e(g)+'</h3><small>'+e(SUB[g]||'')+'</small>';by[g].forEach(function(m){h+='<button class="chip" data-map="'+m.id+'" aria-pressed="'+(M&&M.id===m.id)+'">'+e(m.tab)+'</button>'});h+='</div>'});
+ document.getElementById('maps').innerHTML=h}
+function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEach(function(p){PH[p.id]=p});hidden={};cur=null;view=M.start;PL={};PLK=[];
+ ST.forEach(function(s){s.x=X(s.lon);s.y=Y(s.lat);var k=s.lat+','+s.lon;if(!PL[k]){PL[k]={k:k,x:s.x,y:s.y,name:s.label.split(/[:,]/)[0],stops:[]};PLK.push(k)}PL[k].stops.push(s);s.pk=k});
+ document.getElementById('mtitle').textContent=M.title;document.getElementById('msub').textContent=M.sub;
+ var t='';M.when.forEach(function(w){t+='<div><b>'+e(w[0])+'</b><span>'+e(w[1])+'</span></div>'});document.getElementById('tl').innerHTML=t+'';
+ document.getElementById('rsub').textContent=ST.length+' stops in '+M.phases.length+' parts. Dates on the timeline are approximate; the text gives order and lengths of time, not calendar dates.';
+ var nc='';M.silent.concat(D.glob).forEach(function(x){nc+='<li>'+e(x)+'</li>'});document.getElementById('nc').innerHTML=nc;
+ var pa='<h2 class="section-title" style="margin-top:20px">'+e(M.title)+'</h2>';ST.forEach(function(s){pa+=visit(s,true)});document.getElementById('printall').innerHTML=pa;
+ maps();chips();seq();panel();draw();if(!keep)try{history.replaceState(null,'','#'+id)}catch(x){}}
+function setView(v){view=v;chips();draw()}
+function select(id,scroll){var s=null;ST.forEach(function(x){if(x.id===id)s=x});if(!s)return;cur=s;
+ if(hidden[s.ph]){hidden[s.ph]=false;chips()}
+ var pl=PL[s.pk];if(!inView(view,pl.x,pl.y)){for(var i=0;i<M.vorder.length;i++)if(inView(M.vorder[i],pl.x,pl.y)){view=M.vorder[i];break}chips()}
+ draw();panel();seq();try{history.replaceState(null,'','#'+id)}catch(x){}
+ var p=document.getElementById('panel');if(scroll==='map')document.getElementById('map').scrollIntoView();else if(scroll&&window.innerWidth<=900){p.scrollIntoView({block:'start'})}}
+function init(){
+ var h=(location.hash||'').replace('#',''),first=D.maps[0].id,go=null;
+ D.maps.forEach(function(m){if(m.id===h)first=m.id;m.stops.forEach(function(s){if(s.id===h){first=m.id;go=s.id}})});
+ setMap(first,true);if(go)select(go,false);
+ document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-map],[data-all],[data-pk],[data-ph],[data-now],[data-view],[data-go],[data-nav]');if(!t)return;
+  if(t.dataset.map){setMap(t.dataset.map);document.getElementById('map').scrollIntoView();return}
+  if(t.dataset.all!==undefined){M.phases.forEach(function(p){hidden[p.id]=t.dataset.all==='0'});chips();draw();return}
+  if(t.dataset.now){nowOn=!nowOn;chips();draw();return}
+  if(t.dataset.pk){var pl=PL[t.dataset.pk],vs=pl.stops.filter(visible);var pick=(cur&&cur.pk===pl.k)?cur:vs[0];select(pick.id,true);return}
+  if(t.dataset.go){select(t.dataset.go,'map');return}
+  if(t.dataset.nav){var i=cur.n-1+parseInt(t.dataset.nav,10);if(i>=0&&i<ST.length)select(ST[i].id,true);return}
+  if(t.dataset.ph){hidden[t.dataset.ph]=!hidden[t.dataset.ph];chips();draw();return}
+  if(t.dataset.view){setView(t.dataset.view)}});
+ document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('mk')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(draw,150)})}
+init()})();

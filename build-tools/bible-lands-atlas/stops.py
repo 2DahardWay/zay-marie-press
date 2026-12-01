@@ -1,0 +1,294 @@
+# -*- coding: utf-8 -*-
+# Bible Lands Atlas: maps, phases and stops. loc: S = place named in the text; C = region named, marker is a placement; I = site uncertain.
+# Stop tuple: (id, phase, label, now, lat, lon, loc, refs, happens, silent)
+# bbox = (lat_south, lat_north, lon_west, lon_east)
+
+MAPS=[]
+def M(**k): MAPS.append(k)
+
+M(id='lands',group='Lands and Empires',tab='Lands and empires',title='The Powers Around the Land',sub='Egypt, Assyria, Babylon, Persia, Greece and Rome',
+  bbox=(25.5,45.0,8.0,52.5),coarse=True,legs=False,start='whole',vorder=['west','east','whole'],
+  views={'whole':('The whole map',(25.5,45.0,8.0,52.5)),'east':('Mesopotamia and Persia',(28.0,38.5,38.0,52.5)),'west':('Egypt, the land and the west',(27.0,43.5,8.0,38.0))},
+  phases=[('L','The Land','Canaan','#e8e8e0'),('E','Egypt','Genesis to Exodus','#d4af37'),('A','Assyria','Eighth century BC','#e5534b'),('B','Babylon','Seventh and sixth centuries BC','#b07be0'),('P','Persia','Sixth to fourth centuries BC','#3aa05f'),('G','Greece','Fourth century BC','#4f9de8'),('R','Rome','From the first century BC','#f0883a')],
+  when=[('The land promised','Genesis 12; the patriarchs'),('Egypt','Joseph to the Exodus'),('Assyria','Israel carried away, 722 BC'),('Babylon','Jerusalem taken, 605–586 BC'),('Persia','Cyrus’s decree, 539–538 BC'),('Greece','Fourth century BC'),('Rome','In power in the Gospels and Acts')],
+  intro="Six powers are named again and again from Genesis to Acts. Each marker sits where the text names the power’s land or city, and each stop shows the passage that puts it into the story of Israel.",
+  silent=["Daniel 2 and 7 describe four kingdoms; Daniel 8 names “Media and Persia” and “Grecia.” This map does not choose which power the fourth kingdom of Daniel 2 and 7 is.","Dates are approximate and follow the usual dating of the empires; the text itself gives regnal years, not calendar dates.","A marker is a placement: Egypt and Greece are lands, not cities, and the map places each at a point in the land."])
+M(id='routes',group='Routes into the Promised Land',tab='Exodus and conquest',title='From Egypt to the Land',sub='The exodus, the wilderness, the east bank and the conquest',
+  bbox=(27.8,33.3,31.4,36.1),start='whole',vorder=['sinai','south','canaan','whole'],
+  views={'whole':('The whole route',(27.8,33.3,31.4,36.1)),'sinai':('Egypt to Sinai',(27.9,31.0,31.5,34.8)),'south':('Kadesh and Edom',(29.9,31.9,33.9,36.0)),'canaan':('Canaan',(31.4,33.25,34.8,36.0))},
+  phases=[('X','Out of Egypt','Rameses to the sea','#d4af37'),('W','The Wilderness','Marah to Mount Hor','#4f9de8'),('T','East of the Jordan','Heshbon and Nebo','#b07be0'),('C','The Conquest','Gilgal to Shechem','#e5534b')],
+  when=[('Out of Egypt','The night of the Passover'),('The wilderness','Forty years (Numbers 14:33)'),('East of the Jordan','The last year of Moses'),('The conquest','Joshua')],
+  intro="Israel leaves Egypt, crosses the wilderness and enters the land. The map follows the stations the books name. Many sites are disputed, and each stop says how firm its placement is.",
+  silent=["The date of the exodus is argued among interpreters, and the text gives the interval of 480 years in 1 Kings 6:1 without fixing a calendar year; the map takes no side.","The wilderness stations (Numbers 33) are named more fully than the map shows; the map marks the stops the narrative stays at.","Most placements in Sinai are traditional or proposed; the lines show the order of the stations, not the roads."])
+M(id='david',group='Bible Story Maps',tab='David',title='David',sub='From Bethlehem to Jerusalem',
+  bbox=(31.30,32.00,34.65,35.65),start='whole',vorder=['jerusalem','shephelah','whole'],
+  views={'whole':('The whole story',(31.30,32.00,34.65,35.65)),'shephelah':('The Shephelah and Judah',(31.30,31.95,34.65,35.35)),'jerusalem':('Jerusalem and Bethlehem',(31.65,31.90,35.10,35.35))},
+  phases=[('A','The Shepherd and the Giant','Bethlehem and Elah','#d4af37'),('B','Pursued by Saul','Gibeah to Ziklag','#e5534b'),('C','The King','Hebron and Jerusalem','#4f9de8')],
+  when=[('The shepherd','Before the giant'),('Pursued by Saul','Years in the wilderness and in Philistia'),('King at Hebron','Seven and a half years'),('King at Jerusalem','Thirty-three years (2 Samuel 5:5)')],
+  intro="The story of David follows the places where he was anointed, fought, fled and ruled. The markers sit in Judah, the Shephelah and the hills around Jerusalem.",
+  silent=["The text gives lengths of reigns but not dates; the map keeps the order of events and nothing more.","Several sites (Adullam, Ziklag, Nob) have proposed locations, each marked below as a placement."])
+M(id='samson',group='Bible Story Maps',tab='Samson',title='Samson',sub='Zorah to Gaza',
+  bbox=(31.35,31.95,34.30,35.30),start='whole',vorder=['coast','whole'],
+  views={'whole':('The whole story',(31.35,31.95,34.30,35.30)),'coast':('Gaza and Ashkelon',(31.35,31.80,34.30,34.80))},
+  phases=[('A','The Call and the Feats','Zorah to Etam','#d4af37'),('B','The Betrayal and the End','Sorek and Gaza','#e5534b')],
+  when=[('Under the Philistines','Forty years (Judges 13:1)'),('Samson judged Israel','Twenty years (Judges 15:20; 16:31)')],
+  intro="Samson’s life runs along one border: Israel’s hill country on one side, the Philistine plain on the other. The map follows him from Zorah on the edge of Dan to Gaza on the coast.",
+  silent=["The Book of Judges gives no calendar dates; the map shows the order of the accounts.","Etam, Lehi and the valley of Sorek are named but not fixed, and each is marked as a placement."])
+M(id='ruth',group='Bible Story Maps',tab='Ruth',title='Ruth',sub='Moab and Bethlehem',
+  bbox=(31.25,31.95,35.05,36.05),start='whole',vorder=['bethlehem','whole'],
+  views={'whole':('Moab and Bethlehem',(31.25,31.95,35.05,36.05)),'bethlehem':('Bethlehem',(31.65,31.76,35.15,35.26))},
+  phases=[('A','In Moab','Ruth 1:1–5','#aab4c4'),('B','The Road Back','Ruth 1:6–22','#d4af37'),('C','In Bethlehem','Ruth 2–4','#4f9de8')],
+  when=[('A famine','“In the days when the judges ruled” (Ruth 1:1)'),('Barley harvest','Ruth 1:22; 2:23'),('Obed born','Ruth 4:13–17')],
+  intro="Ruth is a short book about two journeys: Elimelech’s family goes east into Moab, and Naomi and Ruth come back to Bethlehem. The whole account fits on one small map.",
+  silent=["The book dates itself only to “the days when the judges ruled,” and the map adds no calendar date.","Where Ruth gleaned and where Boaz’s threshing floor lay are not named beyond Bethlehem; the markers are placements."])
+M(id='elijah',group='Bible Story Maps',tab='Elijah and Elisha',title='Elijah and Elisha',sub='Gilead, Carmel, Horeb and the Jordan',
+  bbox=(28.30,33.75,33.60,36.60),start='north',vorder=['jordan','north','whole'],
+  views={'north':('Israel and Syria',(31.00,33.75,33.90,36.60)),'jordan':('The Jordan valley',(31.70,32.65,35.05,35.95)),'whole':('From Horeb to Damascus',(28.30,33.75,33.60,36.60))},
+  phases=[('A','Drought and Carmel','Elijah in the north','#d4af37'),('B','Flight and Horeb','Beersheba and Horeb','#4f9de8'),('C','Elisha Called, Elijah Taken','Abel-meholah to the Jordan','#b07be0'),('D','The Ministry of Elisha','Shunem to Damascus','#3aa05f')],
+  when=[('Ahab and Jezebel','1 Kings 16:29–33'),('Elijah’s ministry','1 Kings 17 – 2 Kings 2'),('Elisha’s ministry','2 Kings 2 – 13')],
+  intro="Elijah moves across the kingdom of Israel and beyond it, from Gilead to Zarephath, from Carmel to Horeb. Elisha takes up the work at the Jordan and carries it through Israel and into Syria.",
+  silent=["Kings dates events by the reigns of kings, not by calendar years; the map keeps the order of the accounts.","The brook Cherith, Abel-meholah and Horeb are named without a fixed site, and each is marked as a placement."])
+M(id='churches',group='The Seven Churches',tab='The Seven Churches',title='The Seven Churches of Asia',sub='Patmos and the seven cities of Revelation 2–3',
+  bbox=(36.95,39.55,25.85,29.85),start='whole',vorder=['north','whole'],
+  views={'whole':('The seven cities',(36.95,39.55,25.85,29.85)),'north':('Pergamos, Thyatira, Sardis',(38.20,39.40,26.60,28.80))},
+  phases=[('P','Patmos','Revelation 1','#e8e8e0'),('S','The Seven Churches','Revelation 2–3','#d4af37')],
+  when=[('The book written','The late first century, as commonly dated'),('Seven letters','In the order of Revelation 1:11')],
+  intro="The Lord’s letters to seven churches in Asia follow a route in the order Revelation 1:11 names them. Each stop gives what the letter says to that church and what it says about the place.",
+  silent=["The map reports where each church stood and what its letter says. It does not decide what the seven churches stand for; the Digital Studies on the seven churches (Studies 26 and 60) treat that question.","The letters name a few features of a city (Satan’s seat at Pergamos, the door at Philadelphia) and the map reports only what is named.","The date of Revelation is commonly set in the last decade of the first century; the text itself gives no date."])
+
+S=[]
+def s(*a): S.append(a)
+
+# ---- LANDS ----
+s('l-canaan','L','Canaan: the land of promise','Jerusalem region',31.78,35.22,'C',["Genesis 12:1–7"],
+ "The LORD tells Abram to go “unto a land that I will shew thee,” and at Shechem says, “Unto thy seed will I give this land.” Every power on this map is measured against that land.",
+ ["Genesis 12 names the land, not Jerusalem; the marker is a reference point."])
+s('l-egypt','E','Egypt, the land of the Nile','Egypt (Nile Delta)',30.60,31.15,'C',["Genesis 12:10","Exodus 1:8–14"],
+ "Abram goes down into Egypt in a famine. Generations later “there arose up a new king over Egypt, which knew not Joseph,” and the Egyptians “made their lives bitter with hard bondage.”",
+ ["The map marks the delta as a placement; Exodus 1 names the store cities Pithom and Raamses, not one capital."])
+s('l-assyria','A','Nineveh: Assyria','Mosul, Iraq',36.36,43.15,'S',["Jonah 1:1–2","2 Kings 17:5–6"],
+ "The LORD sends Jonah to “Nineveh, that great city.” Later the king of Assyria besieges Samaria and “carried Israel away into Assyria.”",
+ ["The two passages are set side by side; the map does not say how long the interval between them is."])
+s('l-babylon','B','Babylon','Near Hillah, Iraq',32.54,44.42,'S',["2 Kings 25:8–11","Daniel 1:1–2"],
+ "Nebuchadnezzar king of Babylon comes to Jerusalem, and later his captain of the guard “burnt the house of the LORD, and the king’s house.” Daniel is among those taken to Babylon.",
+ ["Daniel 1:1 and 2 Kings 25 describe different stages of the same conquest; the map does not reconcile their dating."])
+s('l-persia','P','Shushan: Persia','Susa, Iran',32.19,48.25,'S',["Ezra 1:1–3","Esther 1:1–2"],
+ "Cyrus king of Persia says the LORD “hath charged me to build him an house at Jerusalem.” Ahasuerus reigns from India to Ethiopia, “in Shushan the palace.”",
+ ["Ezra 1 and Esther 1 name two Persian kings; the map does not set the order of the reigns beyond the text."])
+s('l-greece','G','Grecia','Greece',38.20,22.80,'C',["Daniel 8:20–21"],
+ "Daniel is told that “the rough goat is the king of Grecia,” and that the ram with two horns is “the kings of Media and Persia.”",
+ ["Daniel 8 names a king and a land, not a city; the marker is a placement in Greece."])
+s('l-rome','R','Rome','Rome, Italy',41.90,12.50,'S',["Luke 2:1","John 11:48","Acts 28:14–16"],
+ "A decree goes out from “Caesar Augustus,” and in John the chief priests fear that “the Romans shall come.” Paul’s journey ends when “we came to Rome.”",
+ ["The map shows Rome as the city the New Testament names; it does not trace the empire’s extent."])
+
+# ---- ROUTES ----
+s('r-rameses','X','Rameses','Qantir, Egypt',30.80,31.83,'I',["Exodus 12:37–42"],
+ "On the night of the Passover Israel is driven out, and “the children of Israel journeyed from Rameses to Succoth.” The people are counted at “about six hundred thousand on foot that were men, beside children.”",
+ ["The site of Rameses is disputed, and so is the date of the exodus; the marker is a proposed placement."])
+s('r-succoth','X','Succoth and Etham','Tell el-Maskhuta, Egypt',30.55,32.10,'I',["Exodus 13:17–22"],
+ "God does not lead them by the way of the Philistines but “about, through the way of the wilderness of the Red sea.” They encamp in Etham, “in the edge of the wilderness,” and a pillar of cloud by day and of fire by night leads them.",
+ ["The text names Succoth and Etham without giving their sites."])
+s('r-redsea','X','The crossing of the sea','Egypt, near the Suez isthmus',30.30,32.45,'I',["Exodus 14:1–31"],
+ "Israel is told to encamp “between Migdol and the sea.” The LORD “caused the sea to go back by a strong east wind all that night, and made the sea dry land,” and Israel passes over while the Egyptians are drowned.",
+ ["The text does not locate the crossing; proposals range from the northern Gulf of Suez to the lakes of the isthmus, and the marker is one of them."])
+s('r-marah','W','Marah','Near the Gulf of Suez, Egypt',29.55,32.85,'I',["Exodus 15:22–25"],
+ "After three days in the wilderness of Shur they cannot drink “of the waters of Marah, for they were bitter.” The LORD shows Moses a tree, and when he casts it into the waters, “the waters were made sweet.”",
+ ["The site of Marah is not fixed; the marker is a traditional placement."])
+s('r-elim','W','Elim','Sinai, Egypt',29.10,33.05,'I',["Exodus 15:27"],
+ "At Elim there are “twelve wells of water and threescore and ten palm trees,” and Israel encamps there by the waters.",
+ ["Elim is named once and placed here only as a proposed site."])
+s('r-rephidim','W','Rephidim','Wadi Feiran region, Egypt',28.65,33.55,'I',["Exodus 17:1–13"],
+ "There is no water, and Moses strikes the rock at Horeb. Amalek comes and fights, and “when Moses held up his hand, that Israel prevailed.”",
+ ["Rephidim’s site is not fixed; the text places the rock “in Horeb” without giving a location."])
+s('r-sinai','W','Mount Sinai','Sinai, Egypt (traditional site)',28.54,33.97,'I',["Exodus 19:1–6","Galatians 4:25"],
+ "In the third month they come into the wilderness of Sinai and encamp before the mount. The LORD says, “ye shall be unto me a kingdom of priests, and an holy nation.”",
+ ["The mountain’s site is not fixed by the text; Galatians 4:25 speaks of “mount Sinai in Arabia,” and traditions differ."])
+s('r-kadesh','W','Kadesh','Ain Qudeirat, Sinai/Negev border',30.69,34.42,'I',["Numbers 13:25–33","Numbers 14:33–35","Numbers 20:1"],
+ "Twelve spies go out from the “wilderness of Paran, to Kadesh.” The people refuse to enter, and the LORD says your children “shall wander in the wilderness forty years.” Later “the people abode in Kadesh.”",
+ ["Kadesh is named repeatedly; the site is proposed, and the map’s marker is one proposal."])
+s('r-hor','W','Mount Hor','Jebel Harun, near Petra, Jordan',30.32,35.40,'I',["Numbers 20:14–29"],
+ "Edom refuses Israel passage: “Thou shalt not pass by me.” At Mount Hor Aaron’s garments are put on Eleazar, and “Aaron died there in the top of the mount.”",
+ ["Mount Hor is named “by the coast of the land of Edom”; the map’s site is the traditional one."])
+s('r-heshbon','T','Heshbon','Tell Hesban, Jordan',31.80,35.80,'S',["Numbers 21:21–31"],
+ "Sihon king of the Amorites will not let Israel pass, and Israel smites him. “Israel dwelt in all the cities of the Amorites, in Heshbon, and in all the villages thereof.”",
+ ["The text names Heshbon as Sihon’s city; the modern site is the usual identification."])
+s('r-nebo','T','Mount Nebo','Mount Nebo, Jordan',31.77,35.72,'S',["Deuteronomy 34:1–5"],
+ "Moses goes up from the plains of Moab to Mount Nebo, and the LORD shows him the land. “I have caused thee to see it with thine eyes, but thou shalt not go over thither.” “So Moses the servant of the LORD died there.”",
+ ["Mount Nebo is named; the modern identification is traditional."])
+s('r-gilgal','C','Gilgal and the Jordan','Near Jericho, West Bank',31.87,35.48,'I',["Joshua 3:14–17","Joshua 4:19–24"],
+ "The priests bearing the ark stand “firm on dry ground in the midst of Jordan,” and all Israel passes over. “The people came up out of Jordan on the tenth day of the first month, and encamped in Gilgal, in the east border of Jericho.”",
+ ["Gilgal is named “in the east border of Jericho”; its exact site is not fixed."])
+s('r-jericho','C','Jericho','Jericho, West Bank',31.87,35.44,'S',["Joshua 6:1–20"],
+ "For seven days the priests bear trumpets and the people compass the city. At the shout “the wall fell down flat,” and the people take the city.",
+ ["The text gives the manner of the taking, not a date."])
+s('r-ai','C','Ai','Near Bethel, West Bank',31.92,35.26,'I',["Joshua 7:1–5","Joshua 8:1–29"],
+ "Israel is smitten before Ai because of Achan’s sin, then takes it by an ambush. The text places Ai “beside Bethaven, on the east side of Bethel.”",
+ ["Ai’s site is debated; the marker is one proposal near Bethel."])
+s('r-gibeon','C','Gibeon and Ajalon','El-Jib, West Bank',31.85,35.18,'S',["Joshua 10:1–14"],
+ "Five kings of the Amorites attack Gibeon. Joshua says, “Sun, stand thou still upon Gibeon; and thou, Moon, in the valley of Ajalon.”",
+ ["Gibeon is named and its modern site is well attested; the valley of Ajalon lies to the west and is not marked separately."])
+s('r-hazor','C','Hazor','Tel Hazor, Israel',33.02,35.57,'S',["Joshua 11:1–11"],
+ "Jabin king of Hazor gathers the northern kings, and Joshua defeats them at the waters of Merom. “Hazor beforetime was the head of all those kingdoms,” and Joshua “burnt Hazor with fire.”",
+ ["The text names Hazor as head of those kingdoms; the map does not date the conquest."])
+s('r-shechem','C','Shechem','Nablus, West Bank',32.21,35.28,'S',["Joshua 24:1–26"],
+ "Joshua gathers the tribes to Shechem, and says, “choose you this day whom ye will serve.” “So Joshua made a covenant with the people that day, and set them a statute and an ordinance in Shechem.”",
+ ["Shechem lay between Ebal and Gerizim (Joshua 8:30–35); the map shows the town."])
+
+# ---- DAVID ----
+s('d-bethlehem','A','Bethlehem: the anointing','Bethlehem, West Bank',31.70,35.20,'S',["1 Samuel 16:1–13"],
+ "Samuel goes to Bethlehem and, of Jesse’s sons, anoints the youngest, who is keeping the sheep. “The LORD said, Arise, anoint him: for this is he,” and “the Spirit of the LORD came upon David from that day forward.”",
+ ["The text does not say how old David was."])
+s('d-elah','A','The Valley of Elah','Near Khirbet Qeiyafa, Israel',31.69,34.97,'S',["1 Samuel 17:1–11","1 Samuel 17:32–51"],
+ "The Philistines gather at Shochoh and pitch “in Ephesdammim,” and Israel is set in the valley of Elah. David prevails “over the Philistine with a sling and with a stone.”",
+ ["The valley is named; the exact spot of the fight is not."])
+s('d-gibeah','B','Gibeah: Saul’s house','Tell el-Ful, Jerusalem area',31.83,35.23,'C',["1 Samuel 18:6–11","1 Samuel 22:6"],
+ "The women sing of David’s ten thousands, and “Saul eyed David from that day and forward.” Saul twice casts a javelin at him in the house. Gibeah is where Saul abides.",
+ ["The javelin scene is set in Saul’s house; 1 Samuel 22:6 names Gibeah as his dwelling, and the map joins the two."])
+s('d-nob','B','Nob','Mount Scopus area, Jerusalem',31.80,35.25,'I',["1 Samuel 21:1–9","1 Samuel 22:9–19"],
+ "David comes to Ahimelech the priest at Nob and takes the shewbread and Goliath’s sword. Doeg the Edomite later tells Saul, and slays the priests of Nob.",
+ ["Nob’s site is not fixed; the marker is a proposed placement near Jerusalem."])
+s('d-gath','B','Gath','Tell es-Safi, Israel',31.70,34.84,'S',["1 Samuel 21:10–15"],
+ "David flees to Achish king of Gath and, in fear, “changed his behaviour before them, and feigned himself mad in their hands.”",
+ ["Gath is named; the site is the usual identification."])
+s('d-adullam','B','The cave of Adullam','Near Beit Guvrin, Israel',31.65,34.99,'I',["1 Samuel 22:1–2"],
+ "David escapes to the cave of Adullam. “Every one that was in distress, and every one that was in debt, and every one that was discontented, gathered themselves unto him,” and he becomes a captain over about four hundred men.",
+ ["Adullam is named as a city and a cave; the cave’s site is not fixed."])
+s('d-engedi','B','En-gedi','Ein Gedi, Israel',31.46,35.39,'S',["1 Samuel 23:29","1 Samuel 24:1–7"],
+ "Saul goes into a cave at En-gedi, and David cuts off the skirt of his robe. “The LORD forbid that I should do this thing unto my master, the LORD’S anointed.”",
+ ["En-gedi is named; the cave is not."])
+s('d-ziklag','B','Ziklag','Tell Halif area, Israel',31.38,34.85,'I',["1 Samuel 27:5–7","1 Samuel 30:1–6"],
+ "Achish gives David Ziklag, and David dwells “a full year and four months” there. When the Amalekites burn it, “David encouraged himself in the LORD his God.”",
+ ["Ziklag’s site is not fixed; the marker is a proposed placement."])
+s('d-hebron','C','Hebron','Hebron, West Bank',31.53,35.10,'S',["2 Samuel 2:1–4","2 Samuel 5:1–5"],
+ "Judah anoints David king at Hebron, and he reigns “seven years and six months.” Then “all the elders of Israel came to the king to Hebron,” and anoint him king over Israel.",
+ ["The text gives the length of the Hebron reign, not the dates."])
+s('d-jerusalem','C','Jerusalem: the city of David','Jerusalem',31.78,35.23,'S',["2 Samuel 5:6–10","2 Samuel 6:12–15"],
+ "David takes “the strong hold of Zion: the same is the city of David,” and brings up the ark with shouting.",
+ ["The text names Zion as the stronghold the city was taken from; the map shows Jerusalem, not the exact hill."])
+
+# ---- SAMSON ----
+s('sm-zorah','A','Zorah','Tzora, Israel',31.76,34.97,'S',["Judges 13:1–5","Judges 13:24–25"],
+ "The children of Israel are delivered into the hand of the Philistines forty years. The angel tells Manoah’s wife “thou shalt conceive, and bear a son,” and the child “shall be a Nazarite unto God from the womb.” “The Spirit of the LORD began to move him at times in the camp of Dan between Zorah and Eshtaol.”",
+ ["The map marks Zorah only; Eshtaol lies close by and is not marked separately."])
+s('sm-timnath','A','Timnath','Tel Batash, Israel',31.78,34.91,'S',["Judges 14:1–9","Judges 14:10–20"],
+ "Samson sees a Philistine woman at Timnath. A lion comes against him, and “the Spirit of the LORD came mightily upon him.” At the wedding he puts a riddle, and he goes down to Ashkelon to pay the debt.",
+ ["The text names the town Timnath; the modern site is the usual identification."])
+s('sm-ashkelon','A','Ashkelon','Ashkelon, Israel',31.66,34.56,'S',["Judges 14:19"],
+ "“He went down to Ashkelon, and slew thirty men of them,” and took their spoil.",
+ ["Ashkelon is named; the account says nothing more of the place."])
+s('sm-etam','A','Etam and Lehi','Judean foothills, West Bank (placement)',31.70,35.05,'I',["Judges 15:1–20"],
+ "He burns the Philistines’ corn with foxes and firebrands. Men of Judah bind him at “the top of the rock Etam.” At Lehi “a new jawbone of an ass” is in his hand, and he slays a thousand men. God clave a hollow place, and water came out.",
+ ["Neither Etam nor Lehi has a fixed site; the marker is a placement in Judah’s foothills."])
+s('sm-gaza1','B','Gaza: the gates','Gaza, Gaza Strip',31.50,34.46,'S',["Judges 16:1–3"],
+ "He goes to Gaza and, at midnight, takes “the doors of the gate of the city,” and carries them “up to the top of an hill that is before Hebron.”",
+ ["The hill is described only as before Hebron."])
+s('sm-sorek','B','The valley of Sorek','Nahal Sorek, Israel',31.76,34.95,'I',["Judges 16:4–20"],
+ "He loves Delilah “in the valley of Sorek,” and the lords of the Philistines offer her “eleven hundred pieces of silver.” After her third question he tells her, and “the LORD was departed from him.”",
+ ["The valley of Sorek is named; the map’s marker is a placement along it."])
+s('sm-gaza2','B','Gaza: the temple of Dagon','Gaza, Gaza Strip',31.50,34.46,'S',["Judges 16:21–31"],
+ "The Philistines put out his eyes and bring him down to Gaza. In Dagon’s house he prays, bows the pillars, and “the dead which he slew at his death were more than they which he slew in his life.” He had judged Israel twenty years.",
+ ["The account names the house of Dagon at Gaza without giving its site."])
+
+# ---- RUTH ----
+s('ru-moab','A','The country of Moab','Plateau east of the Dead Sea, Jordan',31.50,35.78,'C',["Ruth 1:1–5"],
+ "In the days when the judges ruled, a famine sends a man of Bethlehemjudah “to sojourn in the country of Moab.” His sons take wives of Moab, and he and his sons die there.",
+ ["The text names “the country of Moab”; the map’s marker is a placement."])
+s('ru-road','B','The road back','Dead Sea region (placement)',31.62,35.45,'C',["Ruth 1:6–22"],
+ "Naomi hears that “the LORD had visited his people in giving them bread,” and sets out. Ruth says, “thy people shall be my people, and thy God my God.” “They two went until they came to Bethlehem.”",
+ ["The text names no stops on the road."])
+s('ru-fields','C','Bethlehem: the barley harvest','Bethlehem, West Bank',31.70,35.20,'S',["Ruth 2:1–23"],
+ "Ruth gleans after the reapers, and “her hap was to light on a part of the field belonging unto Boaz.” Boaz tells his young men to leave handfuls for her.",
+ ["The text does not locate the field beyond Bethlehem; the map uses one marker for Bethlehem."])
+s('ru-floor','C','The threshing floor','Bethlehem, West Bank',31.70,35.20,'I',["Ruth 3:1–18"],
+ "Naomi sends Ruth to Boaz while he “winnoweth barley to night in the threshingfloor.” Ruth asks him to spread his skirt over her, “for thou art a near kinsman.”",
+ ["The threshing floor is not located beyond the town."])
+s('ru-gate','C','The gate of Bethlehem','Bethlehem, West Bank',31.70,35.20,'S',["Ruth 4:1–17"],
+ "Boaz sits in the gate with ten elders. The nearer kinsman declines, and the people say, “We are witnesses.” Obed is born and is “the father of Jesse, the father of David.” Study 82 reads the kinsman-redeemer in full.",
+ ["The text says nothing of what happens to the nearer kinsman afterward."])
+
+# ---- ELIJAH ----
+s('e-tishbe','A','Tishbe in Gilead','Gilead, Jordan (placement)',32.42,35.80,'I',["1 Kings 16:29–33","1 Kings 17:1"],
+ "Ahab, son of Omri, does more evil than all before him and marries Jezebel. “Elijah the Tishbite, who was of the inhabitants of Gilead,” says to him, “there shall not be dew nor rain these years, but according to my word.”",
+ ["The text names Tishbe “of Gilead”; the marker is a placement."])
+s('e-cherith','A','The brook Cherith','East of the Jordan (placement)',32.10,35.65,'I',["1 Kings 17:2–7"],
+ "The LORD sends him “by the brook Cherith, that is before Jordan.” “The ravens brought him bread and flesh in the morning,” and the brook dries up “because there had been no rain in the land.”",
+ ["Cherith is named “before Jordan”; its site is not fixed."])
+s('e-zarephath','A','Zarephath','Sarafand, Lebanon',33.46,35.29,'S',["1 Kings 17:8–24"],
+ "Elijah goes to Zarephath, which “belongeth to Zidon,” where a widow feeds him. “The barrel of meal shall not waste, neither shall the cruse of oil fail,” and her son is revived: “the soul of the child came into him again.”",
+ ["The text places Zarephath in the land of Zidon, outside Israel."])
+s('e-carmel','A','Mount Carmel','Mount Carmel, Israel',32.72,35.04,'S',["1 Kings 18:17–46"],
+ "Elijah calls the people to choose: “How long halt ye between two opinions?” “The fire of the LORD fell,” and the people say, “The LORD, he is the God.” After the drought, a cloud rises out of the sea.",
+ ["The text names Carmel; the exact spot of the altar is not named."])
+s('e-jezreel','A','Jezreel','Zerin, West Bank',32.56,35.33,'S',["1 Kings 18:45–46","1 Kings 21:1–19"],
+ "Elijah runs before Ahab “to the entrance of Jezreel.” Later Naboth refuses to sell his vineyard “hard by the palace of Ahab,” and Jezebel has him killed; Elijah meets Ahab in the vineyard.",
+ ["Jezreel is named for both scenes; the map uses one marker."])
+s('e-beersheba','B','Beersheba','Beersheba, Israel',31.25,34.79,'S',["1 Kings 19:1–4"],
+ "Jezebel threatens his life. Elijah “came to Beersheba, which belongeth to Judah,” leaves his servant, and prays, “It is enough; now, O LORD, take away my life.”",
+ ["The text says Beersheba belonged to Judah."])
+s('e-horeb','B','Horeb, the mount of God','Sinai, Egypt (traditional placement)',28.54,33.97,'S',["1 Kings 19:5–18"],
+ "He goes forty days and nights to Horeb, “the mount of God.” The LORD is not in the wind, the earthquake or the fire, but in “a still small voice,” and says, “Yet I have left me seven thousand in Israel.”",
+ ["Horeb is named; the map places it at the traditional Sinai site without claiming the text locates it."])
+s('e-abel','C','Abel-meholah','Jordan valley (placement)',32.42,35.52,'I',["1 Kings 19:16","1 Kings 19:19–21"],
+ "Elijah finds Elisha “plowing with twelve yoke of oxen” and “cast his mantle upon him.” Elisha kills the oxen and follows him.",
+ ["Abel-meholah is named; its site is not fixed."])
+s('e-bethel','C','Bethel','Beitin, West Bank',31.94,35.22,'S',["2 Kings 2:1–3","2 Kings 2:23–24"],
+ "They go down from Gilgal to Bethel, where the sons of the prophets say, “knowest thou that the LORD will take away thy master from thy head to day?” Later two she bears come out of the wood and tear forty and two children.",
+ ["Both scenes are told as written; the account does not explain further."])
+s('e-jericho','C','Jericho','Jericho, West Bank',31.87,35.44,'S',["2 Kings 2:4–5","2 Kings 2:15–22"],
+ "The sons of the prophets at Jericho ask the same. After Elijah is taken, Elisha heals the spring: “I have healed these waters; there shall not be from thence any more death or barren land.”",
+ ["The spring is not named beyond the city."])
+s('e-jordan','C','The Jordan: Elijah taken up','Jordan valley, near Jericho',31.84,35.55,'I',["2 Kings 2:6–14"],
+ "Elijah smites the waters, “they were divided hither and thither, so that they two went over on dry ground.” “There appeared a chariot of fire, and horses of fire,” and Elijah goes up by a whirlwind. Elisha takes up the mantle and asks, “Where is the LORD God of Elijah?”",
+ ["The place is named only as “by Jordan”; the marker is a placement."])
+s('e-shunem','D','Shunem','Solem, Israel',32.60,35.32,'S',["2 Kings 4:8–37"],
+ "“A great woman” builds Elisha a little chamber. She bears a son, who dies in the field. Elisha stretches himself on the child, “and the flesh of the child waxed warm,” and the child opens his eyes.",
+ ["Shunem is named; the account does not say how far the woman’s house is from the town."])
+s('e-dothan','D','Dothan','Tel Dothan, West Bank',32.41,35.25,'S',["2 Kings 6:8–23"],
+ "Syrian forces surround Dothan. Elisha says, “Fear not: for they that be with us are more than they that be with them,” and the young man sees “the mountain was full of horses and chariots of fire round about Elisha.”",
+ ["The text places the event at Dothan."])
+s('e-samaria','D','Samaria','Sebastia, West Bank',32.28,35.19,'S',["2 Kings 6:24–33","2 Kings 7:1–20"],
+ "The Syrians besiege Samaria and there is a great famine. Elisha says, “To morrow about this time shall a measure of fine flour be sold for a shekel, and two measures of barley for a shekel, in the gate of Samaria.”",
+ ["The account says the siege ends by the LORD making the Syrians hear a noise; it does not date the siege."])
+s('e-damascus','D','Damascus','Damascus, Syria',33.51,36.29,'S',["1 Kings 19:15–17","2 Kings 8:7–15"],
+ "Elijah is told to “anoint Hazael to be king over Syria.” Later Elisha comes to Damascus, and Hazael is told what he will do to Israel: “Because I know the evil that thou wilt do unto the children of Israel.”",
+ ["The text records Elisha’s word to Hazael; it does not say who anointed him."])
+
+# ---- CHURCHES ----
+s('c-patmos','P','Patmos','Patmos, Greece',37.31,26.55,'S',["Revelation 1:9–11"],
+ "John writes that he was “in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.” He is told to send what he sees “unto the seven churches which are in Asia.”",
+ ["The text names the island and the cause of his being there; it gives no detail of his stay."])
+s('c-ephesus','S','Ephesus','Selçuk, Turkey',37.94,27.34,'S',["Revelation 2:1–7"],
+ "The Lord knows their works, labour and patience, and that they have tried them “which say they are apostles, and are not.” “Thou hast left thy first love.” To him that overcometh, “will I give to eat of the tree of life.”",
+ ["The letter names the Nicolaitans and does not describe them."])
+s('c-smyrna','S','Smyrna','Izmir, Turkey',38.42,27.14,'S',["Revelation 2:8–11"],
+ "The Lord knows their “tribulation, and poverty, (but thou art rich),” and tells them, “Fear none of those things which thou shalt suffer.” “Be thou faithful unto death, and I will give thee a crown of life.”",
+ ["The letter names “ten days” of tribulation and does not say whether the figure is literal."])
+s('c-pergamos','S','Pergamos','Bergama, Turkey',39.12,27.18,'S',["Revelation 2:12–17"],
+ "The Lord knows they dwell “where Satan’s seat is,” and that Antipas “was slain among you.” He has a few things against them: some hold the doctrine of Balaam and of the Nicolaitans.",
+ ["The letter does not say what “Satan’s seat” was."])
+s('c-thyatira','S','Thyatira','Akhisar, Turkey',38.92,27.84,'S',["Revelation 2:18–29"],
+ "The Lord commends their works, charity and service, but has against them that they suffer “that woman Jezebel, which calleth herself a prophetess.” To him that overcometh, “I will give him the morning star.”",
+ ["The letter does not name the woman beyond “Jezebel.”"])
+s('c-sardis','S','Sardis','Sart, Turkey',38.49,28.04,'S',["Revelation 3:1–6"],
+ "“Thou hast a name that thou livest, and art dead.” The Lord tells them to be watchful, and says, “Thou hast a few names even in Sardis which have not defiled their garments.”",
+ ["The letter says nothing of the size of the church."])
+s('c-philadelphia','S','Philadelphia','Alaşehir, Turkey',38.35,28.52,'S',["Revelation 3:7–13"],
+ "The Lord says, “I have set before thee an open door, and no man can shut it: for thou hast a little strength, and hast kept my word.” “Behold, I come quickly: hold that fast which thou hast.”",
+ ["The letter does not say what the open door is."])
+s('c-laodicea','S','Laodicea','Near Denizli, Turkey',37.84,29.11,'S',["Revelation 3:14–22"],
+ "“Thou art neither cold nor hot.” “Because thou art lukewarm,” he says, “I will spue thee out of my mouth.” They say, “I am rich,” and do not know they are wretched. “Behold, I stand at the door, and knock.”",
+ ["The letter says nothing of the city’s water or trade."])
+
+# Modern country labels (Then and Now): names only, no borders; Israel and Palestine are left unlabelled.
+GLOBAL_SILENT=["Placements are the map’s, not the text’s, wherever a stop is tagged Shown by the context or Inferred.","The “Then and Now” names are modern places near the ancient sites; they are an aid to finding the place, not a claim about the exact site.","The map shows no modern borders, and it does not label the land of Israel and the West Bank by country."]
+
+LABELS={
+ 'lands':[('Mediterranean Sea',19.5,34.6,16),('Black Sea',34.0,43.2,14),('Persian Gulf',49.9,27.9,12),('Red Sea',35.5,26.2,12)],
+ 'routes':[('Mediterranean Sea',31.9,33.15,13),('Gulf of Suez',32.55,28.55,10),('Gulf of Aqaba',34.95,28.6,10),('EGYPT',31.75,29.55,13),('SINAI',33.6,29.5,13),('NEGEV',34.7,30.9,12),('EDOM',35.35,30.1,12),('MOAB',35.8,31.35,12),('CANAAN',35.0,32.55,12)],
+ 'david':[('PHILISTIA',34.72,31.46,12),('JUDAH',35.08,31.40,12),('Dead Sea',35.45,31.62,10)],
+ 'samson':[('Mediterranean Sea',34.37,31.75,11),('PHILISTIA',34.7,31.45,12),('JUDAH',35.12,31.55,12)],
+ 'ruth':[('Dead Sea',35.47,31.62,11),('MOAB',35.85,31.32,13),('JUDAH',35.2,31.88,12)],
+ 'elijah':[('Mediterranean Sea',34.1,32.7,11),('Sea of Galilee',35.62,32.82,8),('Dead Sea',35.47,31.45,9),('SAMARIA',35.0,32.20,10),('GILEAD',35.95,32.25,10),('SYRIA',36.15,33.35,11),('SINAI',33.9,28.95,11),('NEGEV',34.7,30.6,11)],
+ 'churches':[('Aegean Sea',26.45,38.2,13),('ASIA',28.95,38.95,13)],
+}
