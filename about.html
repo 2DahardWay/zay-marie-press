@@ -102,7 +102,7 @@
 <script>
 /* Counts: typed numbers are the fallback; studies come from site.js, questions from the search index. Commentary (40) and companions (66) are set by hand. */
 document.addEventListener('DOMContentLoaded',function(){
-try{if(typeof digitalStudyPageCounts==='object'){var n=Object.keys(digitalStudyPageCounts).length;if(n>0)document.getElementById('ab-n-studies').textContent=n;}}catch(e){}
+try{if(typeof digitalStudyPageCounts==='object'){var n=Object.keys(digitalStudyPageCounts).length;if(n>0)document.getElementById('ab-n-studies').textContent=n;}}catch(e){}try{fetch('resource-library.js').then(function(r){return r.text()}).then(function(t){var m=t.match(/\{id:\d+,/g);if(m&&m.length>0)document.getElementById('ab-n-res').textContent=m.length;}).catch(function(){});}catch(e){}
 try{fetch('assets/reader-questions-index.json').then(function(r){return r.json()}).then(function(d){if(d&&d.length)document.getElementById('ab-n-questions').textContent=d.length}).catch(function(){})}catch(e){}
 });
 </script>
