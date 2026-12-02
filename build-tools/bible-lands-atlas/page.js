@@ -36,6 +36,7 @@ function draw(){placed=[];VB=VW(view);var G=M.geo;
  svg.appendChild(svgEl('rect',{x:0,y:0,width:PR.W,height:PR.H,fill:'#0e2a4a'}));
  svg.appendChild(svgEl('path',{d:G.land,fill:'#22395a','fill-rule':'evenodd',stroke:'#3a5780','stroke-width':1.2*s}));
  if(G.lakes)svg.appendChild(svgEl('path',{d:G.lakes,fill:'#0e2a4a',stroke:'#3a5780','stroke-width':1*s}));
+ (M.lines||[]).forEach(function(l){if(hidden.F)return;var d='';l.p.forEach(function(q,i){d+=(i?'L':'M')+X(q[1])+','+Y(q[0])});svg.appendChild(svgEl('path',{d:d,fill:'none',stroke:'#4a78b0','stroke-width':1.6*s,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.9}))});
  if(G.rivers)svg.appendChild(svgEl('path',{d:G.rivers,fill:'none',stroke:'#4a78b0','stroke-width':1.5*s,'stroke-linecap':'round'}));
  function lab(t,x,y,f,c,up){svg.appendChild(svgEl('text',{x:x,y:y,'font-size':f*s,fill:c,'font-style':up?'normal':'italic','letter-spacing':up?(1.5*s):0,'text-anchor':'middle','font-family':'Georgia,serif','pointer-events':'none'},t))}
  (D.labels[M.id]||[]).forEach(function(l){var sea=/Sea|Gulf/.test(l[0]);var x=X(l[1]),y=Y(l[2]);if(x<VB[0]||x>VB[0]+VB[2]||y<VB[1]||y>VB[1]+VB[3])return;lab(l[0],x,y,(l[3]||11)*(M.id==='lands'?1.4:1),sea?'#8fb2dd':'#7f9cc4',!sea&&l[0]===l[0].toUpperCase())});
@@ -68,7 +69,7 @@ function labels(svg,gs,s){
  gs.forEach(function(g){var p=g._pl;placed.push([p.px-14*s,p.py-14*s,p.px+14*s,p.py+14*s])});
  gs.sort(function(a,b){return (b._sel?1:0)-(a._sel?1:0)});
  gs.forEach(function(g){var p=g._pl,fs=12.5*s,w=g._lab.length*fs*.6+4*s,h=fs*1.2,ok=false;
-  var pos=[[p.px+15*s,0],[p.px-15*s-w,0],[p.px-w/2,17*s+h/2],[p.px-w/2,-17*s-h/2]];
+  var pos=[[p.px+15*s,0],[p.px-15*s-w,0],[p.px-w/2,17*s+h/2],[p.px-w/2,-17*s-h/2],[p.px+13*s,16*s+h/2],[p.px+13*s,-16*s-h/2],[p.px-13*s-w,16*s+h/2],[p.px-13*s-w,-16*s-h/2]];
   for(var i=0;i<pos.length;i++){var dy=pos[i][1],r=[pos[i][0],p.py+dy-h/2,pos[i][0]+w,p.py+dy+h/2];if(free(r)){placed.push(r);g.appendChild(svgEl('text',{x:pos[i][0],y:p.py+dy+4*s,'font-size':fs,'font-weight':700,fill:'#f7f7f2','font-family':'Arial,sans-serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3.4*s,'stroke-linejoin':'round','pointer-events':'none'},g._lab));ok=true;
     if(nowOn){var fs2=10.5*s,w2=g._now.length*fs2*.56+4*s,r2=[pos[i][0],p.py+dy+h/2+0.5*s,pos[i][0]+w2,p.py+dy+h/2+fs2*1.25];if(free(r2)){placed.push(r2);g.appendChild(svgEl('text',{x:pos[i][0],y:p.py+dy+h/2+fs2*.95,'font-size':fs2,fill:'#8fe0e0','font-style':'italic','font-family':'Georgia,serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3*s,'stroke-linejoin':'round','pointer-events':'none'},g._now))}}
     break}}})}
@@ -80,7 +81,7 @@ function seq(){var h='',last='';ST.forEach(function(s){if(s.ph!==last){last=s.ph
  h+='<li><button style="--c:'+PH[s.ph].color+'" data-go="'+s.id+'" aria-pressed="'+(cur===s)+'"><span class="n">'+s.n+'</span><span>'+e(s.label)+'</span><span class="q">'+LOC[s.loc][0]+'</span></button></li>';
  var nx=ST[s.n];if(!nx||nx.ph!==s.ph)h+='</ul>'});document.getElementById('seq').innerHTML=h}
 function maps(){var h='',gs=[],by={};D.maps.forEach(function(m){if(!by[m.group]){by[m.group]=[];gs.push(m.group)}by[m.group].push(m)});
- var SUB={'Lands and Empires':'The powers around the land','Routes into the Promised Land':'Egypt, Sinai and Canaan','Bible Story Maps':'Four stories on the land','The Seven Churches':'Patmos and Asia'};
+ var SUB={'Lands and Empires':'The land and the powers around it','Routes into the Promised Land':'Egypt, Sinai and Canaan','Bible Story Maps':'Four stories on the land','The Seven Churches':'Patmos and Asia'};
  gs.forEach(function(g){h+='<div class="mgrp"><h3>'+e(g)+'</h3><small>'+e(SUB[g]||'')+'</small>';by[g].forEach(function(m){h+='<button class="chip" data-map="'+m.id+'" aria-pressed="'+(M&&M.id===m.id)+'">'+e(m.tab)+'</button>'});h+='</div>'});
  document.getElementById('maps').innerHTML=h}
 function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEach(function(p){PH[p.id]=p});hidden={};cur=null;view=M.start;PL={};PLK=[];
@@ -94,7 +95,7 @@ function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEac
 function setView(v){view=v;chips();draw()}
 function select(id,scroll){var s=null;ST.forEach(function(x){if(x.id===id)s=x});if(!s)return;cur=s;
  if(hidden[s.ph]){hidden[s.ph]=false;chips()}
- var pl=PL[s.pk];if(!inView(view,pl.x,pl.y)){for(var i=0;i<M.vorder.length;i++)if(inView(M.vorder[i],pl.x,pl.y)){view=M.vorder[i];break}chips()}
+ var pl=PL[s.pk];if(M.zoom&&M.zoom[1].indexOf(s.id)>=0&&view!==M.zoom[0]){view=M.zoom[0];chips()}else if(!inView(view,pl.x,pl.y)){for(var i=0;i<M.vorder.length;i++)if(inView(M.vorder[i],pl.x,pl.y)){view=M.vorder[i];break}chips()}
  draw();panel();seq();try{history.replaceState(null,'','#'+id)}catch(x){}
  var p=document.getElementById('panel');if(scroll==='map')document.getElementById('map').scrollIntoView();else if(scroll&&window.innerWidth<=900){p.scrollIntoView({block:'start'})}}
 function init(){

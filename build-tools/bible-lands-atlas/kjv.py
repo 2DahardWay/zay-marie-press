@@ -2,6 +2,7 @@ import json,re,os
 D='/home/claude/aruljohn/bible-kjv/'
 _c={}
 def book(b):
+    b={'Psalm':'Psalms'}.get(b,b)
     if b not in _c:
         _c[b]={ (int(c['chapter']),int(v['verse'])):v['text'] for c in json.load(open(D+b.replace(' ','')+'.json'))['chapters'] for v in c['verses']}
     return _c[b]

@@ -13,6 +13,14 @@ M(id='lands',group='Lands and Empires',tab='Lands and empires',title='The Powers
   when=[('The land promised','Genesis 12; the patriarchs'),('Egypt','Joseph to the Exodus'),('Assyria','Israel carried away, 722 BC'),('Babylon','Jerusalem taken, 605–586 BC'),('Persia','Cyrus’s decree, 539–538 BC'),('Greece','Fourth century BC'),('Rome','In power in the Gospels and Acts')],
   intro="Six powers are named again and again from Genesis to Acts. Each marker sits where the text names the power’s land or city, and each stop shows the passage that puts it into the story of Israel.",
   silent=["Daniel 2 and 7 describe four kingdoms; Daniel 8 names “Media and Persia” and “Grecia.” This map does not choose which power the fourth kingdom of Daniel 2 and 7 is.","Dates are approximate and follow the usual dating of the empires; the text itself gives regnal years, not calendar dates.","A marker is a placement: Egypt and Greece are lands, not cities, and the map places each at a point in the land."])
+M(id='israel',group='Lands and Empires',tab='The land of Israel',title='The Land of Israel',sub='Dan to Beersheba, and the lands east of the Jordan',
+  bbox=(30.3,33.5,33.6,36.3),start='centre',vorder=['jerusalem','north','centre','south','whole'],legs=False,zoom=('jerusalem',['is-jerusalem','is-olivet','is-moriah','is-zion']),
+  views={'whole':('The whole land',(30.3,33.5,33.6,36.3)),'north':('Galilee and the north',(32.3,33.5,34.7,36.3)),'centre':('Jezreel to Judah',(31.2,32.7,34.5,36.2)),'south':('The south',(30.3,31.7,33.6,35.9)),'jerusalem':('Jerusalem and its hills',(31.755,31.805,35.205,35.265))},
+  phases=[('A','The North','Dan to Carmel','#d4af37'),('B','Jezreel and Samaria','Megiddo to Bethel','#e5534b'),('C','Judah and the Coast','Joppa to Gaza','#4f9de8'),('D','The South','Beersheba to Kadesh','#3aa05f'),('E','East of the Jordan','Gilead and Moab','#b07be0'),('F','Mountains and Rivers','Hills and watercourses','#8fb86a')],
+  lines=[('Kishon',[(32.55,35.33),(32.60,35.20),(32.66,35.11),(32.72,35.07),(32.80,35.03)]),('Kanah',[(32.17,35.12),(32.15,35.00),(32.12,34.92),(32.10,34.84)]),('Jabbok',[(31.95,35.95),(32.07,35.93),(32.17,35.82),(32.17,35.65),(32.15,35.55)]),('Arnon',[(31.40,36.05),(31.46,35.88),(31.48,35.72),(31.47,35.58)]),('Zered',[(30.95,35.85),(31.02,35.70),(31.10,35.55),(31.15,35.47)]),('Besor',[(31.17,34.85),(31.28,34.65),(31.38,34.50),(31.45,34.39)])],
+  when=[('The patriarchs','Abraham to Joseph'),('The conquest and the judges','Joshua to Samuel'),('The united kingdom','Saul, David and Solomon'),('The divided kingdom','Israel and Judah'),('Exile and return','Babylon to Ezra and Nehemiah')],
+  intro="Dan to Beersheba is the Old Testament’s own way of naming the whole land. This map puts the places the text names where they lie today, from Hermon in the north to Kadesh in the south and Gilead across the Jordan, so a reader can see the ground each story stands on. The mountains and rivers the text names are marked too, and the green chip hides or shows them.",
+  silent=["The streams are drawn along the modern watercourses that match the text’s names and are approximate; the text names them and does not trace their courses.","The tribal boundaries, the border between Israel and Judah after Solomon, and the provinces of the empires are described in words in the text; this map draws none of them.","Many sites are known only by a modern proposal; each is tagged Inferred and the stop says so.","The map shows only places the text names, and it does not rank them or say which events happened where beyond what each passage states."])
 M(id='routes',group='Routes into the Promised Land',tab='Exodus and conquest',title='From Egypt to the Land',sub='The exodus, the wilderness, the east bank and the conquest',
   bbox=(27.8,33.3,31.4,36.1),start='whole',vorder=['sinai','south','canaan','whole'],
   views={'whole':('The whole route',(27.8,33.3,31.4,36.1)),'sinai':('Egypt to Sinai',(27.9,31.0,31.5,34.8)),'south':('Kadesh and Edom',(29.9,31.9,33.9,36.0)),'canaan':('Canaan',(31.4,33.25,34.8,36.0))},
@@ -281,10 +289,147 @@ s('c-laodicea','S','Laodicea','Near Denizli, Turkey',37.84,29.11,'S',["Revelatio
  ["The letter says nothing of the city’s water or trade."])
 
 # Modern country labels (Then and Now): names only, no borders; Israel and Palestine are left unlabelled.
+# ---- THE LAND OF ISRAEL ----
+s('is-dan','A','Dan','Tel Dan',33.248,35.652,'S',["Judges 18:27–29","Judges 20:1"],
+ "The tribe of Dan takes the city of Laish and names it Dan, after the father of the tribe. From then on “from Dan even to Beersheba” names the whole land from north to south.",
+ ["Judges 18 does not date the move of the tribe of Dan to the north."])
+s('is-hazor','A','Hazor','Tel Hazor',33.017,35.568,'S',["Joshua 11:10–11"],
+ "Joshua turns back and takes Hazor, which “beforetime was the head of all those kingdoms,” and burns it with fire.",
+ ["The passage gives no date for the burning of Hazor."])
+s('is-chinnereth','A','The sea of Chinnereth','Lake Kinneret (Sea of Galilee)',32.83,35.59,'S',["Numbers 34:11"],
+ "The eastern border of the land is drawn along “the sea of Chinnereth eastward.” The Gospels call the same water the sea of Galilee.",
+ ["Numbers 34 describes the border in words and does not mark every point of it."])
+s('is-hermon','A','Mount Hermon','Mount Hermon (Jabal ash-Shaykh)',33.416,35.857,'S',["Deuteronomy 3:8–9"],
+ "Moses names the land taken east of the Jordan “from the river of Arnon unto mount Hermon,” and records the other names the Sidonians and the Amorites gave the mountain.",
+ ["The passage gives the northern limit of the land taken east of the Jordan and says nothing about the land west of it."])
+s('is-tabor','A','Mount Tabor','Mount Tabor',32.687,35.39,'S',["Judges 4:6","Judges 4:14"],
+ "Deborah tells Barak to “draw toward mount Tabor” with ten thousand men, and Barak goes down from the mountain against Sisera.",
+ ["The text names the mountain and gives no more of the route to the battle."])
+s('is-carmel','A','Mount Carmel','Mount Carmel, near Haifa',32.74,35.04,'S',["1 Kings 18:19–20"],
+ "Elijah tells Ahab to gather all Israel “unto mount Carmel,” and Ahab sends to all the children of Israel and gathers the prophets there.",
+ ["The passage names the mountain and does not name the exact spot on it."])
+s('is-megiddo','B','Megiddo','Tel Megiddo',32.585,35.185,'S',["Judges 5:19","2 Kings 23:29–30"],
+ "Deborah’s song places the kings’ battle by “the waters of Megiddo.” Centuries later Josiah goes out against Pharaoh Necho and is slain there.",
+ ["The two passages do not link the two events."])
+s('is-jezreel','B','Jezreel','Zer‘in',32.557,35.325,'S',["1 Kings 21:1"],
+ "Naboth the Jezreelite has a vineyard in Jezreel, “hard by the palace of Ahab king of Samaria.”",
+ ["The verse says the palace was near the vineyard and does not say how far apart they were."])
+s('is-gilboa','B','Mount Gilboa','Mount Gilboa',32.50,35.40,'S',["1 Samuel 31:1"],
+ "The Philistines fight against Israel, and the men of Israel flee and fall down slain “in mount Gilboa.”",
+ ["The verse names the mountain and does not name the exact place of the battle."])
+s('is-dothan','B','Dothan','Tell Dothan, near Jenin, West Bank',32.42,35.25,'S',["Genesis 37:17"],
+ "Joseph goes after his brothers and finds them “in Dothan,” where he is sold.",
+ ["The verse says only that the brothers had gone from Shechem to Dothan."])
+s('is-samaria','B','Samaria','Sebastia, West Bank',32.277,35.19,'S',["1 Kings 16:24"],
+ "Omri “bought the hill Samaria of Shemer for two talents of silver” and builds the city on it, naming it for Shemer.",
+ ["The verse gives the price and the former owner’s name, and no date."])
+s('is-shechem','B','Shechem, Ebal and Gerizim','Tell Balata, near Nablus, West Bank',32.213,35.284,'S',["Deuteronomy 11:29","Joshua 24:1"],
+ "Moses commands that “the blessing upon mount Gerizim, and the curse upon mount Ebal” be set at the entrance to the land, and Joshua later gathers “all the tribes of Israel to Shechem.”",
+ ["The passages name the mountains and the city and do not give the distance between them."])
+s('is-shiloh','B','Shiloh','Khirbet Seilun, West Bank',32.055,35.29,'S',["Joshua 18:1"],
+ "The whole congregation of Israel assembles at Shiloh and sets up “the tabernacle of the congregation there.”",
+ ["The verse does not say how long the tabernacle stood at Shiloh."])
+s('is-bethel','B','Bethel','Beitin, West Bank',31.93,35.24,'S',["Genesis 28:19"],
+ "Jacob wakes from his dream and “called the name of that place Bethel,” though the city had been called Luz.",
+ ["The identification of Bethel with the modern site rests on the preserved name and is not certain."])
+s('is-joppa','C','Joppa','Jaffa, Tel Aviv-Yafo',32.054,34.75,'S',["Jonah 1:3"],
+ "Jonah flees from the LORD and “went down to Joppa,” where he finds a ship going to Tarshish.",
+ ["The verse names the port and does not say where Tarshish lay."])
+s('is-gibeon','C','Gibeon','El-Jib, West Bank',31.85,35.18,'S',["Joshua 10:2"],
+ "The five kings of the Amorites fear because Gibeon “was a great city, as one of the royal cities,” and the men of it were mighty.",
+ ["The verse gives the city’s standing and says nothing about its size in numbers."])
+s('is-jerusalem','C','Jerusalem','Jerusalem',31.78,35.235,'S',["2 Samuel 5:6–7"],
+ "David takes “the strong hold of Zion: the same is the city of David.”",
+ ["The passage gives no date and does not describe the walls or the layout of the city."])
+s('is-bethlehem','C','Bethlehem','Bethlehem, West Bank',31.704,35.2,'S',["Micah 5:2"],
+ "Micah says that Bethlehem Ephratah, “though thou be little among the thousands of Judah,” is the place from which the ruler in Israel will come.",
+ ["The verse names the town and does not give its size in numbers."])
+s('is-jericho','C','Jericho','Tell es-Sultan, near Jericho, West Bank',31.87,35.444,'S',["Joshua 6:20"],
+ "At the shout of the people “the wall fell down flat,” and the people go up into the city.",
+ ["The verse does not describe the wall and does not give a date."])
+s('is-hebron','C','Hebron','Hebron, West Bank',31.53,35.095,'S',["Genesis 23:19"],
+ "Abraham buries Sarah in the cave of the field of Machpelah before Mamre: “the same is Hebron in the land of Canaan.”",
+ ["The verse names the place and does not describe the cave."])
+s('is-lachish','C','Lachish','Tel Lachish',31.565,34.848,'S',["2 Kings 18:14"],
+ "Hezekiah “sent to the king of Assyria to Lachish” and says, “I have offended.”",
+ ["The verse does not describe the siege of Lachish itself."])
+s('is-gath','C','Gath','Tell es-Safi (proposed)',31.70,34.84,'I',["1 Samuel 17:4"],
+ "The Philistine champion Goliath comes out of the camp, “named Goliath, of Gath.”",
+ ["The site of Gath is proposed and not settled, so the marker is a placement."])
+s('is-gaza','C','Gaza','Gaza City',31.50,34.466,'S',["Judges 16:21"],
+ "The Philistines take Samson, put out his eyes, and “brought him down to Gaza.”",
+ ["The verse does not say how far the road from the hill country to Gaza ran."])
+s('is-engedi','C','En-gedi','Ein Gedi, by the Dead Sea',31.46,35.39,'S',["1 Samuel 24:1"],
+ "Saul is told, “Behold, David is in the wilderness of Engedi.”",
+ ["The verse names the wilderness and does not name the cave."])
+s('is-gerar','D','Gerar','Tel Haror (proposed)',31.39,34.60,'I',["Genesis 26:1"],
+ "In a famine Isaac goes “unto Abimelech king of the Philistines unto Gerar.”",
+ ["The site of Gerar is proposed and not settled, so the marker is a placement."])
+s('is-beersheba','D','Beersheba','Beersheba',31.25,34.79,'S',["Genesis 21:31"],
+ "Abraham and Abimelech swear an oath, and Abraham “called that place Beersheba.”",
+ ["The verse gives the reason for the name and does not describe the well."])
+s('is-kadesh','D','Kadesh-barnea','Ain Qudeirat (proposed)',30.67,34.42,'I',["Joshua 10:41","Numbers 13:26"],
+ "Joshua smites the land “from Kadeshbarnea even unto Gaza,” and the wilderness of Paran at Kadesh is where the spies had returned to Moses and Aaron (Numbers 13:26).",
+ ["The site of Kadesh-barnea is proposed and not settled, so the marker is a placement."])
+s('is-egypt','D','The river of Egypt','Wadi el-Arish, Egypt (proposed)',31.08,33.83,'I',["Numbers 34:5"],
+ "The southern border of the land runs from Azmon “unto the river of Egypt,” and ends at the sea.",
+ ["Interpreters differ on which watercourse the text means; the map marks the usual proposal and takes no side."])
+s('is-ramoth','E','Ramoth-gilead','Tell Ramith, Jordan (proposed)',32.55,36.0,'I',["1 Kings 22:3"],
+ "Ahab asks his servants, “Know ye that Ramoth in Gilead is ours?” and Syria still holds it.",
+ ["The site is proposed and not settled, so the marker is a placement."])
+s('is-jabesh','E','Jabesh-gilead','Tell Maqlub, Jordan (proposed)',32.40,35.65,'I',["1 Samuel 31:11–13"],
+ "When the men of Jabesh-gilead hear what the Philistines did to Saul, the valiant men go “all night, and took the body of Saul.”",
+ ["The site is proposed and not settled, so the marker is a placement."])
+s('is-succoth','E','Succoth','Tell Deir Alla, Jordan (proposed)',32.22,35.55,'I',["Genesis 33:17"],
+ "After meeting Esau, Jacob journeys to Succoth and “built him an house” and makes booths for his cattle.",
+ ["The site is proposed and not settled, so the marker is a placement."])
+s('is-jabbok','F','The river Jabbok','Zarqa River, Jordan',32.17,35.72,'C',["Genesis 32:22","Deuteronomy 3:16"],
+ "Jacob rises in the night and “passed over the ford Jabbok” with his wives and his children. Moses names the river Jabbok as “the border of the children of Ammon.”",
+ ["The verses name the ford and the river and not the point where Jacob crossed."])
+s('is-heshbon','E','Heshbon','Tall Hisban, Jordan',31.80,35.80,'S',["Numbers 21:25–26"],
+ "Israel dwells in the cities of the Amorites, and “Heshbon was the city of Sihon the king of the Amorites.”",
+ ["The identification with the modern site is common and not certain."])
+s('is-dibon','E','Dibon','Dhiban, Jordan',31.50,35.78,'S',["Numbers 32:34"],
+ "The tribe of Gad takes the land east of the Jordan, and “the children of Gad built Dibon,” with Ataroth and Aroer.",
+ ["The verse names the towns and does not give the dates of the building."])
+
+# ---- MOUNTAINS AND RIVERS ----
+s('is-kishon','F','The river Kishon','Kishon River (Nahal Qishon)',32.72,35.08,'C',["Judges 5:21"],
+ "In Deborah’s song “The river of Kishon swept them away, that ancient river, the river Kishon.”",
+ ["The verse does not say where on the river the army was swept away."])
+s('is-kanah','F','The river Kanah','Nahal Kanah, West Bank',32.12,34.92,'C',["Joshua 16:8"],
+ "The border of Ephraim goes out from Tappuah westward “unto the river Kanah.”",
+ ["The identification with the modern stream is proposed and the course is approximate."])
+s('is-olivet','F','Mount Olivet','Mount of Olives, Jerusalem',31.778,35.245,'S',["2 Samuel 15:30"],
+ "David flees Jerusalem and goes up “the ascent of mount Olivet,” weeping, with his head covered and his feet bare.",
+ ["The verse names the ascent and does not describe the road."])
+s('is-moriah','F','Mount Moriah','Temple Mount, Jerusalem',31.778,35.235,'C',["2 Chronicles 3:1","Genesis 22:2"],
+ "Solomon begins to build the house of the LORD at Jerusalem “in mount Moriah.” Genesis names “the land of Moriah” as the place of Abraham’s offering and does not name a mountain.",
+ ["The two passages are not joined in the text; the map marks only the mountain 2 Chronicles names."])
+s('is-zion','F','Mount Zion','City of David, Jerusalem',31.772,35.228,'C',["Psalm 48:2"],
+ "The psalm sings that “the joy of the whole earth, is mount Zion,” on the sides of the north, the city of the great King.",
+ ["The name Zion is used in the text for more than one part of Jerusalem, so the marker is a placement."])
+s('is-jordan','F','The Jordan','Jordan River, near Jericho',31.80,35.535,'S',["Joshua 3:15–17"],
+ "When the priests who bear the ark come to the Jordan, the waters from above stand and rise up “upon an heap,” and all Israel passes over on dry ground.",
+ ["The passage names the place of the crossing only as “right against Jericho.”"])
+s('is-nebo','F','Mount Nebo','Mount Nebo, Jordan',31.767,35.725,'C',["Deuteronomy 34:1"],
+ "Moses goes up from the plains of Moab “unto the mountain of Nebo, to the top of Pisgah, that is over against Jericho.”",
+ ["The text names Nebo and Pisgah together and does not fix the exact summit."])
+s('is-arnon','F','The river Arnon','Wadi Mujib, Jordan',31.47,35.72,'C',["Numbers 21:13"],
+ "The text records that “Arnon is the border of Moab, between Moab and the Amorites.”",
+ ["The verse names the river as a border and does not trace its course."])
+s('is-zered','F','The brook Zered','Wadi Hasa, Jordan (proposed)',31.07,35.58,'I',["Deuteronomy 2:13"],
+ "Moses tells Israel, “get you over the brook Zered,” and they go over it.",
+ ["The identification with the modern wadi is proposed, so the marker is a placement."])
+s('is-besor','F','The brook Besor','Wadi Gaza (proposed)',31.35,34.55,'I',["1 Samuel 30:9–10"],
+ "David and his six hundred men “came to the brook Besor,” where those who were too faint stay behind.",
+ ["The identification with the modern wadi is proposed, so the marker is a placement."])
+
 GLOBAL_SILENT=["Placements are the map’s, not the text’s, wherever a stop is tagged Shown by the context or Inferred.","The “Then and Now” names are modern places near the ancient sites; they are an aid to finding the place, not a claim about the exact site.","The map shows no modern borders, and it does not label the land of Israel and the West Bank by country."]
 
 LABELS={
  'lands':[('Mediterranean Sea',19.5,34.6,16),('Black Sea',34.0,43.2,14),('Persian Gulf',49.9,27.9,12),('Red Sea',35.5,26.2,12)],
+ 'israel':[('Mediterranean Sea',34.05,32.3,13),('Sea of Galilee',35.62,32.93,8),('Dead Sea',35.52,31.3,10),('GALILEE',35.15,32.92,11),('SAMARIA',35.05,32.38,11),('JUDAH',35.0,31.6,11),('NEGEV',34.9,30.95,11),('GILEAD',35.95,32.2,11),('MOAB',35.9,31.35,11),('EDOM',35.45,30.55,11)],
  'routes':[('Mediterranean Sea',31.9,33.15,13),('Gulf of Suez',32.55,28.55,10),('Gulf of Aqaba',34.95,28.6,10),('EGYPT',31.75,29.55,13),('SINAI',33.6,29.5,13),('NEGEV',34.7,30.9,12),('EDOM',35.35,30.1,12),('MOAB',35.8,31.35,12),('CANAAN',35.0,32.55,12)],
  'david':[('PHILISTIA',34.72,31.46,12),('JUDAH',35.08,31.40,12),('Dead Sea',35.45,31.62,10)],
  'samson':[('Mediterranean Sea',34.37,31.75,11),('PHILISTIA',34.7,31.45,12),('JUDAH',35.12,31.55,12)],
