@@ -40,6 +40,7 @@ RESOURCE_PAGES = {
     "second-coming-map.html": ("Second Coming Map", "interactive map"),
     "jesus-ministry-map.html": ("The Lord's Ministry Route Map", "interactive map"),
     "paul-missionary-journeys.html": ("Paul's Missionary Journeys", "interactive map"),
+    "bible-lands-atlas.html": ("Bible Lands Atlas", "interactive map"),
     "acts-overlap-visual-guide.html": ("Acts Overlap Visual Guide", "free resource"),
     "building-biblical-doctrine.html": ("Building Biblical Doctrine", "free resource"),
     "historical-drift.html": ("Historical Drift", "free resource"),
@@ -256,6 +257,15 @@ def main():
             iid = "R-" + f.replace(".html", "")
             process_page(p, iid, kind.title() if kind != "interactive map" else "Interactive Map", mode, "Free resources" if kind not in ("book", "course") else kind.title(),
                          None, key_all=(kind == "interactive map"))
+    # the Bible Lands Atlas keeps its passages in script data, not page text: add them as key passages
+    atlas = os.path.join(ROOT, "build-tools", "bible-lands-atlas", "stops.py")
+    if os.path.exists(atlas):
+        sys.path.insert(0, os.path.dirname(atlas))
+        import stops as _atlas
+        n = sum(add_cov("R-bible-lands-atlas", "; ".join(t[7]), "key") for t in _atlas.S)
+        for r in registry:
+            if r["id"] == "R-bible-lands-atlas":
+                r["key_passages"] = n
     # resource library entries (PDF resources without their own page)
     rl = os.path.join(ROOT, "resource-library.js")
     if os.path.exists(rl):
