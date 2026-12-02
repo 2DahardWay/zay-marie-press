@@ -6139,5 +6139,20 @@
   "question": "",
   "source": "page",
   "key_passages": 147
+ },
+ {
+  "id": "R-eschatology-overview",
+  "type": "Free Resource",
+  "mode": "resource",
+  "series": "Free resources",
+  "n": null,
+  "title": "Eschatology: A Survey of the Views",
+  "subtitle": "What It Covers, the Millennial Views Compared, and Where This Library Stands",
+  "slug": "eschatology.html",
+  "pages": null,
+  "price": "",
+  "question": "What positions do Christians hold on the last things, how do they differ, and where does this library stand?",
+  "source": "page",
+  "key_passages": 22
  }
 ]
