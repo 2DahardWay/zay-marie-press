@@ -6154,5 +6154,20 @@
   "question": "What positions do Christians hold on the last things, how do they differ, and where does this library stand?",
   "source": "page",
   "key_passages": 22
+ },
+ {
+  "id": "R-revelation-chronological-event-map",
+  "type": "Interactive Map",
+  "mode": "resource",
+  "series": "Free resources",
+  "n": null,
+  "title": "The Book of Revelation: Chronological Event Map",
+  "subtitle": "",
+  "slug": "revelation-chronological-event-map.html",
+  "pages": null,
+  "price": "",
+  "question": "What does the book of Revelation’s own order show, where does the text establish chronological relationships, and how are judgment sequences, explanatory sections and recurring figures marked within it?",
+  "source": "page",
+  "key_passages": 0
  }
 ]
