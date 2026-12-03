@@ -19,7 +19,7 @@ if(!f){if(/^assets\/[A-Za-z0-9_\-.]+\.pdf$/.test(k||'')){var nm=k.replace(/^asse
 var ref='';try{var u=new URL(document.referrer);if(u.origin===location.origin&&u.pathname.indexOf('pdf-viewer')<0)ref=u.pathname+u.search+u.hash}catch(e){}
 var back=ref||f[2];
 document.getElementById('t').textContent=f[0];document.title=f[0]+' | Zay-Marie Press';document.getElementById('dl').href=f[1];
-document.getElementById('x').addEventListener('click',function(){try{window.close()}catch(e){}setTimeout(function(){if(ref&&history.length>1){history.back()}else{location.replace(back)}},120)});
+document.getElementById('x').addEventListener('click',function(){if(ref&&history.length>1){history.back();return}if(window.opener){try{window.close()}catch(e){}}setTimeout(function(){location.replace(back)},150)});
 var pg=document.getElementById('pg'),m=document.getElementById('m');
 function fail(){m.innerHTML='The viewer could not load here. <a href="'+f[1]+'">Open the PDF directly</a> or use Download PDF above.';}
 try{
