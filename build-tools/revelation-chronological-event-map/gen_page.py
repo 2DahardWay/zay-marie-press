@@ -1,4 +1,7 @@
 """Writes revelation-chronological-event-map.html. Run from repo root after gen_derivatives.py."""
+import sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from walk_content import section
 PAGE = r'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Revelation Chronological Event Map | Zay-Marie Press</title>
 <meta name="description" content="Explore Revelation 1–22 in a panoramic visual map showing the book’s canonical order, judgment sequences, major events and established chronological relationships."/>
@@ -28,7 +31,7 @@ figcaption{font-size:14px;color:#9aa6b8;margin:10px 0 0;text-align:center}
 .dlnote{text-align:center;font-size:14px;color:#9aa6b8;max-width:760px;margin:12px auto 0}
 section.txt{max-width:820px;margin:40px auto 0}h2{font:700 26px Georgia,serif;color:var(--white);margin:0 0 10px}
 details{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:14px 18px}summary{cursor:pointer;font-weight:700;color:var(--white)}summary:focus-visible{outline:2px solid var(--gold)}
-details ul{padding-left:20px}details h3{color:var(--white);font-size:17px;margin:16px 0 4px}
+details ul{padding-left:20px}.walk details{margin:0 0 8px}.walk summary{font-size:17px}.walk details p{margin:12px 0 0}.walkback{margin:16px 0 0}details h3{color:var(--white);font-size:17px;margin:16px 0 4px}
 .rel{max-width:820px;margin:34px auto 60px;font-size:15px}
 /* viewer */
 dialog#v{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#050b16;color:var(--white)}
@@ -52,7 +55,7 @@ dialog#v::backdrop{background:#050b16}
 <figcaption>Revelation 1–22 on one panoramic chart, shown here in full. Too small to read at page width; open the viewer to examine it.</figcaption></figure>
 <div class="actions"><button type="button" class="btn" id="open2" aria-haspopup="dialog">Open Full-Screen Viewer</button><a class="btn alt" href="assets/zay-marie-press-revelation-chronological-event-map-22500x4500.jpg" download>Download High-Resolution Map</a></div>
 <p class="dlnote">Download: JPEG image, 22,500 × 4,500 pixels (300 ppi), about 16.5 MB. For close viewing or large-format printing.</p>
-<section class="txt" aria-labelledby="d"><h2 id="d">Description of the chart</h2>
+@@WALK@@<section class="txt" aria-labelledby="d"><h2 id="d">Description of the chart</h2>
 <details><summary>Read the extended description</summary>
 <h3>The movement from Revelation 1 to 22</h3>
 <p>The chart is laid out left to right in the order of the book, with a ruler marking chapters 1 to 22. It opens with the vision and the letters to the seven churches, moves to the throne room and the scroll, and then follows the three judgment series: the seals, the trumpets and the bowls. Scenes between and around those series, including the sealed company, the great multitude, the two witnesses, the woman and the dragon, and the beasts, are set in their places in the book’s order. The later chapters carry the chart to Babylon’s fall, the return, the thousand years, the final judgment, and the new heaven and new earth with the New Jerusalem.</p>
@@ -90,7 +93,7 @@ function reset(){s=fit;tx=ty=0;clamp();draw();say('Showing the whole chart')}
 function open(from){opener=from;d.showModal();size();s=fit;clamp();say('Loading the map…');load().then(function(){reset();cv.focus()})}
 function close(){d.close()}
 d.addEventListener('close',function(){if(opener)opener.focus()});
-document.getElementById('open1').onclick=function(){open(this)};document.getElementById('open2').onclick=function(){open(this)};
+document.getElementById('open1').onclick=function(){open(this)};document.getElementById('open2').onclick=function(){open(this)};var o3=document.getElementById('open3');if(o3)o3.onclick=function(){open(this)};
 document.getElementById('cx').onclick=close;
 function cen(){var r=cv.getBoundingClientRect();return[r.width/2,r.height/2]}
 document.getElementById('zi').onclick=function(){var c=cen();zoomAt(1.5,c[0],c[1])};
@@ -109,4 +112,4 @@ cv.addEventListener('keydown',function(e){var c=cen(),m=80,h=true;
  if(h)e.preventDefault()});
 })();
 </script></body></html>'''
-open('revelation-chronological-event-map.html','w').write(PAGE)
+open('revelation-chronological-event-map.html','w').write(PAGE.replace('@@WALK@@',section()))
