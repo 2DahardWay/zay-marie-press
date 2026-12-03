@@ -219,7 +219,10 @@
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName)&&panel.hidden){e.preventDefault();search.scrollIntoView({block:'center'});search.focus();search.select();}});
   ftog.addEventListener('click',()=>{const o=!tin.classList.contains('filters-open');tin.classList.toggle('filters-open',o);ftog.setAttribute('aria-expanded',String(o));});
   try{const P=new URLSearchParams(location.search);if(P.get('q'))search.value=P.get('q');if(P.get('cat')&&ACC[P.get('cat')])activeCategory=P.get('cat');}catch(e){}
+  let restoreY=null;try{const nav=(performance.getEntriesByType('navigation')[0]||{}).type;const sv=JSON.parse(sessionStorage.getItem('rl-state')||'null');if(sv&&nav==='back_forward'&&Date.now()-sv.t<7200000){showAll=!!sv.all;restoreY=sv.y;}}catch(e){}
   render();
+  if(restoreY!==null){try{history.scrollRestoration='manual';}catch(e){}const go=()=>window.scrollTo(0,restoreY);go();requestAnimationFrame(go);addEventListener('load',()=>{go();setTimeout(go,300);});}
+  addEventListener('pagehide',()=>{try{sessionStorage.setItem('rl-state',JSON.stringify({y:window.scrollY,all:showAll,t:Date.now()}));}catch(e){}});
   try{const o=new URLSearchParams(location.search).get('open');if(o&&resources.find(x=>x.id===Number(o)&&!x.href))setTimeout(()=>openResource(o,null),0);}catch(e){}
 
   const overlay=document.createElement('div');overlay.className='rl-overlay';overlay.hidden=true;

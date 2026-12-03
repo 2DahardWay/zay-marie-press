@@ -99,7 +99,7 @@ var sumEl=document.getElementById('sum');
 sumEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.getAttribute('data-g');fg.value=fg.value===g?'':g;run()});
 document.getElementById('vc').addEventListener('click',function(){VIEW='cards';run()});
 document.getElementById('vt').addEventListener('click',function(){VIEW='table';run()});
-function openRow(tr){var id=tr.getAttribute('data-id');VIEW='cards';run();location.hash='use-'+id;goHash()}
+function openRow(tr){var id=tr.getAttribute('data-id');VIEW='cards';run();try{history.replaceState(null,'','#use-'+id)}catch(e){location.hash='use-'+id}goHash()}
 res.addEventListener('click',function(e){var tr=e.target.closest('tr[data-id]');if(!tr)return;e.preventDefault();openRow(tr)});
 res.addEventListener('keydown',function(e){if(e.key!=='Enter')return;var tr=e.target.closest('tr[data-id]');if(tr){e.preventDefault();openRow(tr)}});
 function lineOf(r){return r.nt+' ← '+r.ot+' · '+r.typ+' · '+r.tag}
@@ -119,4 +119,4 @@ function goHash(){var m=location.hash.match(/^#use-(\d+)$/);if(!m)return;var el=
 fetch('assets/ot-in-nt-quotations.json').then(function(r){return r.json()}).then(function(d){D=d;D.forEach(function(r){r._h=hay(r);r._fb=(r.nt+'; '+r.ot).split(/; */).some(function(x){return !/^[1-3]? ?[A-Za-z ]+? \d+:\d+(?:[–-]\d+)?$/.test(x.trim())})});document.getElementById('n').textContent=D.length;fromUrl();run();fresh=true;goHash()});addEventListener('hashchange',goHash);
 [q,fb,fo,fw,ft,fg].forEach(function(e){e.addEventListener('input',run);e.addEventListener('change',run)});
 var b=document.getElementById('totop');function y(){return window.pageYOffset||document.documentElement.scrollTop||0}addEventListener('scroll',function(){b.hidden=y()<=innerHeight*1.5},{passive:true});b.addEventListener('click',function(){var s=y();window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){if(y()>0&&y()>=s-2)window.scrollTo({top:0,behavior:'instant'})},400)})})();
-</script></body></html>
+</script><script src="return-close.js?v=20261203-rc1"></script></body></html>
