@@ -6,3 +6,5 @@ node_modules
 node_modules/**
 **/node_modules
 **/node_modules/**
+build-tools/revelation-chronological-event-map/production-master-LOCKED
+build-tools/revelation-chronological-event-map/production-master-LOCKED/**
