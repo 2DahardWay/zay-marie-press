@@ -45,5 +45,5 @@ def section():
     out='<section class="txt walk" aria-labelledby="w"><h2 id="w">Walk Through Revelation</h2><p>'+INTRO+'</p>'
     for t,ps in M:
         out+='<details><summary>'+t+'</summary>'+''.join('<p>'+p+'</p>' for p in ps)+'</details>'
-    out+='<p class="walkback"><button type="button" class="btn alt" id="open3" aria-haspopup="dialog">Return to the map: open the full-screen viewer</button></p></section>'
+    out+='<p class="walkback"><button type="button" class="btn alt" id="open3" aria-haspopup="dialog" aria-label="Return to the map: open the full-screen viewer">Return to the Map</button></p></section>'
     return out
