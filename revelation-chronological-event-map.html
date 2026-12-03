@@ -11,7 +11,8 @@ body{margin:0;background:radial-gradient(circle at 50% 0,#12213a 0,var(--navy) 5
 a{color:var(--gold)}.wrap{width:min(1180px,94%);margin:auto}
 .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#091426;padding:8px 12px;z-index:99}.skip:focus{left:8px}
 .top{background:rgba(8,17,32,.96);border-bottom:1px solid #1d2a40}.nav{display:flex;justify-content:space-between;align-items:center;min-height:62px;gap:12px}
-.brand{font:700 20px Georgia,serif;color:var(--gold);text-decoration:none}.back{font-weight:700;font-size:14px;color:var(--muted);text-decoration:none}
+.brand{font:700 20px Georgia,serif;color:var(--gold);text-decoration:none}.back{font-weight:700;font-size:14px;color:var(--muted);text-decoration:none;margin-left:auto}
+.closex{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);background:transparent;display:flex;align-items:center;justify-content:center;font:700 24px/1 Arial,sans-serif;text-decoration:none;flex:none}.closex:hover,.closex:focus-visible{background:var(--gold);color:#091426;outline:2px solid var(--white);outline-offset:2px}
 .hero{text-align:center;padding:56px 0 20px}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.24em;font-size:13px}
 h1{font:700 clamp(32px,6vw,58px)/1.08 Georgia,serif;color:var(--gold);margin:16px 0 6px}
 .intro{max-width:820px;margin:20px auto 0}
@@ -42,7 +43,7 @@ dialog#v::backdrop{background:#050b16}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The Book of Revelation: Chronological Event Map","url":"https://zaymariepress.com/revelation-chronological-event-map.html","description":"A panoramic visual map of Revelation 1–22 showing the book’s canonical order, judgment sequences, major events and established chronological relationships.","image":"https://zaymariepress.com/assets/revelation-chronological-event-map-share-1200x630.jpg","isAccessibleForFree":true,"inLanguage":"en","publisher":{"@type":"Organization","name":"Zay-Marie Press"},"mainEntity":{"@type":"ImageObject","name":"The Book of Revelation: Chronological Event Map","contentUrl":"https://zaymariepress.com/assets/zay-marie-press-revelation-chronological-event-map-22500x4500.jpg","width":"22500","height":"4500","encodingFormat":"image/jpeg"}}</script>
 </head><body><a class="skip" href="#main">Skip to the map</a>
-<header class="top"><div class="wrap nav"><a class="brand" href="resources.html">Zay-Marie Press</a><a class="back" href="eschatology.html">← Eschatology overview</a></div></header>
+<header class="top"><div class="wrap nav"><a class="brand" href="resources.html">Zay-Marie Press</a><a class="back" href="eschatology.html">← Eschatology overview</a><a class="closex" id="x" href="eschatology.html" aria-label="Close this page and return to where you were" title="Close and go back">&times;</a></div></header>
 <main id="main"><div class="wrap">
 <div class="hero"><div class="eyebrow">ZAY-MARIE PRESS · RESOURCES</div><h1>The Book of Revelation: Chronological Event Map</h1>
 <p class="intro">Explore Revelation 1–22 in one panoramic visual map. The chart follows the book’s canonical order while distinguishing judgment sequences, established chronological relationships, explanatory sections and recurring figures or events. Open the full-screen viewer to examine the Scripture references, notes and connections in detail.</p></div>
@@ -65,6 +66,8 @@ dialog#v::backdrop{background:#050b16}
 <div class="bar" role="toolbar" aria-label="Map viewer controls"><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf" aria-label="Reset zoom and fit the whole chart"><span class="txt">Fit </span>⤢</button><span class="st" id="st" role="status" aria-live="polite"></span><button type="button" class="cl" id="cx" aria-label="Close the viewer">&times;</button></div>
 <canvas id="cv" tabindex="0" role="img" aria-label="Revelation Chronological Event Map. Drag to pan, scroll or pinch to zoom, plus and minus keys to zoom, arrow keys to pan, zero to fit."></canvas></div></dialog>
 <script>
+(function(){var x=document.getElementById('x');x.addEventListener('click',function(e){e.preventDefault();var same=false;try{same=document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}
+if(same&&history.length>1){history.back()}else{location.href='eschatology.html'}})})();
 (function(){
 var d=document.getElementById('v'),cv=document.getElementById('cv'),st=document.getElementById('st'),ctx=cv.getContext('2d');
 var meta=null,loading=null,opener=null,W=22500,H=4500,s=1,fit=1,tx=0,ty=0,cache={},ptrs={},last=null,raf=0;
