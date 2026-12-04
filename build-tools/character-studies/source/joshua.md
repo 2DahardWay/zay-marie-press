@@ -97,7 +97,7 @@ Words spoken about Joshua are not treated as words spoken to him.
 
 ## PLACE IN GOD’S STORYLINE
 
-Joshua stands in Israel’s line, after Moses. The LORD named him to lead Israel over Jordan, into the land the LORD had sworn to Israel’s fathers (Numbers 27:18–23; Joshua 1:2, 6; 21:43–44). Judges 2:6–10 describes the generations that followed him. The account concerns Israel and the land.
+The LORD named Joshua to lead Israel over Jordan and into the land the LORD had sworn to Israel’s fathers (Numbers 27:18–23; Joshua 1:2, 6; 21:43–44). Judges 2:6–10 describes the generations that followed him. The account concerns Israel and the land. Taken together, these passages place Joshua in what this study calls Israel’s line, after Moses. “Israel’s line” is this study’s summary and not a Bible phrase.
 
 Israel remains Israel, and the Body is not Israel. The Body of Christ takes no part in Israel’s covenants and is not named in Joshua’s account. Nothing in it is a promise made to the Body, and nothing in it describes the Body.
 
@@ -107,7 +107,7 @@ Israel remains Israel, and the Body is not Israel. The Body of Christ takes no p
 
 ## PROGRAM-SAFE APPLICATION
 
-**What the Narrative Shows.** Joshua serves Moses for years, stays near the tabernacle, and is named by the LORD to follow him. The account records him acting as the LORD commanded and also records his hesitation and fear in prayer (Joshua 7:6–9). It records that the LORD said, “as I was with Moses, so I will be with thee,” and that the narrator says the LORD was with him (1:5; 6:27).
+**What the Narrative Shows.** Joshua serves Moses for years, stays near the tabernacle, and is named by the LORD to follow him. The account records him acting as the LORD commanded and also records him falling to the earth before the ark, putting dust upon his head, and questioning the LORD after Israel’s defeat at Ai (Joshua 7:6–9). It records that the LORD said, “as I was with Moses, so I will be with thee,” and that the narrator says the LORD was with him (1:5; 6:27).
 
 **What Belongs to This Person’s Setting.** The command to go over Jordan, the land the LORD told him to give as an inheritance, the charge to observe the law Moses commanded, and the words “Be strong and of a good courage” were spoken to Joshua and to Israel within Israel’s setting. They are not instructions to a reader, and they do not become the reader’s promise.
 
