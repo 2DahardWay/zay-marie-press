@@ -15,8 +15,8 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 18 | Nehemiah | nehemiah | Israel's Line | published 2026-12-04 |
 | 19 | Mary | mary | Israel's Line | approved and published 2026-12-04 |
 | 20 | Stephen | stephen | The Hinge: Acts | approved and published 2026-12-04 |
-| 21 | Philip | philip | The Hinge: Acts | next |
-| 22 | Barnabas | barnabas | The Hinge: Acts | pending |
+| 21 | Philip | philip | The Hinge: Acts | approved and published 2026-12-04 |
+| 22 | Barnabas | barnabas | The Hinge: Acts | next |
 | 23 | Priscilla and Aquila | priscilla-aquila | The Mystery Line | pending |
 | 24 | Timothy | timothy | The Mystery Line | pending |
 
