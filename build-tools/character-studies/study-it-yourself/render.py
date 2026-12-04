@@ -28,6 +28,9 @@ table.t{width:100%;border-collapse:collapse;margin:4pt 0 12pt;font-size:9.5pt;li
 table.t th{background:var(--blue);color:#fff;text-align:left;font-weight:700;padding:5pt 7pt;border:1pt solid var(--blue)}
 table.t td{padding:5pt 7pt;border:1pt solid var(--line);vertical-align:top}
 table.t tr{break-inside:avoid}
+table.t{break-inside:avoid}
+article li{break-inside:avoid}
+h3{break-after:avoid}
 h2{break-after:avoid}
 .imprint{margin-top:18pt}
 """
@@ -80,11 +83,14 @@ def guide_html():
     out = [masthead(), '<main><article aria-labelledby="t">',
            f'<p class="kicker">{inl(G.KICKER)}</p><h1 id="t">{inl(G.TITLE)}</h1><p class="subtitle">{inl(G.SUBTITLE)}</p>',
            '<div class="panel">' + "".join(f"<p>{inl(p)}</p>" for p in G.PANEL) + "</div>"]
-    for b in G.BLOCKS:
+    for bi, b in enumerate(G.BLOCKS):
         k = b[0]
+        nxt = G.BLOCKS[bi + 1][0] if bi + 1 < len(G.BLOCKS) else ""
         if k == "h2": out.append(f"<h2>{inl(b[1])}</h2>")
         elif k == "h3": out.append(f"<h3>{inl(b[1])}</h3>")
-        elif k == "p": out.append(f"<p>{inl(b[1])}</p>")
+        elif k == "p":
+            keep = nxt in ("table", "ul", "ol") or b[1].startswith(("**Purpose.", "**Put here.", "**Do not put here."))
+            out.append(f'<p style="break-after:avoid">{inl(b[1])}</p>' if keep else f"<p>{inl(b[1])}</p>")
         elif k in ("ul", "ol"): out.append(f"<{k}>" + "".join(f'<li class="short">{inl(x)}</li>' for x in b[1]) + f"</{k}>")
         elif k == "note":
             inner = ""
