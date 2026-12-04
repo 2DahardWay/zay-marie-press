@@ -7,7 +7,7 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 1-10 | Abraham, Joseph, Moses, Rahab, Ruth, David, John the Baptist, Peter, Cornelius, Paul | (Stage One) | see STATUS.md | Live on bible-character-studies.html |
 | 11 | Jacob / Israel | jacob | Israel's Line | JACOB / ISRAEL CONTENT AND LAYOUT APPROVED 2026-12-03; held for the Stage Two batch, not published; PDF and DOCX in `stage2/`; library name "Jacob / Israel", study title "Jacob" |
 | 12 | Joshua | joshua | Israel's Line | JOSHUA CONTENT AND LAYOUT APPROVED 2026-12-03; held for the Stage Two batch, not published; PDF and DOCX in `stage2/` |
-| 13 | Samuel | samuel | Israel's Line | SAMUEL DRAFT COMPLETE 2026-12-04, awaiting your review; held, not published; PDF and DOCX in `stage2/` |
+| 13 | Samuel | samuel | Israel's Line | SAMUEL CONTENT AND LAYOUT APPROVED 2026-12-04; held for the Stage Two batch, not published; PDF and DOCX in `stage2/` |
 | 14 | Solomon | solomon | Israel's Line | next |
 | 15 | Elijah | elijah | Israel's Line | pending |
 | 16 | Daniel | daniel | Israel's Line | pending |
