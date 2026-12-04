@@ -64,6 +64,8 @@ def convert(md):
 
     for raw in lines:
         l = raw.strip()
+        if l.startswith("<!--"):      # completion marker / comments are never reader text
+            continue
         if not l or l == "---":
             flush_list(); continue
         if l.startswith("# "):
