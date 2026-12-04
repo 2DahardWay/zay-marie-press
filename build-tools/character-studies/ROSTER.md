@@ -39,3 +39,14 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 42 | Mary Magdalene | mary-magdalene | Israel's line | MARY MAGDALENE FIT CHECK: PASS; MARY MAGDALENE CONTENT AND LAYOUT APPROVED 2026-12-04; two limited corrections applied (Luke 24:11 removed from What Scripture reveals only later; Mark 16 boundary reworded to scope only); quotations verified against repository KJV and a second independent KJV source; PDF metadata, fonts, visual and DOCX render checked; MARY MAGDALENE PUBLISHED — LIVE WEBSITE INTEGRATION VERIFIED 2026-12-04; BIBLE CHARACTER STUDIES ROADMAP COMPLETE — 42 OF 42 STUDIES PUBLISHED |
 
 Total collection: 24. Go Deeper for the website: Abraham and Joseph are separate links (publisher, 2026-12-03). Do not publish individual Stage Two studies unless separately authorized.
+
+## Collection status record (2026-12-04)
+
+- BIBLE CHARACTER STUDIES COLLECTION AUDIT — CLOSED (final audit: UNRESOLVED DEFECTS: None; two implementation fixes made at the audit: four card-subtitle apostrophes, ROSTER row 11 status; commit 92fb9f3)
+- BIBLE CHARACTER STUDIES COLLECTION — 42 STUDIES — PRODUCTION LOCK
+- BIBLE CHARACTER STUDIES COLLECTION 42 OF 42 STUDIES PUBLISHED COLLECTION AUDIT CLOSED PRODUCTION LOCKED
+- Locked: the 42 studies (sources, PDFs, DOCX), website cards, the four storyline categories (Before Israel; Israel's Line; The Hinge: Acts; The Mystery Line), subtitles, Key Scripture displays, Read Study and Download PDF links, Go Deeper cross-links, the Guide, the printable and editable Worksheets, and the current page architecture. The roster is not renumbered; any future character begins a new expansion cycle.
+- STUDY-IT-YOURSELF GUIDE — PUBLISHED
+- PRINTABLE WORKSHEET — PUBLISHED
+- EDITABLE WORKSHEET — PUBLISHED
+- FILLABLE WORKSHEET — HELD FOR FUTURE ACCESSIBILITY AND FUNCTIONAL VALIDATION (unpublished; not exposed)
