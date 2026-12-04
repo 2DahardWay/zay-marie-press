@@ -20,6 +20,6 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 23 | Priscilla and Aquila | priscilla-aquila | The Mystery Line | approved and published 2026-12-04 |
 | 24 | Timothy | timothy | The Mystery Line | approved and published 2026-12-04; collection complete (24 of 24) |
 | 25 | Tamar | tamar | Israel's Line | approved and published 2026-12-04 |
-| 26 | Bathsheba | bathsheba | Israel's Line | next |
+| 26 | Bathsheba | bathsheba | Israel's Line | approved and published 2026-12-04 |
 
 Total collection: 24. Go Deeper for the website: Abraham and Joseph are separate links (publisher, 2026-12-03). Do not publish individual Stage Two studies unless separately authorized.
