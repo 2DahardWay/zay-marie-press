@@ -29,5 +29,6 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 32 | Hagar | hagar | Israel's line | approved and published 2026-12-04; production paused here pending Study-It-Yourself resource |
 | 33 | Isaac | isaac | Israel's line | ISAAC PUBLISHED — LIVE WEBSITE INTEGRATION VERIFIED 2026-12-04; independent KJV verification (bible-api.com) passed for all retained quotations |
 | 34 | Rebekah | rebekah | Israel's line | REBEKAH CONTENT AND LAYOUT APPROVED 2026-12-04; independent KJV verification: PASS (one flagged spelling difference, Genesis 35:8 Beth-el/Bethel, repo wording kept); REBEKAH PUBLISHED — LIVE WEBSITE INTEGRATION VERIFIED 2026-12-04 |
+| 35 | Esau | esau | Israel's line | ESAU CONTENT AND LAYOUT APPROVED 2026-12-04; ESAU INDEPENDENT KJV VERIFICATION: PASS; COVENANTAL VOLUME 2 GO DEEPER FIT: PASS (graded from the volume PDF, Genesis 25:23); live verification pending |
 
 Total collection: 24. Go Deeper for the website: Abraham and Joseph are separate links (publisher, 2026-12-03). Do not publish individual Stage Two studies unless separately authorized.
