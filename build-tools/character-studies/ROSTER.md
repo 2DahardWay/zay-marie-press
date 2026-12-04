@@ -27,5 +27,6 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 30 | Noah | noah | Before Israel | approved and published 2026-12-04 |
 | 31 | Sarah | sarah | Israel's line | approved and published 2026-12-04 |
 | 32 | Hagar | hagar | Israel's line | approved and published 2026-12-04; production paused here pending Study-It-Yourself resource |
+| 33 | Isaac | isaac | Israel's line | ISAAC CONTENT AND LAYOUT APPROVED 2026-12-04; independent KJV verification passed; live verification pending |
 
 Total collection: 24. Go Deeper for the website: Abraham and Joseph are separate links (publisher, 2026-12-03). Do not publish individual Stage Two studies unless separately authorized.
