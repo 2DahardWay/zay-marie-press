@@ -8,8 +8,8 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 11 | Jacob / Israel | jacob | Israel's Line | JACOB / ISRAEL CONTENT AND LAYOUT APPROVED 2026-12-03; held for the Stage Two batch, not published; PDF and DOCX in `stage2/`; library name "Jacob / Israel", study title "Jacob" |
 | 12 | Joshua | joshua | Israel's Line | JOSHUA CONTENT AND LAYOUT APPROVED 2026-12-03; held for the Stage Two batch, not published; PDF and DOCX in `stage2/` |
 | 13 | Samuel | samuel | Israel's Line | SAMUEL CONTENT AND LAYOUT APPROVED 2026-12-04; held for the Stage Two batch, not published; PDF and DOCX in `stage2/` |
-| 14 | Solomon | solomon | Israel's Line | SOLOMON CONTENT AND LAYOUT APPROVED 2026-12-04; held for the Stage Two batch, not published; PDF and DOCX in `stage2/` |
-| 15 | Elijah | elijah | Israel's Line | next |
+| 14 | Solomon | solomon | Israel's Line | SOLOMON CONTENT AND LAYOUT APPROVED 2026-12-04; published 2026-12-04 at the publisher's direction; PDF and DOCX in `stage2/` |
+| 15 | Elijah | elijah | Israel's Line | Draft built; published 2026-12-04 at the publisher's direction ("push solomon and elijah"), PDF and DOCX in `stage2/` |
 | 16 | Daniel | daniel | Israel's Line | pending |
 | 17 | Esther | esther | Israel's Line | pending |
 | 18 | Nehemiah | nehemiah | Israel's Line | pending |
