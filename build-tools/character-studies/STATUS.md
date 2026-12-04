@@ -16,6 +16,27 @@ Source of truth for what exists. Update with `python3 check_source.py --update` 
 | ruth | 1683 | 8 | `b851c55db288` | legacy | ok | yes |
 
 Stage One (live on bible-character-studies.html): Abraham, Joseph, Moses, Rahab, Ruth, David, John the Baptist, Peter, Cornelius, Paul.
-Stage Two: not started (14 studies pending).
+Stage Two: roster set 2026-12-03 (14 studies pending, none received yet):
 
 Rules: commit each approved source on approval; source ends with `<!-- END OF STUDY: slug -->`; `moses_workingcopy.md` is stale and never used; sources are locked once approved (edits are separate commits).
+
+## Stage Two roster (publisher, 2026-12-03)
+
+| # | Person | Slug | Storyline | Source received |
+|---|---|---|---|---|
+| 11 | Jacob / Israel | jacob | Israel's Line | no |
+| 12 | Joshua | joshua | Israel's Line | no |
+| 13 | Samuel | samuel | Israel's Line | no |
+| 14 | Solomon | solomon | Israel's Line | no |
+| 15 | Elijah | elijah | Israel's Line | no |
+| 16 | Daniel | daniel | Israel's Line | no |
+| 17 | Esther | esther | Israel's Line | no |
+| 18 | Nehemiah | nehemiah | Israel's Line | no |
+| 19 | Mary | mary | Israel's Line | no |
+| 20 | Stephen | stephen | The Hinge: Acts | no |
+| 21 | Philip | philip | The Hinge: Acts | no |
+| 22 | Barnabas | barnabas | The Hinge: Acts | no |
+| 23 | Priscilla and Aquila | priscilla-aquila | The Mystery Line | no |
+| 24 | Timothy | timothy | The Mystery Line | no |
+
+Total collection: 24 (Stage One 10 live, Stage Two 14 remaining).
