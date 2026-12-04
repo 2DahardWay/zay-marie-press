@@ -9,6 +9,7 @@ typographic change is curly quotes/apostrophes, and the integrity check
 usage: python3 build_study.py source/david.md out/david.pdf [--html out/david.html]
 """
 import html, re, sys, pathlib, argparse
+KEEP_LEN = 380  # list items shorter than this are kept on one page; a source may raise it with <!-- keep-len: N -->
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
@@ -58,7 +59,7 @@ def convert(md):
         if pending_list:
             tag, items = pending_list
             lis = "".join(
-                f'<li class="{"short" if len(plain(t)) < 380 else "long"}">{inline(t)}</li>' for t in items)
+                f'<li class="{"short" if len(plain(t)) < KEEP_LEN else "long"}">{inline(t)}</li>' for t in items)
             (cur if cur is not None else body).append(f"<{tag}>{lis}</{tag}>")
             pending_list = None
 
@@ -221,5 +222,8 @@ if __name__ == "__main__":
     ap.add_argument("src"); ap.add_argument("pdf"); ap.add_argument("--html")
     a = ap.parse_args()
     md = pathlib.Path(a.src).read_text(encoding="utf-8")
+    _m = re.search(r"<!-- keep-len: (\d+) -->", md)
+    if _m:
+        globals()["KEEP_LEN"] = int(_m.group(1))
     to_pdf(build_html(md), a.pdf, a.html)
     print("built", a.pdf)
