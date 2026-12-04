@@ -13,8 +13,8 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 16 | Daniel | daniel | Israel's Line | DANIEL CONTENT AND LAYOUT APPROVED 2026-12-04; published 2026-12-04 at the publisher's direction; PDF and DOCX in `stage2/` |
 | 17 | Esther | esther | Israel's Line | ESTHER approved 2026-12-04; published 2026-12-04; PDF and DOCX in `stage2/` |
 | 18 | Nehemiah | nehemiah | Israel's Line | published 2026-12-04 |
-| 19 | Mary | mary | Israel's Line | next |
-| 20 | Stephen | stephen | The Hinge: Acts | pending |
+| 19 | Mary | mary | Israel's Line | approved and published 2026-12-04 |
+| 20 | Stephen | stephen | The Hinge: Acts | next |
 | 21 | Philip | philip | The Hinge: Acts | pending |
 | 22 | Barnabas | barnabas | The Hinge: Acts | pending |
 | 23 | Priscilla and Aquila | priscilla-aquila | The Mystery Line | pending |
