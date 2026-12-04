@@ -9,6 +9,7 @@ typographic change is curly quotes/apostrophes, and the integrity check
 usage: python3 build_study.py source/david.md out/david.pdf [--html out/david.html]
 """
 import html, re, sys, pathlib, argparse
+KEEP_STORY = False  # a source may add <!-- keep-storyline --> to hold Place in God's Storyline on one page
 KEEP_LEN = 380  # list items shorter than this are kept on one page; a source may raise it with <!-- keep-len: N -->
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -166,6 +167,8 @@ p.imprint{font-size:8.5pt;line-height:1.45;font-style:italic;color:var(--muted);
 """
 
 def build_html(md, title_override=None):
+    global KEEP_STORY
+    KEEP_STORY = '<!-- keep-storyline -->' in md
     kicker, name, subtitle, panel, sections = convert(md)
     tail = [s for s in sections if s[0].upper() in ("GO DEEPER",)]
     parts = []
@@ -173,6 +176,8 @@ def build_html(md, title_override=None):
         inner = "".join(content)
         sid = "s%d" % idx
         sec = f'<section aria-labelledby="{sid}"><h2 id="{sid}">{inline(t)}</h2>{inner}</section>'
+        if KEEP_STORY and t.upper().startswith("PLACE IN GOD"):
+            sec = f'<div class="keep">{sec}</div>'
         parts.append(sec)
     # keep Go Deeper together with the imprint that closes it
     IMPRINT = ("Copyright \u00a9 2026 Alexander S. Marien. All rights reserved. Published by Zay-Marie Press. "
