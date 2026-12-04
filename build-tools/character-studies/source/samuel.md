@@ -124,7 +124,6 @@ Israel remains Israel, and the Body is not Israel. The Body of Christ takes no p
 
 - **Bible Book Companion: 1 Samuel**, for the book as a whole.
 - **Bible Character Study: David**, for the man Samuel anointed at Beth-lehem.
-- **Bible Character Study: Moses**, for the one the LORD names beside Samuel in Jeremiah 15:1.
 - **Typology Commentary Series, Volume 5, Kingdom Typology**, for the larger question of David, Solomon and the Kingdom.
 
 *Copyright © 2026 Alexander S. Marien. All rights reserved. Published by Zay-Marie Press. Free for the personal use of the reader; no part may be reproduced or distributed without permission. Scripture quotations are from the King James Version (KJV).*
