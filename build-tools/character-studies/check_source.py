@@ -33,7 +33,7 @@ def main():
     if '--update' in sys.argv:
         L=['# Bible Character Studies: status','','Source of truth for what exists. Update with `python3 check_source.py --update` after every change; commit with the study.','','| Study | Source words | Sections | Source hash | Marker | Gate | PDF in repo |','|---|---|---|---|---|---|---|']
         for s,i,p,pr in rows: L.append(f"| {s} | {i['words']} | {i['sections']} | `{i['sha']}` | {'legacy' if i['legacy'] else 'yes'} | {'ok' if not pr else 'FAIL'} | {'yes' if p else 'no'} |")
-        L+=['','Stage One (live on bible-character-studies.html): Abraham, Joseph, Moses, Rahab, Ruth, David, John the Baptist, Peter, Cornelius, Paul.','Stage Two: not started (14 studies pending).','','Rules: commit each approved source on approval; source ends with `<!-- END OF STUDY: slug -->`; `moses_workingcopy.md` is stale and never used; sources are locked once approved (edits are separate commits).']
+        L+=['','Stage One (live on bible-character-studies.html): Abraham, Joseph, Moses, Rahab, Ruth, David, John the Baptist, Peter, Cornelius, Paul.','Stage Two: see ROSTER.md (hand-maintained roster and approvals).','','Rules: commit each approved source on approval; source ends with `<!-- END OF STUDY: slug -->`; `moses_workingcopy.md` is stale and never used; sources are locked once approved (edits are separate commits).']
         (D/'STATUS.md').write_text('\n'.join(L)+'\n',encoding='utf-8')
     sys.exit(1 if bad else 0)
 main()

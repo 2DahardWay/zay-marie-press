@@ -17,6 +17,6 @@ Source of truth for what exists. Update with `python3 check_source.py --update` 
 | ruth | 1683 | 8 | `b851c55db288` | legacy | ok | yes |
 
 Stage One (live on bible-character-studies.html): Abraham, Joseph, Moses, Rahab, Ruth, David, John the Baptist, Peter, Cornelius, Paul.
-Stage Two: not started (14 studies pending).
+Stage Two: see ROSTER.md (hand-maintained roster and approvals).
 
 Rules: commit each approved source on approval; source ends with `<!-- END OF STUDY: slug -->`; `moses_workingcopy.md` is stale and never used; sources are locked once approved (edits are separate commits).

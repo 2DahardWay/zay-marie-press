@@ -1,0 +1,23 @@
+# Bible Character Studies: roster and approvals
+
+Hand-maintained; `check_source.py --update` never touches this file.
+
+| # | Person | Slug | Storyline | Status |
+|---|---|---|---|---|
+| 1-10 | Abraham, Joseph, Moses, Rahab, Ruth, David, John the Baptist, Peter, Cornelius, Paul | (Stage One) | see STATUS.md | Live on bible-character-studies.html |
+| 11 | Jacob / Israel | jacob | Israel's Line | JACOB / ISRAEL CONTENT AND LAYOUT APPROVED 2026-12-03; held for the Stage Two batch, not published; PDF and DOCX in `stage2/`; library name "Jacob / Israel", study title "Jacob" |
+| 12 | Joshua | joshua | Israel's Line | next |
+| 13 | Samuel | samuel | Israel's Line | pending |
+| 14 | Solomon | solomon | Israel's Line | pending |
+| 15 | Elijah | elijah | Israel's Line | pending |
+| 16 | Daniel | daniel | Israel's Line | pending |
+| 17 | Esther | esther | Israel's Line | pending |
+| 18 | Nehemiah | nehemiah | Israel's Line | pending |
+| 19 | Mary | mary | Israel's Line | pending |
+| 20 | Stephen | stephen | The Hinge: Acts | pending |
+| 21 | Philip | philip | The Hinge: Acts | pending |
+| 22 | Barnabas | barnabas | The Hinge: Acts | pending |
+| 23 | Priscilla and Aquila | priscilla-aquila | The Mystery Line | pending |
+| 24 | Timothy | timothy | The Mystery Line | pending |
+
+Total collection: 24. Go Deeper for the website: Abraham and Joseph are separate links (publisher, 2026-12-03). Do not publish individual Stage Two studies unless separately authorized.
