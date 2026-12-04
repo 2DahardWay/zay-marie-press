@@ -33,5 +33,6 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 36 | Miriam | miriam | Israel's line | MIRIAM CONTENT AND LAYOUT APPROVED 2026-12-04; MIRIAM INDEPENDENT KJV VERIFICATION: PASS; PROPHETS SERIES VOLUME 1 GO DEEPER FIT: PASS (Numbers 12:6–8 argued in chapter 1); MIRIAM PUBLISHED — LIVE WEBSITE INTEGRATION VERIFIED 2026-12-04 |
 | 37 | Aaron | aaron | Israel's line | AARON CONTENT AND LAYOUT APPROVED 2026-12-04; AARON INDEPENDENT KJV VERIFICATION: PASS; TYPOLOGY COMMENTARY VOLUME 3 GO DEEPER FIT: PASS; AARON PUBLISHED — LIVE WEBSITE INTEGRATION VERIFIED 2026-12-04 |
 | 38 | Caleb | caleb | Israel's line | CALEB CONTENT AND LAYOUT APPROVED 2026-12-04; CALEB INDEPENDENT KJV VERIFICATION: PASS; Typology Volume 4 Go Deeper entry removed, Joshua study added; CALEB PUBLISHED — LIVE WEBSITE INTEGRATION VERIFIED 2026-12-04 |
+| 39 | Deborah | deborah | Israel's line | DEBORAH CONTENT AND LAYOUT APPROVED 2026-12-04; DEBORAH INDEPENDENT KJV VERIFICATION: PASS; three textual corrections applied (Judges 4:9 woman, Judges 5 first-person voice, later-passages claim removed) |
 
 Total collection: 24. Go Deeper for the website: Abraham and Joseph are separate links (publisher, 2026-12-03). Do not publish individual Stage Two studies unless separately authorized.
