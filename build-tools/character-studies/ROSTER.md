@@ -25,6 +25,7 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 28 | Eve | eve | Before Israel | approved and published 2026-12-04 |
 | 29 | Cain | cain | Before Israel | approved and published 2026-12-04 |
 | 30 | Noah | noah | Before Israel | approved and published 2026-12-04 |
-| 31 | Sarah | sarah | to be set by her completed study | next |
+| 31 | Sarah | sarah | Israel's line | approved and published 2026-12-04 |
+| 32 | Hagar | hagar | to be set by her completed study | next |
 
 Total collection: 24. Go Deeper for the website: Abraham and Joseph are separate links (publisher, 2026-12-03). Do not publish individual Stage Two studies unless separately authorized.
