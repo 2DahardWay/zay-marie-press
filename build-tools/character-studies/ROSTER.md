@@ -31,5 +31,6 @@ Hand-maintained; `check_source.py --update` never touches this file.
 | 34 | Rebekah | rebekah | Israel's line | REBEKAH CONTENT AND LAYOUT APPROVED 2026-12-04; independent KJV verification: PASS (one flagged spelling difference, Genesis 35:8 Beth-el/Bethel, repo wording kept); REBEKAH PUBLISHED — LIVE WEBSITE INTEGRATION VERIFIED 2026-12-04 |
 | 35 | Esau | esau | Israel's line | ESAU CONTENT AND LAYOUT APPROVED 2026-12-04; ESAU INDEPENDENT KJV VERIFICATION: PASS; COVENANTAL VOLUME 2 GO DEEPER FIT: PASS (graded from the volume PDF, Genesis 25:23); ESAU PUBLISHED — LIVE WEBSITE INTEGRATION VERIFIED 2026-12-04 |
 | 36 | Miriam | miriam | Israel's line | MIRIAM CONTENT AND LAYOUT APPROVED 2026-12-04; MIRIAM INDEPENDENT KJV VERIFICATION: PASS; PROPHETS SERIES VOLUME 1 GO DEEPER FIT: PASS (Numbers 12:6–8 argued in chapter 1); MIRIAM PUBLISHED — LIVE WEBSITE INTEGRATION VERIFIED 2026-12-04 |
+| 37 | Aaron | aaron | Israel's line | AARON CONTENT AND LAYOUT APPROVED 2026-12-04; AARON INDEPENDENT KJV VERIFICATION: PASS; TYPOLOGY COMMENTARY VOLUME 3 GO DEEPER FIT: PASS; live verification pending |
 
 Total collection: 24. Go Deeper for the website: Abraham and Joseph are separate links (publisher, 2026-12-03). Do not publish individual Stage Two studies unless separately authorized.
