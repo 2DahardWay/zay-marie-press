@@ -406,7 +406,7 @@ function zoomTo(t){
 
 
 // Direction of travel: numbered stops, a Start tag, and arrows along the chosen route
-const BOFF={"Cenchrea":[9,13],"Amphipolis":[2,-12],"Appii Forum":[6,14]};
+const BOFF={"Antioch of Syria":[13,-13],"Cenchrea":[9,13],"Amphipolis":[2,-12],"Appii Forum":[6,14]};
 function clearFlow(){["flow","badges"].forEach(id=>{const g=$(id);while(g.firstChild)g.removeChild(g.firstChild);});
   for(let i=scalables.length-1;i>=0;i--) if(scalables[i]._flow) scalables.splice(i,1);}
 function drawFlow(key,target){
@@ -416,10 +416,27 @@ function drawFlow(key,target){
   const j=J[key], col=j.color, m=Math.min(1.9,Math.max(1,760/(svg.clientWidth||760))), ts=target[2]/1000*m;
   // numbers per place (a place visited twice shows both numbers)
   const nums={};j.stops.forEach((s,i)=>(nums[s.p]=nums[s.p]||[]).push(i+1));
+  // Keep the number badges from sitting on top of each other: starting from the stop (or its hand-set offset),
+  // nudge any overlapping pair apart (sizes in the badges' own units, so the result holds at every zoom level)
+  const bl=Object.entries(nums).map(([p,ns])=>{const txt=ns.join("·"),o=BOFF[p]||[0,0];return {p,txt,w:Math.max(17,7+txt.length*6.4),x:PX[p][0]/ts,y:PX[p][1]/ts,ox:o[0],oy:o[1]};});
+  const sp=PX[j.stops[0].p],stx=sp[0]/ts,sty=sp[1]/ts+18.5;  // START tag centre, same units
+  for(let it=0;it<120;it++){let moved=false;
+    for(const A of bl){const dx=(A.x+A.ox)-stx,dy=(A.y+A.oy)-sty,ovx=(A.w+46)/2+3-Math.abs(dx),ovy=(17+15)/2+3-Math.abs(dy);
+      if(ovx>0&&ovy>0){moved=true;if(ovy<=ovx)A.oy+=(dy>=0?1:-1)*ovy;else A.ox+=(dx>=0?1:-1)*ovx;}}
+    for(let a=0;a<bl.length;a++)for(let b=a+1;b<bl.length;b++){
+      const A=bl[a],B=bl[b],dx=(B.x+B.ox)-(A.x+A.ox),dy=(B.y+B.oy)-(A.y+A.oy);
+      const ovx=(A.w+B.w)/2+3-Math.abs(dx),ovy=17+3-Math.abs(dy);
+      if(ovx>0&&ovy>0){moved=true;
+        if(ovy<=ovx){const s=(dy>0||(dy===0&&a<b))?1:-1;A.oy-=s*ovy/2;B.oy+=s*ovy/2;}
+        else{const s=(dx>0||(dx===0&&a<b))?1:-1;A.ox-=s*ovx/2;B.ox+=s*ovx/2;}
+      }
+    }
+    if(!moved)break;}
+  const BADGE_OFF={};bl.forEach(b=>{BADGE_OFF[b.p]=[b.ox,b.oy];});
   Object.entries(nums).forEach(([p,ns])=>{
     const [x,y]=PX[p],txt=ns.join("·"),w=Math.max(17,7+txt.length*6.4);
-    const g0=sg($("badges"),x,y,"badge");g0._flow=1;const off=BOFF[p]||[0,0];
-    if(off[0]||off[1]) el("line",{x1:0,y1:0,x2:off[0],y2:off[1],stroke:col,"stroke-width":1.4},g0);
+    const g0=sg($("badges"),x,y,"badge");g0._flow=1;const off=BADGE_OFF[p]||[0,0];
+    if(Math.hypot(off[0],off[1])>4) el("line",{x1:0,y1:0,x2:off[0],y2:off[1],stroke:col,"stroke-width":1.4},g0);
     const g=el("g",{transform:`translate(${off[0]} ${off[1]})`},g0);
     el("rect",{x:-w/2,y:-8.5,width:w,height:17,rx:8.5,fill:col,stroke:"#0b1628","stroke-width":1.4},g);
     const t=el("text",{x:0,y:3.9,"text-anchor":"middle"},g);t.textContent=txt;
