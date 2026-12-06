@@ -11,7 +11,7 @@ var BOOKS="(?:[1-3] ?)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Ju
 function qrefs(t){var o=[],re=new RegExp("\\b("+BOOKS+")\\s+(\\d{1,3})(?::\\d|\\b)","gi"),m;while((m=re.exec(t)))o.push(m[1].replace(/\s+/g,' ').replace(/^(\d) /,'$1 ').toLowerCase().replace(/^(\d)(?=[a-z])/,'$1 ')+' '+m[2]);return o}
 var D=window.STUDY_FINDER;if(!D)return;
 var EXPAND=[[['paul','israel'],['synagogue','commission','apostle']],[['paul','kingdom'],['synagogue','commission']],[['peter','paul'],['commission','apostle']],[['paul','gentile'],['commission','apostle']]];
-var POINT=[[['paul','israel'],[14,18,21,43]],[['paul','kingdom'],[14,18,21,43]],[['paul','synagogue'],[14,18,21,43]]];
+var RAP=[3,7,8,29,49,74,6];var POINT=[[['fall','away'],RAP],[['apostasy'],RAP],[['depart'],RAP],[['departur'],RAP],[['rapture'],RAP],[['catch','away'],RAP],[['gather','together'],RAP],[['catch','up'],RAP],[['paul','israel'],[14,18,21,43]],[['paul','kingdom'],[14,18,21,43]],[['paul','synagogue'],[14,18,21,43]]];
 function pointed(u,n){var b=0;POINT.forEach(function(p){if(p[0].every(function(t){return u.indexOf(t)>-1})&&p[1].indexOf(n)>-1)b=12});return b}
 function expand(u){var add=[];EXPAND.forEach(function(e){if(e[0].every(function(t){return u.indexOf(t)>-1}))e[1].forEach(function(t){if(u.indexOf(t)<0&&add.indexOf(t)<0)add.push(t)})});return add}
 function rank(q){var qt=toks(q),seen={},u=[];qt.forEach(function(t){if(!seen[t]){seen[t]=1;u.push(t)}});var qr=qrefs(q),known=u.filter(function(t){return D.idf[t]});
