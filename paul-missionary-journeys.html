@@ -37,6 +37,14 @@ section{padding:36px 0}
 .tab[aria-pressed="true"]{background:#223352;color:var(--white);border-color:var(--gold)}
 .layers{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:18px;font-size:14px}
 .layers label{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);padding:8px 12px;border-radius:6px;cursor:pointer}
+.milebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+.milebar[hidden]{display:none}
+.milebar label{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:700}
+.milebar select{background:#0f1c33;color:var(--white);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:14px;max-width:100%}
+.milebar button{border:1px solid var(--line);background:transparent;color:var(--white);border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer}
+.milebar .mres{flex-basis:100%;text-align:center;color:var(--white);line-height:1.5}
+.milebar .mres b{color:var(--gold)}.milebar .mres small{display:block;color:#8f9bad;font-size:12px}
+#mile{pointer-events:none}.mpill text{font:800 11px Arial,sans-serif;fill:#0b1628}
 .stage{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
 .mapbox{background:var(--sea);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
 svg.map{display:block;width:100%;height:auto;touch-action:manipulation}
@@ -169,9 +177,16 @@ td:first-child{font-weight:800;color:var(--white);width:22%}
     <label><input type="checkbox" id="lyLet"> Letters written here</label>
     <label><input type="checkbox" id="lySig"> Signs in Paul's ministry</label>
     <label><input type="checkbox" id="lyJer"> Jerusalem (reference point)</label>
+    <label><input type="checkbox" id="lyMile"> Mile marker (distance between towns)</label>
   </div>
 </div>
 <section id="map" class="wrap">
+  <div class="milebar" id="milebar" hidden role="group" aria-label="Mile marker: distance between two towns">
+    <label>From <select id="mFrom"></select></label>
+    <button type="button" id="mSwap" aria-label="Swap the two towns">⇄</button>
+    <label>To <select id="mTo"></select></label>
+    <div class="mres" id="mRes" aria-live="polite">Choose two towns to see the approximate miles between them along Paul's route.</div>
+  </div>
   <div class="stage">
     <div class="mapbox">
       <svg class="map" id="svg" viewBox="0 0 1000 635" role="img" aria-label="Map of the eastern Mediterranean showing Paul's journeys">
@@ -179,6 +194,7 @@ td:first-child{font-weight:800;color:var(--white);width:22%}
         <g id="regions"></g>
         <g id="ref"></g>
         <g id="routes"></g>
+        <g id="mile"></g>
         <g id="flow"></g>
         <g id="markers"></g>
         <g id="stops"></g>
@@ -477,6 +493,7 @@ function show(key){
   Object.values(mk).flat().forEach(g=>g.classList.toggle("off", g._k!==key));
   document.querySelectorAll("#markers .ring").forEach(c=>{c.setAttribute("r",key==="all"?10:14);c.setAttribute("stroke-width",c.classList.contains("halo")?(key==="all"?6.5:7):(key==="all"?3.2:3.6));});
   const tgt=fit(key);drawFlow(key,tgt);zoomTo(tgt);
+  if(typeof mileRun==="function"&&$("lyMile").checked&&typeof MR!=="undefined")mileRun(false);
   renderPanel();
 }
 
@@ -532,6 +549,77 @@ $("lyJer").addEventListener("change",()=>{
   labelEls.forEach(l=>{if(l.p.name==="Jerusalem") l.g.classList.toggle("dim", on ? false : current==="all" ? !MAJOR.has("Jerusalem") : !inJ.has("Jerusalem"));});
   zoomTo(fit(current));
 });
+
+// Mile marker: approximate miles between any two towns, measured along the drawn route lines.
+// The map is a Web Mercator projection (fitted to known places, errors under one map unit), so each point on a
+// route is converted back to latitude and longitude and the miles are summed along the route with the haversine formula.
+const MI={lon:x=>(x+433.5615)/37.72518,lat:y=>{const m=(1800.80485-y)/37.74203;return(2*Math.atan(Math.exp(m*Math.PI/180))-Math.PI/2)*180/Math.PI;}};
+function geoMi(a,b){const R=3958.8,r=Math.PI/180,la1=MI.lat(a[1])*r,la2=MI.lat(b[1])*r,dl=(MI.lon(b[0])-MI.lon(a[0]))*r,dp=la2-la1;
+  const h=Math.sin(dp/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+const MR={};  // per journey: dense samples along the drawn route, miles so far, and the sample index of each stop
+ORDER.forEach(k=>{
+  const path=routeEls[k],L=path.getTotalLength(),step=.5,smp=[];
+  for(let l=0;l<=L;l+=step){const q=path.getPointAtLength(l);smp.push([q.x,q.y]);}
+  const e=path.getPointAtLength(L);smp.push([e.x,e.y]);
+  const cum=[0];for(let i=1;i<smp.length;i++)cum.push(cum[i-1]+geoMi(smp[i-1],smp[i]));
+  const idx=[];let from=0;
+  J[k].stops.forEach((s,i)=>{const [px,py]=PX[s.p];let f=-1,best=1e9,bi=-1;
+    for(let q=(i?from+4:0);q<smp.length;q++){const d=Math.hypot(smp[q][0]-px,smp[q][1]-py);if(d<best){best=d;bi=q;}if(d<1.5){f=q;break;}}
+    const at=f>=0?f:bi;idx.push(at);from=at;});
+  MR[k]={smp,cum,idx};
+});
+const mileTowns=[...new Set(ORDER.flatMap(k=>J[k].stops.map(s=>s.p)))].sort((a,b)=>a.localeCompare(b));
+const mileLabel=p=>{const L=ORDER.flatMap(k=>J[k].stops.filter(t=>t.p===p).map(t=>t.label)).filter(l=>!/ and /.test(l));return L.length?L.sort((a,b)=>a.length-b.length)[0]:p;};
+mileTowns.forEach(p=>{["mFrom","mTo"].forEach(id=>{const o=document.createElement("option");o.value=p;o.textContent=mileLabel(p);$(id).appendChild(o);});});
+$("mFrom").value="Jerusalem";$("mTo").value="Rome";
+const mileOf=n=>Math.round(n/5)*5;
+function mileCalc(a,b){
+  const hits=[];
+  ORDER.forEach(k=>{const st=J[k].stops,A=[],B=[];st.forEach((s,i)=>{if(s.p===a)A.push(i);if(s.p===b)B.push(i);});
+    let best=null;A.forEach(i=>B.forEach(j=>{const lo=Math.min(MR[k].idx[i],MR[k].idx[j]),hi=Math.max(MR[k].idx[i],MR[k].idx[j]),d=MR[k].cum[hi]-MR[k].cum[lo];
+      if(hi>lo&&(!best||d<best.d))best={k,lo,hi,d,rev:MR[k].idx[j]<MR[k].idx[i]};}));
+    if(best)hits.push(best);});
+  return hits;
+}
+function mileDraw(h){
+  const g=$("mile");while(g.firstChild)g.removeChild(g.firstChild);
+  for(let i=scalables.length-1;i>=0;i--)if(scalables[i]._mile)scalables.splice(i,1);
+  if(!h)return;
+  const pts=MR[h.k].smp.slice(h.lo,h.hi+1),d="M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L");
+  el("path",{d,fill:"none",stroke:"#07101f","stroke-width":7,"stroke-linecap":"round","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"},g);
+  el("path",{d,fill:"none",stroke:"#fff","stroke-width":3.4,"stroke-dasharray":"7 6","stroke-linecap":"round","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"},g);
+  [pts[0],pts[pts.length-1]].forEach(p=>{const e=sg(g,p[0],p[1],"");e._mile=1;el("circle",{r:11,fill:"none",stroke:"#07101f","stroke-width":6},e);el("circle",{r:11,fill:"none",stroke:"#fff","stroke-width":2.6},e);});
+  // the mile pill sits on the middle of the stretch
+  let tgt=h.d/2,m=h.lo;while(m<h.hi&&MR[h.k].cum[m]-MR[h.k].cum[h.lo]<tgt)m++;
+  const mp=MR[h.k].smp[m],txt=mileOf(h.d)+" mi",w=Math.max(34,10+txt.length*6.6);
+  const pg=sg(g,mp[0],mp[1],"mpill");pg._mile=1;
+  el("rect",{x:-w/2,y:-10,width:w,height:20,rx:10,fill:"#fff",stroke:"#07101f","stroke-width":1.6},pg);
+  const t=el("text",{x:0,y:4.2,"text-anchor":"middle"},pg);t.textContent=txt;
+  applyScale();
+}
+function mileFit(h){
+  const pts=MR[h.k].smp.slice(h.lo,h.hi+1);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  pts.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);});
+  let w=Math.max(x1-x0+110,300),hh=Math.max(y1-y0+110,190);const ar=1000/635;if(w/hh>ar)hh=w/ar;else w=hh*ar;
+  let x=(x0+x1)/2-w/2,y=(y0+y1)/2-hh/2;if(w>1000){w=1000;hh=635;}x=Math.max(0,Math.min(x,1000-w));y=Math.max(0,Math.min(y,635-hh));return[x,y,w,hh];
+}
+function mileRun(zoom){
+  const bar=$("milebar"),res=$("mRes");
+  if(!$("lyMile").checked){mileDraw(null);return;}
+  const a=$("mFrom").value,b=$("mTo").value,A=mileLabel(a),B=mileLabel(b);
+  if(a===b){mileDraw(null);res.textContent="Choose two different towns.";return;}
+  const hits=mileCalc(a,b);
+  if(!hits.length){
+    mileDraw(null);const mi=geoMi(PX[a],PX[b]);
+    res.innerHTML=`<b>${A} to ${B}:</b> about <b>${mileOf(mi)} mi</b> in a straight line.<small>No single journey on this map runs between these two towns, so there is no route to measure. The figure is approximate.</small>`;return;}
+  const pick=hits.find(h=>h.k===current)||hits[0];
+  const rows=hits.map(h=>`${J[h.k].title}: <b>${mileOf(h.d)} mi</b>`).join(" · ");
+  res.innerHTML=`<b>${A} to ${B}:</b> ${rows}<small>Approximate, measured along the route lines drawn on this map (the shortest stretch of each journey that joins the two towns), not ancient roads or sea lanes. The highlighted stretch is on the ${J[pick.k].title}.</small>`;
+  mileDraw(pick);if(zoom&&current==="all")zoomTo(mileFit(pick));
+}
+$("lyMile").addEventListener("change",()=>{$("milebar").hidden=!$("lyMile").checked;mileRun(true);if(!$("lyMile").checked)zoomTo(fit(current));});
+["mFrom","mTo"].forEach(id=>$(id).addEventListener("change",()=>mileRun(true)));
+$("mSwap").addEventListener("click",()=>{const t=$("mFrom").value;$("mFrom").value=$("mTo").value;$("mTo").value=t;mileRun(true);});
 applyScale();layers();show("all");
 addEventListener("resize",applyScale);
 </script>
