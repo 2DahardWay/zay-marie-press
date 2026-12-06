@@ -18,7 +18,7 @@ function rank(q){var qt=toks(q),seen={},u=[];qt.forEach(function(t){if(!seen[t])
 if(!known.length&&!qr.length)return{res:[],terms:[]};var extra=expand(u).filter(function(t){return D.idf[t]}),out=[];
 D.studies.forEach(function(s){var sc=0,hit=[];known.forEach(function(t){var w=s.w[t];if(w){sc+=w*D.idf[t];hit.push(t)}});extra.forEach(function(t){var w=s.w[t];if(w)sc+=0.6*w*D.idf[t]});
 qr.forEach(function(r){if(s.r.indexOf(r)>-1){sc+=25;hit.push(r)}});
-var np=' '+q.toLowerCase().replace(/[\u2019']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\b(who|what|why|how|is|are|the|does|do|did|a|an)\b/g,' ').replace(/\s+/g,' ').trim()+' ';if(np.length>6&&s.p&&s.p.indexOf(np)>-1){sc+=40;hit.push('t')}
+var np=' '+q.toLowerCase().replace(/[\u2019']/g,'').replace(/-/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\b(who|what|why|how|is|are|the|does|do|did|a|an|when|should|can|i|of|to|in|for|me)\b/g,' ').replace(/\s+/g,' ').trim()+' ';if(np.length>5&&s.p&&s.p.indexOf(np)>-1){sc+=40;hit.push('t')}
 var pb=pointed(u,s.n);if(pb){sc+=pb;hit.push('p')}
 if(hit.length>1)sc*=1+0.15*(hit.length-1);if(sc>0)out.push({s:s,sc:sc,hit:hit})});
 out.sort(function(a,b){return b.sc-a.sc});return{res:out.slice(0,6),terms:known}}
