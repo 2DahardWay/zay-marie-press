@@ -81,7 +81,7 @@ function seq(){var h='',last='';ST.forEach(function(s){if(s.ph!==last){last=s.ph
  h+='<li><button style="--c:'+PH[s.ph].color+'" data-go="'+s.id+'" aria-pressed="'+(cur===s)+'"><span class="n">'+s.n+'</span><span>'+e(s.label)+'</span><span class="q">'+LOC[s.loc][0]+'</span></button></li>';
  var nx=ST[s.n];if(!nx||nx.ph!==s.ph)h+='</ul>'});document.getElementById('seq').innerHTML=h}
 function maps(){var h='',gs=[],by={};D.maps.forEach(function(m){if(!by[m.group]){by[m.group]=[];gs.push(m.group)}by[m.group].push(m)});
- var SUB={'Lands and Empires':'The land and the powers around it','Routes into the Promised Land':'Egypt, Sinai and Canaan','Bible Story Maps':'Four stories on the land','The Seven Churches':'Patmos and Asia'};
+ var SUB={'Lands and Empires':'The land and the powers around it','Routes into the Promised Land':'Egypt, Sinai and Canaan','Bible Story Maps':'Four stories on the land','The Book of Acts':'Antioch, Cyprus and the coast','The Seven Churches':'Patmos and Asia'};
  gs.forEach(function(g){h+='<div class="mgrp"><h3>'+e(g)+'</h3><small>'+e(SUB[g]||'')+'</small>';by[g].forEach(function(m){h+='<button class="chip" data-map="'+m.id+'" aria-pressed="'+(M&&M.id===m.id)+'">'+e(m.tab)+'</button>'});h+='</div>'});
  document.getElementById('maps').innerHTML=h}
 function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEach(function(p){PH[p.id]=p});hidden={};cur=null;view=M.start;PL={};PLK=[];

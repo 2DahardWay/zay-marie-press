@@ -7,7 +7,7 @@ def vs(ref): return [{'c':c,'v':v,'t':t} for c,v,t in text(ref)]
 maps=[]
 for m in S.MAPS:
     sts=[]
-    mine=[t for t in S.S if t[0].startswith({'lands':'l-','israel':'is-','routes':'r-','david':'d-','samson':'sm-','ruth':'ru-','elijah':'e-','churches':'c-'}[m['id']])]
+    mine=[t for t in S.S if t[0].startswith({'lands':'l-','israel':'is-','routes':'r-','david':'d-','samson':'sm-','ruth':'ru-','elijah':'e-','churches':'c-','acts11':'a11-'}[m['id']])]
     for i,t in enumerate(mine,1):
         id,ph,lab,now,la,lo,loc,refs,hap,sil=t
         sts.append(dict(id=id,n=i,ph=ph,label=lab,now=now,lat=la,lon=lo,loc=loc,happens=hap,silent=sil,passages=[{'ref':r,'vs':vs(r)} for r in refs]))
@@ -17,7 +17,7 @@ for m in S.MAPS:
         views={k:[v[0],list(v[1])] for k,v in m['views'].items()},vkeys=list(m['views'].keys()),vorder=m['vorder'],start=m['start'],stops=sts,geo=g,zoom=m.get('zoom'),lines=[dict(n=n,p=[list(q) for q in pts]) for n,pts in m.get('lines',[])]))
 DATA=json.dumps(dict(maps=maps,labels=S.LABELS,glob=S.GLOBAL_SILENT),ensure_ascii=False,separators=(',',':'))
 TITLE="Bible Lands Atlas: Then and Now | Zay-Marie Press"
-DESC="A free interactive atlas of the Bible’s lands: the land of Israel itself, the powers around it, the exodus and conquest, the stories of David, Samson, Ruth, Elijah and Elisha, and the seven churches of Asia, with the KJV passage at every stop and a Then and Now toggle."
+DESC="A free interactive atlas of the Bible’s lands: the land of Israel itself, the powers around it, the exodus and conquest, the stories of David, Samson, Ruth, Elijah and Elisha, the places named in Acts 11, and the seven churches of Asia, with the KJV passage at every stop and a Then and Now toggle."
 CSS=open('page.css',encoding='utf-8').read()
 JS=open('page.js',encoding='utf-8').read().replace('__DATA__',DATA)
 BODY=open('body.html',encoding='utf-8').read()

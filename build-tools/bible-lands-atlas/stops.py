@@ -56,6 +56,13 @@ M(id='elijah',group='Bible Story Maps',tab='Elijah and Elisha',title='Elijah and
   when=[('Ahab and Jezebel','1 Kings 16:29–33'),('Elijah’s ministry','1 Kings 17 – 2 Kings 2'),('Elisha’s ministry','2 Kings 2 – 13')],
   intro="Elijah moves across the kingdom of Israel and beyond it, from Gilead to Zarephath, from Carmel to Horeb. Elisha takes up the work at the Jordan and carries it through Israel and into Syria.",
   silent=["Kings dates events by the reigns of kings, not by calendar years; the map keeps the order of the accounts.","The brook Cherith, Abel-meholah and Horeb are named without a fixed site, and each is marked as a placement."])
+M(id='acts11',group='The Book of Acts',tab='Acts 11:19–26',title='Antioch, Cyprus and Phenice',sub='The places named in Acts 11:19–26',
+  bbox=(31.2,37.6,21.0,37.4),coarse=False,legs=False,start='region',vorder=['region','whole'],
+  views={'region':('Phenice, Cyprus and Antioch',(31.3,37.5,31.6,37.2)),'whole':('With Cyrene',(31.0,37.6,21.0,37.4))},
+  phases=[('J','Jerusalem','Acts 11:19, 22','#e8e8e0'),('P','Named in Acts 11:19–20','Phenice, Cyprus, Cyrene','#d4af37'),('A','Antioch','Acts 11:20–26','#4f9de8'),('T','Tarsus','Acts 11:25–26','#b07be0')],
+  when=[('The scattering','“The persecution that arose about Stephen” (Acts 11:19)'),('Antioch','The Grecians hear; a great number believe (Acts 11:20–21)'),('Barnabas sent','From the church in Jerusalem (Acts 11:22)'),('A whole year','Barnabas and Saul at Antioch (Acts 11:26)')],
+  intro="Acts 11:19–26 names six places: Jerusalem, Phenice, Cyprus, Antioch, Cyrene and Tarsus. This map sets them side by side, so a reader can see how near Phenice, Cyprus and Antioch lie to one another, and how far Cyrene is from all of them. The text names the places and not the roads, so the map draws no routes.",
+  silent=["The passage says the scattered believers travelled “as far as Phenice, and Cyprus, and Antioch.” It gives no route and no order of travel, so the map draws no lines between places.","Phenice and Cyprus are named as regions and no city is named in either, so their markers are placements.","Acts 11 gives no calendar date for the scattering or for the year at Antioch, and the map adds none."])
 M(id='churches',group='The Seven Churches',tab='The Seven Churches',title='The Seven Churches of Asia',sub='Patmos and the seven cities of Revelation 2–3',
   bbox=(36.95,39.55,25.85,29.85),start='whole',vorder=['north','whole'],
   views={'whole':('The seven cities',(36.95,39.55,25.85,29.85)),'north':('Pergamos, Thyatira, Sardis',(38.20,39.40,26.60,28.80))},
@@ -425,6 +432,27 @@ s('is-besor','F','The brook Besor','Wadi Gaza (proposed)',31.35,34.55,'I',["1 Sa
  "David and his six hundred men “came to the brook Besor,” where those who were too faint stay behind.",
  ["The identification with the modern wadi is proposed, so the marker is a placement."])
 
+
+# ---- ACTS 11 ----
+s('a11-jerusalem','J','Jerusalem','Jerusalem',31.78,35.22,'S',["Acts 11:19","Acts 11:22"],
+ "The believers who were “scattered abroad upon the persecution that arose about Stephen” go out from here. When news of Antioch reaches “the church which was in Jerusalem,” the church sends Barnabas.",
+ ["The verses do not say where the scattered believers started, or how long they travelled."])
+s('a11-phenice','P','Phenice','Coast of Lebanon, near Tyre and Sidon',33.45,35.40,'C',["Acts 11:19"],
+ "The scattered believers travel “as far as Phenice, and Cyprus, and Antioch,” preaching the word “none but unto the Jews only.”",
+ ["The text names the region Phenice and no city in it, so the marker is a placement on the coast.","The verse names the three places together and does not say the believers went to them in that order or by what road."])
+s('a11-cyprus','P','Cyprus','Cyprus',35.05,33.20,'C',["Acts 11:19","Acts 11:20"],
+ "Cyprus is named twice. It is one of the places the scattered believers reach, and it is the home of some of them: “some of them were men of Cyprus and Cyrene.”",
+ ["Acts 11 names the island and no city, so the marker is placed at the centre of the island."])
+s('a11-cyrene','P','Cyrene','Shahhat, Libya',32.82,21.86,'S',["Acts 11:20"],
+ "Some of the men who come to Antioch are “men of Cyprus and Cyrene.” When they reach Antioch they speak “unto the Grecians, preaching the Lord Jesus.”",
+ ["Cyrene lay on the coast of North Africa, far west of the other places on this map, so the whole-map view is needed to see it.","The verse names where these men came from. It does not say where they had preached before they reached Antioch."])
+s('a11-antioch','A','Antioch','Antakya, Turkey',36.20,36.16,'S',["Acts 11:20","Acts 11:21","Acts 11:26"],
+ "In Antioch the men of Cyprus and Cyrene speak to the Grecians, and “the hand of the Lord was with them: and a great number believed, and turned unto the Lord.” Later “the disciples were called Christians first in Antioch.”",
+ ["Acts 11 says only “Antioch.” The city on the Orontes in Syria is the one commonly identified with it, and Acts 13:14 names a second city, Antioch in Pisidia.","The text calls the hearers “the Grecians” and does not say more about who they were; this map does not decide that question."])
+s('a11-tarsus','T','Tarsus','Tarsus, Turkey',36.92,34.89,'S',["Acts 11:25","Acts 11:26"],
+ "Barnabas departs “to Tarsus, for to seek Saul,” and when he has found him, “he brought him unto Antioch.” For a whole year they assemble with the church and teach “much people.”",
+ ["Acts 11 gives no route between Antioch and Tarsus, and the map draws none."])
+
 GLOBAL_SILENT=["Placements are the map’s, not the text’s, wherever a stop is tagged Shown by the context or Inferred.","The “Then and Now” names are modern places near the ancient sites; they are an aid to finding the place, not a claim about the exact site.","The map shows no modern borders, and it does not label the land of Israel and the West Bank by country."]
 
 LABELS={
@@ -435,5 +463,6 @@ LABELS={
  'samson':[('Mediterranean Sea',34.37,31.75,11),('PHILISTIA',34.7,31.45,12),('JUDAH',35.12,31.55,12)],
  'ruth':[('Dead Sea',35.47,31.62,11),('MOAB',35.85,31.32,13),('JUDAH',35.2,31.88,12)],
  'elijah':[('Mediterranean Sea',34.1,32.7,11),('Sea of Galilee',35.62,32.82,8),('Dead Sea',35.47,31.45,9),('SAMARIA',35.0,32.20,10),('GILEAD',35.95,32.25,10),('SYRIA',36.15,33.35,11),('SINAI',33.9,28.95,11),('NEGEV',34.7,30.6,11)],
+ 'acts11':[('Mediterranean Sea',32.0,32.7,12),('SYRIA',36.55,35.0,11),('CILICIA',35.6,37.2,10),('LIBYA',22.4,31.7,11)],
  'churches':[('Aegean Sea',26.45,38.2,13),('ASIA',28.95,38.95,13)],
 }
