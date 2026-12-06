@@ -17,7 +17,7 @@ CANON = {  # stem -> canonical stem (kept in sync with study-finder.js)
  'apostl':'apostle','gentil':'gentile','nation':'gentile','heathen':'gentile',
  'synagogu':'synagogue','kingdom':'kingdom','reign':'kingdom',
  'grace':'grace','save':'salvation','salvat':'salvation','sav':'salvation','rescu':'salvation',
- 'heal':'heal','sick':'heal','miracl':'sign','sign':'sign','wonder':'sign',
+ 'heal':'heal','sick':'heal','miracl':'sign','miracle':'sign','miraculous':'sign','sign':'sign','wonder':'sign',
  'tongue':'tongue','languag':'tongue','baptis':'baptism','baptiz':'baptism','baptism':'baptism',
  'rapture':'rapture','caught':'rapture','harpaz':'rapture','antichrist':'antichrist','beast':'antichrist',
  'tribul':'tribulation','millenni':'millennium','thousand':'millennium',
