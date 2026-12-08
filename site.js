@@ -93,6 +93,8 @@ const rdwPreviewPages = [
   {split:['assets/rdw-preview-06a-study-spread-guide.webp','assets/rdw-preview-06b-study-spread-guide.webp'],src:'assets/rdw-preview-06-study-spread-guide.webp',alt:'Rightly Dividing the Word preview — How to Use the Two-Page Study Spread',wide:true},
   {split:['assets/rdw-preview-07a-study-1.webp','assets/rdw-preview-07b-study-1.webp'],src:'assets/rdw-preview-07-study-1.webp',alt:'Rightly Dividing the Word preview — Study 1 (Genesis 12:1–3; 15:7–21), two-page spread',wide:true},
   {split:['assets/rdw-preview-08a-review-1.webp','assets/rdw-preview-08b-review-1.webp'],src:'assets/rdw-preview-08-review-1.webp',alt:'Rightly Dividing the Word preview — Review 1 (Studies 1–7), two-page spread',wide:true},
+  {split:['assets/rdw-preview-09a-review-your-work.webp','assets/rdw-preview-09b-review-your-work.webp'],src:'assets/rdw-preview-09-review-your-work.webp',alt:'Rightly Dividing the Word preview — How to Review Your Work, two-page spread',wide:true},
+  {src:'assets/rdw-preview-10-part-one-capstone.webp',alt:'Rightly Dividing the Word preview — Part One Capstone (Studies 1–30)'},
   {src:'assets/rightly-dividing-the-word-back-cover.webp',alt:'Rightly Dividing the Word — back cover'}
 ];
 const previewSets = {'full-framework-front-cover.':{title:'The Full Framework',pages:bookOnePreviewPages.slice(),timeline:true},'rightly-dividing-the-word-front-cover.':{title:'Rightly Dividing the Word',pages:rdwPreviewPages}};
