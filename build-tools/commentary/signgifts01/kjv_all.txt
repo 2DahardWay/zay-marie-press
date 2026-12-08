@@ -11816,7 +11816,7 @@ Song_8	14	Make haste, my beloved, and be thou like to a roe or to a young hart u
 1Chr_21	4	Nevertheless the king's word prevailed against Joab. Wherefore Joab departed, and went throughout all Israel, and came to Jerusalem.
 1Chr_21	5	And Joab gave the sum of the number of the people unto David. And all they of Israel were a thousand thousand and an hundred thousand men that drew sword: and Judah was four hundred threescore and ten thousand men that drew sword.
 1Chr_21	6	But Levi and Benjamin counted he not among them: for the king's word was abominable to Joab.
-1Chr_21	7	And God was displeased with this thing; therefore he smote Israel. concerning this thing
+1Chr_21	7	And God was displeased with this thing; therefore he smote Israel.
 1Chr_21	8	And David said unto God, I have sinned greatly, because I have done this thing: but now, I beseech thee, do away the iniquity of thy servant; for I have done very foolishly.
 1Chr_21	9	And the LORD spake unto Gad, David's seer, saying,
 1Chr_21	10	Go and tell David, saying, Thus saith the LORD, I offer thee three things: choose thee one of them, that I may do it unto thee.
