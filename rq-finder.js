@@ -28,7 +28,34 @@ return '<li'+(strong?'':' class="sf-weak"')+'><a href="'+s.u+'"><span class="sf-
 try{var u=new URL(location.href);u.searchParams.set('ask',q);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}
 form.addEventListener('submit',function(e){e.preventDefault();run(inp.value)});
 inp.addEventListener('input',function(){if(inp.value.trim().length>=3)run(inp.value);else if(!inp.value.trim())run('')});
-root.querySelectorAll('[data-ex]').forEach(function(b){b.addEventListener('click',function(){inp.value=b.getAttribute('data-ex');run(inp.value)})});
+/* Rotating "Try" chips: anchors always first; 15 more drawn from the pool, preferring ones this browser has not shown yet
+   (window.RQ_CHIPS from rq-finder-data.js, built from build-tools/readers-questions/finder/chips.md). The static chips in the page are the no-script fallback.
+   On wide screens each row is filled by measured width so ten chips always sit on one line. */
+var tryBox=root.querySelector('.sf-try');
+(function(){var C=window.RQ_CHIPS;if(!tryBox||!C||!C.a||!C.p||C.p.length<15)return;var KEY='rq-chips-seen',wide=window.matchMedia&&window.matchMedia('(min-width:900px)'),GAP=4;
+var rows=tryBox.querySelectorAll('.sf-row');if(rows.length<2)return;
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+function mk(c){var b=document.createElement('button');b.type='button';b.setAttribute('data-ex',c[1]);b.textContent=c[0];return b}
+function paint(r,list){r.textContent='';list.forEach(function(c){r.appendChild(mk(c))})}
+function widths(){var r=rows[0],all=C.a.concat(C.p),W={};r.textContent='';r.style.flexWrap='wrap';r.style.justifyContent='flex-start';var bs=all.map(function(c){var b=mk(c);b.style.visibility='hidden';r.appendChild(b);return b});
+bs.forEach(function(b,i){W[all[i][0]]=b.getBoundingClientRect().width});r.textContent='';r.style.flexWrap='';r.style.justifyContent='';return W}
+function build(seen,un,W){var old=C.p.filter(function(c){return un.indexOf(c)<0}),cands=shuf(un).concat(shuf(old)),r1=C.a.slice(),r2=[],need1=5,need2=10,ok=true;
+if(W){function room(r,list){return r.clientWidth-list.reduce(function(a,c){return a+W[c[0]]},0)-GAP*list.length-1}
+var left=[];cands.forEach(function(c){if(r1.length<C.a.length+need1&&W[c[0]]<=room(rows[0],r1))r1.push(c);else left.push(c)});
+var left2=[];left.forEach(function(c){if(r2.length<need2&&W[c[0]]<=room(rows[1],r2))r2.push(c);else left2.push(c)});
+if(r1.length<C.a.length+need1||r2.length<need2){ok=false;while(r1.length<C.a.length+need1&&left2.length)r1.push(left2.shift());while(r2.length<need2&&left2.length)r2.push(left2.shift())}}
+else{r1=C.a.concat(cands.slice(0,need1));r2=cands.slice(need1,need1+need2)}
+return{r1:r1,r2:r2,ok:ok}}
+function render(){var seen=load(),un=C.p.filter(function(c){return seen.indexOf(c[0])<0});if(un.length<15){seen=[];un=C.p.slice()}
+var W=wide&&wide.matches?widths():null,res=build(seen,un,W),n=0;while(!res.ok&&n++<40)res=build(seen,un,W);
+var r1=res.r1,r2=res.r2;paint(rows[0],r1);paint(rows[1],r2);var fin=r1.slice(C.a.length).concat(r2).map(function(c){return c[0]});save(seen.filter(function(l){return fin.indexOf(l)<0}).concat(fin))}
+render();
+var sh=tryBox.querySelector('.sf-shuf');if(sh)sh.addEventListener('click',render);
+if(wide&&wide.addEventListener)wide.addEventListener('change',render);
+})();
+tryBox&&tryBox.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ex]');if(b&&tryBox.contains(b)){inp.value=b.getAttribute('data-ex');run(inp.value)}});
 var clr=root.querySelector('.sf-clear');if(clr)clr.addEventListener('click',function(){inp.value='';run('');inp.focus();try{var u=new URL(location.href);u.searchParams.delete('ask');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}});
 try{var a=new URLSearchParams(location.search).get('ask');if(a){inp.value=a;run(a)}}catch(e){}
 })();
