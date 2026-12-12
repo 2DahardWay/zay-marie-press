@@ -178,9 +178,9 @@
     7:['Your Hope Is in Christ','Your future is secure in Christ and culminates in glorification and the heavenly destiny of the Body of Christ.','Philippians 3:20–21; 1 Thessalonians 4:13–18','Thank God for your secure hope in Christ and ask Him to let that future hope shape your present faithfulness.']
   };
 
-  const grid = root.querySelector('.rl-grid'), search = root.querySelector('.rl-search'), count = root.querySelector('.rl-count');
+  const grid = root.querySelector('.rl-grid'), search = root.querySelector('.rl-search')||document.createElement('input'), count = root.querySelector('.rl-count');
   const filters = [...root.querySelectorAll('.rl-filter')];
-  const sortSel = root.querySelector('#rl-sort'), clearBtn = root.querySelector('.rl-clear'), resetBtn = root.querySelector('.rl-reset'), sugg = root.querySelector('#rl-suggestions');
+  const sortSel = root.querySelector('#rl-sort'), clearBtn = root.querySelector('.rl-clear')||document.createElement('button'), resetBtn = root.querySelector('.rl-reset'), sugg = root.querySelector('#rl-suggestions')||document.createElement('ul');
   const tin = root.querySelector('.rl-tools'), ftog = root.querySelector('.rl-filters-toggle');
   const ACC = {'Interpretation':'#176b3a','Discipleship':'#b8871c','Doctrine':'#657c9b','Timelines & Charts':'#8a7291','Devotional':'#a7794f'};
   let activeCategory='All', lastTrigger=null, choice=-1, choices=[];
@@ -227,19 +227,46 @@
   sortSel.addEventListener('change',()=>{render();closeSugg();});clearBtn.addEventListener('click',()=>{search.value='';render();closeSugg();search.focus();});
   root.addEventListener('click',e=>{if(e.target.closest('.rl-reset'))reset();});
   document.addEventListener('click',e=>{if(!e.target.closest('.rl-combo'))closeSugg();});
-  document.addEventListener('keydown',e=>{if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName)&&panel.hidden){e.preventDefault();search.scrollIntoView({block:'center'});search.focus();search.select();}});
+  document.addEventListener('keydown',e=>{if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName)&&panel.hidden){e.preventDefault();(window.RLFocusFinder||function(){})();}});
   ftog.addEventListener('click',()=>{const o=!tin.classList.contains('filters-open');tin.classList.toggle('filters-open',o);ftog.setAttribute('aria-expanded',String(o));});
-  try{const P=new URLSearchParams(location.search);if(P.get('q'))search.value=P.get('q');if(P.get('cat')&&ACC[P.get('cat')])activeCategory=P.get('cat');}catch(e){}
+  let askInit='';try{const P=new URLSearchParams(location.search);askInit=P.get('ask')||P.get('q')||'';if(P.get('cat')&&ACC[P.get('cat')])activeCategory=P.get('cat');}catch(e){}
   let restoreY=null;try{const nav=(performance.getEntriesByType('navigation')[0]||{}).type;const sv=JSON.parse(sessionStorage.getItem('rl-state')||'null');if(sv&&nav==='back_forward'&&Date.now()-sv.t<7200000){showAll=!!sv.all;restoreY=sv.y;}}catch(e){}
-  /* Try chips (same method as the Reader Questions finder): 5 anchors always lead, the rest are drawn from a pool, preferring ones this browser has not shown yet. */
-  (function(){const C=window.RL_CHIPS,box=root.querySelector('.rl-try');if(!box||!C||!C.p||C.p.length<11)return;const host=box.querySelector('.rl-chips'),KEY='rl-chips-seen',N=11;
-    const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-    const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
-    const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}};
-    const paint=()=>{let seen=load(),un=C.p.filter(c=>seen.indexOf(c[0])<0);if(un.length<N){seen=[];un=C.p.slice();}
-      const pick=shuf(un).slice(0,N);host.textContent='';C.a.concat(pick).forEach(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('data-q',c[1]);b.textContent=c[0];host.appendChild(b);});save(seen.concat(pick.map(c=>c[0])));};
-    paint();const sh=box.querySelector('.rl-shuf');if(sh)sh.addEventListener('click',paint);
-    box.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!box.contains(b))return;showAll=false;search.value=b.getAttribute('data-q');render();closeSugg();});})();
+  /* Finder box (same method and behaviour as the Reader Questions finder): ranked results list, two rows of Try chips. */
+  (function(){const fb=document.getElementById('rl-finder');if(!fb||!RLF)return;
+    const form=fb.querySelector('form'),inp=fb.querySelector('input'),box=fb.querySelector('.sf-results'),tryBox=fb.querySelector('.sf-try');
+    const trunc=t=>{t=t.replace(/\s+/g,' ').trim();if(t.length<=165)return t;return t.slice(0,165).replace(/\s+\S*$/,'')+'…';};
+    const find=q=>{const terms=norm(q).split(' ').filter(Boolean),rk=RLF.rank(resources,q);
+      const out=resources.map(r=>{const o=scoreOf(r,terms),k=rk[r.id]||0;return{r,s:(o>=0||k)?(k+(o>0?o*0.2:0)+0.001):-1};}).filter(x=>x.s>=0);
+      out.sort((a,b)=>b.s-a.s||a.r.order-b.r.order);if(out.length){const t0=out[0].s;return out.filter(x=>x.s>=t0*0.3).slice(0,8);}return out;};
+    const run=q=>{q=q.trim();if(!q){box.hidden=true;box.innerHTML='';return;}const res=find(q);box.hidden=false;
+      if(!res.length){box.innerHTML='<p class="sf-none">No resource matched that wording. Try a verse (for example <em>Romans 16:25</em>) or a key word such as <em>timeline</em>, <em>covenant</em> or <em>map</em>.</p>';return;}
+      const top=res[0].s;box.innerHTML='<p class="sf-lead">Resources that take up what you asked, best match first:</p><ol class="sf-list">'+res.map(x=>{const r=x.r,strong=x.s>=top*0.5;
+        return '<li'+(strong?'':' class="sf-weak"')+'><a href="'+(r.href||('?open='+r.id))+'"'+(r.href?'':' data-open="'+r.id+'"')+'><span class="sf-num">'+esc(r.category)+'</span><span class="sf-title">'+esc(r.title)+'</span></a><span class="sf-q">'+esc(trunc(r.desc))+'</span></li>';}).join('')+'</ol><p class="sf-note">Each result opens the resource itself, on its own page or here in the library.</p>';
+      try{const u=new URL(location.href);u.searchParams.set('ask',q);u.searchParams.delete('q');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}};
+    box.addEventListener('click',e=>{const a=e.target.closest('a[data-open]');if(!a)return;e.preventDefault();openResource(a.getAttribute('data-open'),a);});
+    form.addEventListener('submit',e=>{e.preventDefault();run(inp.value);});
+    inp.addEventListener('input',()=>{if(inp.value.trim().length>=3)run(inp.value);else if(!inp.value.trim())run('');});
+    const C=window.RL_CHIPS,rows=tryBox.querySelectorAll('.sf-row');
+    if(C&&C.a&&C.p&&C.p.length>=15&&rows.length>=2){const KEY='rl-chips-seen',wide=window.matchMedia&&window.matchMedia('(min-width:900px)'),GAP=4;
+      const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+      const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+      const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}};
+      const mk=c=>{const b=document.createElement('button');b.type='button';b.setAttribute('data-ex',c[1]);b.textContent=c[0];return b;};
+      const paint=(r,list)=>{r.textContent='';list.forEach(c=>r.appendChild(mk(c)));};
+      const widths=()=>{const r=rows[0],all=C.a.concat(C.p),Wd={};r.textContent='';r.style.flexWrap='wrap';r.style.justifyContent='flex-start';const bs=all.map(c=>{const b=mk(c);b.style.visibility='hidden';r.appendChild(b);return b;});bs.forEach((b,i)=>{Wd[all[i][0]]=b.getBoundingClientRect().width;});r.textContent='';r.style.flexWrap='';r.style.justifyContent='';return Wd;};
+      const build=(un,Wd)=>{const old=C.p.filter(c=>un.indexOf(c)<0),cands=shuf(un).concat(shuf(old));let r1=C.a.slice(),r2=[],ok=true;const n1=5,n2=10;
+        if(Wd){const room=(r,l)=>r.clientWidth-l.reduce((a,c)=>a+Wd[c[0]],0)-GAP*l.length-1;const left=[];cands.forEach(c=>{if(r1.length<C.a.length+n1&&Wd[c[0]]<=room(rows[0],r1))r1.push(c);else left.push(c);});
+          const left2=[];left.forEach(c=>{if(r2.length<n2&&Wd[c[0]]<=room(rows[1],r2))r2.push(c);else left2.push(c);});
+          if(r1.length<C.a.length+n1||r2.length<n2)ok=false;}
+        else{r1=C.a.concat(cands.slice(0,n1));r2=cands.slice(n1,n1+n2);}return{r1,r2,ok};};
+      const draw=()=>{let seen=load(),un=C.p.filter(c=>seen.indexOf(c[0])<0);if(un.length<15){seen=[];un=C.p.slice();}
+        const Wd=wide&&wide.matches?widths():null;let res=build(un,Wd),n=0;if(Wd){let best=res;while(!res.ok&&n++<120){res=build(un,Wd);if(res.r1.length+res.r2.length>best.r1.length+best.r2.length)best=res;}if(!res.ok)res=best;}
+        paint(rows[0],res.r1);paint(rows[1],res.r2);const fin=res.r1.slice(C.a.length).concat(res.r2).map(c=>c[0]);save(seen.filter(l=>fin.indexOf(l)<0).concat(fin));};
+      draw();const sh=tryBox.querySelector('.sf-shuf');if(sh)sh.addEventListener('click',draw);if(wide&&wide.addEventListener)wide.addEventListener('change',draw);}
+    tryBox.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b&&tryBox.contains(b)){inp.value=b.getAttribute('data-ex');run(inp.value);}});
+    const clr=fb.querySelector('.sf-clear');if(clr)clr.addEventListener('click',()=>{inp.value='';run('');inp.focus();try{const u=new URL(location.href);u.searchParams.delete('ask');u.searchParams.delete('q');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}});
+    window.RLFocusFinder=()=>{fb.scrollIntoView({block:'center'});inp.focus();inp.select();};
+    if(askInit){inp.value=askInit;run(askInit);}})();
   render();
   if(restoreY!==null){try{history.scrollRestoration='manual';}catch(e){}const go=()=>window.scrollTo({top:restoreY,left:0,behavior:'instant'});go();requestAnimationFrame(go);addEventListener('load',()=>{go();setTimeout(go,300);});}
   addEventListener('pagehide',()=>{try{sessionStorage.setItem('rl-state',JSON.stringify({y:window.scrollY,all:showAll,t:Date.now()}));}catch(e){}});
