@@ -194,7 +194,9 @@
   const inText=(r,terms)=>terms.some(t=>!['title','sub','tags','cat','desc'].some(k=>r.f[k].indexOf(t)>-1));
   const renderCard=(r,terms)=>{const c=ACC[r.category]||'#176b3a',inside=`<div class="rl-category">${r.category}${r.isNew?'<span class="rl-new">New</span>':''}</div><h3>${hi(r.title,terms)}</h3><p>${hi(r.desc,terms)}</p><div class="rl-tags">${r.tags.map(t=>`<span class="rl-tag">${hi(t,terms)}</span>`).join('')}</div>${terms.length&&inText(r,terms)?'<div class="rl-textmatch">Matched inside the resource</div>':''}<span class="rl-open">${r.href?'Open Page':'Read Here'} →</span>`,st=`style="--rl-accent:${c}"`;return r.href?`<a class="rl-card rl-card-link" ${st} href="${r.href}" aria-label="Open the page for ${r.title}">${inside}</a>`:`<article class="rl-card" ${st} tabindex="0" role="button" data-resource="${r.id}" aria-label="Open ${r.title}">${inside}</article>`;};
   const query=()=>{const q=norm(search.value);return q?q.split(' '):[];};
-  const results=(terms,cat)=>{let list=resources.filter(r=>(cat==='All'||r.category===cat)).map(r=>({r,s:terms.length?scoreOf(r,terms):0})).filter(x=>x.s>=0);
+  const RLF=window.RLFinder;
+  const hq=terms=>terms.filter(t=>t.length>1&&!(RLF&&RLF.isStop(t)));
+  const results=(terms,cat)=>{const rk=terms.length&&RLF?RLF.rank(resources,search.value.trim()):{};let list=resources.filter(r=>(cat==='All'||r.category===cat)).map(r=>{if(!terms.length)return{r,s:0};const o=scoreOf(r,terms),k=rk[r.id]||0;return{r,s:(o>=0||k)?(k+(o>0?o*0.2:0)+0.001):-1};}).filter(x=>x.s>=0);
     const m=sortSel.value;
     if(m==='title')list.sort((a,b)=>a.r.title.localeCompare(b.r.title));
     else if(m==='category')list.sort((a,b)=>a.r.category.localeCompare(b.r.category)||a.r.title.localeCompare(b.r.title));
@@ -204,15 +206,15 @@
   const syncUrl=()=>{try{const u=new URL(location.href);search.value.trim()?u.searchParams.set('q',search.value.trim()):u.searchParams.delete('q');activeCategory!=='All'?u.searchParams.set('cat',activeCategory):u.searchParams.delete('cat');history.replaceState(null,'',u.pathname+u.search+u.hash);}catch(e){}};
   const closeSugg=()=>{sugg.hidden=true;sugg.innerHTML='';choice=-1;choices=[];search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');};
   let showAll=false;const FIRST=9;
-  const render=()=>{const terms=query(),visible=results(terms,activeCategory),dirty=terms.length>0||activeCategory!=='All'||sortSel.value!=='featured';
+  const render=()=>{const terms=query(),hterms=hq(terms),visible=results(terms,activeCategory),dirty=terms.length>0||activeCategory!=='All'||sortSel.value!=='featured';
     filters.forEach(b=>{const on=b.dataset.category===activeCategory;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
     count.textContent=dirty&&(terms.length||activeCategory!=='All')?`${visible.length} resource${visible.length===1?'':'s'} shown of ${resources.length}`:`${resources.length} resources · 5 categories`;
     clearBtn.hidden=!search.value;resetBtn.hidden=!dirty;const dot=root.querySelector('.rl-fdot');if(dot)dot.hidden=!(activeCategory!=='All'||sortSel.value!=='featured');
-    const clipped=!dirty&&!showAll&&visible.length>FIRST;const shown=clipped?visible.slice(0,FIRST):visible;grid.innerHTML=visible.length?shown.map(r=>renderCard(r,terms)).join('')+(clipped?`<div class="rl-more"><button type="button" class="rl-more-btn">Show all ${visible.length} resources</button></div>`:''):'<div class="rl-empty"><p><strong>No resources match that search.</strong> Try a single word such as “covenant,” a book name, or a topic such as “timeline.”</p><button type="button" class="rl-reset rl-reset-empty">Clear search and filters</button></div>';
+    const clipped=!dirty&&!showAll&&visible.length>FIRST;const shown=clipped?visible.slice(0,FIRST):visible;grid.innerHTML=visible.length?shown.map(r=>renderCard(r,hterms)).join('')+(clipped?`<div class="rl-more"><button type="button" class="rl-more-btn">Show all ${visible.length} resources</button></div>`:''):'<div class="rl-empty"><p><strong>No resources match that search.</strong> Try a single word such as “covenant,” a book name, or a topic such as “timeline.”</p><button type="button" class="rl-reset rl-reset-empty">Clear search and filters</button></div>';
     syncUrl();};
   const showSugg=()=>{const terms=query();if(!terms.length||terms.join('').length<2){closeSugg();return;}
     choices=results(terms,activeCategory).slice(0,6);choice=-1;if(!choices.length){closeSugg();return;}
-    sugg.innerHTML='';choices.forEach((r,i)=>{const li=document.createElement('li');li.id='rl-sugg-'+i;li.setAttribute('role','option');li.innerHTML=`<strong>${hi(esc(r.title),terms)}</strong><span>${esc(r.category)} · ${inText(r,terms)?'Matched inside the resource · ':''}${r.href?'Open page':'Read here'}</span>`;li.addEventListener('mousedown',e=>e.preventDefault());li.addEventListener('click',()=>pick(i));sugg.appendChild(li);});
+    sugg.innerHTML='';choices.forEach((r,i)=>{const li=document.createElement('li');li.id='rl-sugg-'+i;li.setAttribute('role','option');li.innerHTML=`<strong>${hi(esc(r.title),hq(terms))}</strong><span>${esc(r.category)} · ${inText(r,hq(terms))?'Matched inside the resource · ':''}${r.href?'Open page':'Read here'}</span>`;li.addEventListener('mousedown',e=>e.preventDefault());li.addEventListener('click',()=>pick(i));sugg.appendChild(li);});
     sugg.hidden=false;search.setAttribute('aria-expanded','true');};
   const pick=i=>{const r=choices[i];if(!r)return;closeSugg();if(r.href){location.href=r.href;}else{openResource(r.id,search);}};
   const reset=()=>{showAll=false;search.value='';activeCategory='All';sortSel.value='featured';closeSugg();render();search.focus();};
@@ -229,6 +231,15 @@
   ftog.addEventListener('click',()=>{const o=!tin.classList.contains('filters-open');tin.classList.toggle('filters-open',o);ftog.setAttribute('aria-expanded',String(o));});
   try{const P=new URLSearchParams(location.search);if(P.get('q'))search.value=P.get('q');if(P.get('cat')&&ACC[P.get('cat')])activeCategory=P.get('cat');}catch(e){}
   let restoreY=null;try{const nav=(performance.getEntriesByType('navigation')[0]||{}).type;const sv=JSON.parse(sessionStorage.getItem('rl-state')||'null');if(sv&&nav==='back_forward'&&Date.now()-sv.t<7200000){showAll=!!sv.all;restoreY=sv.y;}}catch(e){}
+  /* Try chips (same method as the Reader Questions finder): 5 anchors always lead, the rest are drawn from a pool, preferring ones this browser has not shown yet. */
+  (function(){const C=window.RL_CHIPS,box=root.querySelector('.rl-try');if(!box||!C||!C.p||C.p.length<11)return;const host=box.querySelector('.rl-chips'),KEY='rl-chips-seen',N=11;
+    const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+    const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+    const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}};
+    const paint=()=>{let seen=load(),un=C.p.filter(c=>seen.indexOf(c[0])<0);if(un.length<N){seen=[];un=C.p.slice();}
+      const pick=shuf(un).slice(0,N);host.textContent='';C.a.concat(pick).forEach(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('data-q',c[1]);b.textContent=c[0];host.appendChild(b);});save(seen.concat(pick.map(c=>c[0])));};
+    paint();const sh=box.querySelector('.rl-shuf');if(sh)sh.addEventListener('click',paint);
+    box.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!box.contains(b))return;showAll=false;search.value=b.getAttribute('data-q');render();closeSugg();});})();
   render();
   if(restoreY!==null){try{history.scrollRestoration='manual';}catch(e){}const go=()=>window.scrollTo({top:restoreY,left:0,behavior:'instant'});go();requestAnimationFrame(go);addEventListener('load',()=>{go();setTimeout(go,300);});}
   addEventListener('pagehide',()=>{try{sessionStorage.setItem('rl-state',JSON.stringify({y:window.scrollY,all:showAll,t:Date.now()}));}catch(e){}});

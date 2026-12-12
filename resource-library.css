@@ -120,3 +120,11 @@ mark{background:#f6e3a8;color:inherit;padding:0 1px}
 
 .rl-more{grid-column:1/-1;display:flex;justify-content:center;margin:6px 0 0}.rl-more-btn{background:#176536;color:#fff;border:0;border-radius:4px;min-height:46px;padding:11px 26px;font:700 .85rem 'Montserrat',Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}.rl-more-btn:hover{background:#0f4f29}.rl-more-btn:focus-visible{outline:3px solid #b8871c;outline-offset:3px}
 .rl-new{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:999px;background:#b8871c;color:#fff;font:800 .64rem 'Montserrat',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
+
+/* Try chips (v1.195) */
+.rl-try{margin:10px 0 2px;font:400 .9rem Georgia,serif;color:#344138}
+.rl-try .rl-tl{display:block;margin-bottom:5px}
+.rl-try .rl-shuf{margin-left:10px;padding:0;border:0;background:none;color:#1b3350;font:400 .82rem Georgia,serif;text-decoration:underline;cursor:pointer}
+.rl-chips{display:flex;flex-wrap:wrap;gap:6px 6px}
+.rl-chips button{background:#eef3f7;color:#1b3350;border:1px solid #cfd8e0;border-radius:8px;padding:5px 9px;font:400 .8rem Georgia,serif;cursor:pointer;white-space:nowrap}
+.rl-chips button:hover,.rl-chips button:focus-visible{background:#e0e9f0;border-color:#8a98a6}
