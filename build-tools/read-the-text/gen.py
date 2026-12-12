@@ -22,8 +22,8 @@ CSS=r'''
 .rtt-pill{font:700 .78rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#176b3a}
 .rtt-main{padding:30px 0 56px}.rtt-wrap{max-width:820px;margin:0 auto;padding:0 20px}
 .rtt-tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}.rtt-tab{flex:1 1 200px;min-height:52px;padding:12px 16px;border:2px solid #0B4278;background:#fff;color:#0B4278;font:700 1rem Georgia,serif;border-radius:10px;cursor:pointer}.rtt-tab[aria-selected="true"]{background:#0B4278;color:#fff}
-.rtt-panel{background:#fff;border:1px solid #cbd5cc;border-top:4px solid #176536;border-radius:10px;padding:22px}
-.rtt-bar-row{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:0 0 14px;color:#1d2520}.rtt-bar-row b{color:#143823}.rtt-date{font-weight:700;color:#143823;margin:0 0 4px}
+.rtt-panel{background:#fff;border:1px solid #9bb0a1;border-top:5px solid #176536;border-radius:10px;padding:22px}
+.rtt-stats{display:flex;flex-wrap:wrap;gap:6px 32px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #e1e7e2}.rtt-stat{display:flex;flex-direction:column;gap:1px}.rtt-statl{font:700 .72rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#59645e}.rtt-stat b{font:700 1.2rem Georgia,serif;color:#143823}.rtt-date{font-weight:700;color:#143823;margin:0 0 4px}
 #rtt-progress{display:flex;align-items:center;gap:14px;margin:0 0 16px;flex-wrap:wrap}.rtt-pn{font:700 .95rem Arial,sans-serif;color:#0B4278}.rtt-bar{display:block;flex:1 1 140px;height:10px;background:#e6ebe7;border-radius:6px;overflow:hidden}.rtt-bar span{display:block;height:100%;background:#176536}
 .rtt-cat{margin:0 0 6px;font:700 .8rem Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#59645e}.rtt-catname{color:#176b3a}
 .rtt-stem{font:700 1.3rem/1.35 Georgia,serif;color:#143823;margin:0 0 14px}
@@ -48,7 +48,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 .rtt-filters{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px}.rtt-filters label{display:flex;flex-direction:column;gap:4px;font:700 .8rem Arial,sans-serif;color:#59645e;flex:1 1 220px}.rtt-filters select{min-height:46px;padding:8px 10px;font:1rem Georgia,serif;border:1px solid #8a98a6;border-radius:8px;background:#fff;color:#1d2520}
 .rtt-pinfo{font-size:.9rem;color:#59645e;margin:0 0 14px}.rtt-empty{padding:16px;background:#f6f2e8;border-radius:8px}
 .rtt-nostore{margin:0 0 14px;padding:10px 14px;background:#fff6dc;border:1px solid #b98519;border-radius:8px;font-size:.92rem}
-.rtt-how{margin:30px 0 0}.rtt-how h2{color:#143823}.rtt-how p{line-height:1.6;max-width:760px}.rtt-how ul{line-height:1.6}
+.rtt-how{margin:22px 0 0}.rtt-how h2{color:#143823}.rtt-how p{line-height:1.6;max-width:760px}.rtt-how ul{line-height:1.6}
 .rtt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){.rtt-wrap{padding:0 12px}.rtt-panel{padding:16px}.rtt-stem{font-size:1.15rem}.rtt-choice{padding:12px}.rtt-mark{display:block;flex-basis:100%;order:3;margin-left:40px}.rtt-choice{flex-wrap:wrap}.rtt-ctext{flex:1 1 70%}.rtt-hero{padding:34px 0 26px}}
 @media(prefers-reduced-motion:no-preference){.rtt-bar span{transition:width .3s}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -59,7 +59,7 @@ BODY='''<main>
 <p class="rtt-nostore" id="rtt-nostore" hidden>Your browser is not saving progress, so your streak and today’s answers will be kept only until you close this page.</p>
 <div class="rtt-tabs" role="tablist" aria-label="Game mode"><button class="rtt-tab" id="rtt-tab-daily" role="tab" aria-selected="true" aria-controls="rtt-daily" type="button">Today’s Five</button><button class="rtt-tab" id="rtt-tab-practice" role="tab" aria-selected="false" aria-controls="rtt-practice" tabindex="-1" type="button">Practice</button></div>
 <div id="rtt-app">
-<div class="rtt-panel" id="rtt-daily" role="tabpanel" aria-labelledby="rtt-tab-daily"><p class="rtt-date" id="rtt-date"></p><p class="rtt-bar-row"><span>Streak: <b id="rtt-streak">0 days</b></span><span>Best score: <b id="rtt-best">0 / 5</b></span></p><div id="rtt-progress"></div><div id="rtt-daily-host"></div></div>
+<div class="rtt-panel" id="rtt-daily" role="tabpanel" aria-labelledby="rtt-tab-daily"><p class="rtt-date" id="rtt-date"></p><div class="rtt-stats"><span class="rtt-stat"><span class="rtt-statl">Streak</span><b id="rtt-streak">0 days</b></span><span class="rtt-stat"><span class="rtt-statl">Best score</span><b id="rtt-best">0 / 5</b></span></div><div id="rtt-progress"></div><div id="rtt-daily-host"></div></div>
 <div class="rtt-panel" id="rtt-practice" role="tabpanel" aria-labelledby="rtt-tab-practice" hidden><p class="rtt-pinfo">Practice never changes Today’s Five, your streak or your history. <span id="rtt-pcount">168 questions match.</span> <span id="rtt-psession"></span></p><div class="rtt-filters"><label>Category<select id="rtt-fcat"></select></label><label>Volume<select id="rtt-fvol"></select></label></div><div id="rtt-practice-host"></div></div>
 </div>
 <div id="rtt-live" class="rtt-sr" role="status" aria-live="assertive"></div>
