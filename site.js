@@ -56,8 +56,10 @@ if (toggle && nav) {
       if (['resources','start-here','eschatology','questions','acts-overlap-visual-guide','second-coming-map','jesus-ministry-map','bible-lands-atlas','harmony-of-the-gospels','read-the-text','new-testament-use-of-old-testament'].includes(here) || /^reader-questions-/.test(here)) btn.classList.add('current-group');
     }
   }
-  const closeMenu = () => { toggle.setAttribute('aria-expanded', 'false'); toggle.textContent = 'MENU'; nav.classList.remove('open'); };
-  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') === 'true'; toggle.setAttribute('aria-expanded', String(!open)); toggle.textContent = open ? 'MENU' : 'CLOSE'; nav.classList.toggle('open', !open); });
+  const sizeMenu = () => { if (!nav.classList.contains('open')) { nav.style.height = ''; return; } const hd = document.querySelector('.site-header'); const top = hd ? hd.getBoundingClientRect().bottom : 96; nav.style.height = Math.ceil(Math.max(200, window.innerHeight - top)) + 1 + 'px'; };
+  window.addEventListener('resize', sizeMenu);
+  const closeMenu = () => { toggle.setAttribute('aria-expanded', 'false'); toggle.textContent = 'MENU'; nav.classList.remove('open'); nav.style.height = ''; };
+  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') === 'true'; toggle.setAttribute('aria-expanded', String(!open)); toggle.textContent = open ? 'MENU' : 'CLOSE'; nav.classList.toggle('open', !open); sizeMenu(); });
   nav.addEventListener('click', (event) => { if (event.target.closest('a')) closeMenu(); });
   window.addEventListener('resize', () => { if (window.innerWidth > 820) closeMenu(); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); } });
