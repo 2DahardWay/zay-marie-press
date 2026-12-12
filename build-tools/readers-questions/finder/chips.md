@@ -71,3 +71,13 @@ God's back | What are God's back parts in Exodus 33? | 8.7
 Bitter water | What was the ritual of the bitter water? | 8.8
 Brass serpent | Why did God tell Moses to make a brass serpent? | 8.9
 Talking donkey | Did Balaam's donkey really speak? | 8.10
+Uzzah | Why did God strike Uzzah? | 9.1
+Man of God | Why was the man of God killed after he was deceived? | 9.2
+Elisha, bears | Why did Elisha curse the boys who mocked him? | 9.3
+Moab sacrifice | Why did Israel retreat after Moab's king sacrificed his son? | 9.4
+Satan and Job | Why did God allow Satan to test Job? | 9.5
+Psalm 51:5 | Was David born in sin? | 9.6
+Isaiah 45:7 | Does God create evil? | 9.7
+Jeremiah 20:7 | Did God deceive Jeremiah? | 9.8
+Ezekiel wheels | What were the living creatures in Ezekiel 1? | 9.9
+390 days | Why did Ezekiel lie on his side 390 days? | 9.10
