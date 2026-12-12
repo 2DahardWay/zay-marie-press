@@ -12,7 +12,7 @@
 .cs-chip{min-height:44px;padding:8px 14px;border:1px solid #0B4278;background:#fff;color:#0B4278;border-radius:4px;font:inherit;font-weight:700;cursor:pointer}
 .cs-chip[aria-pressed="true"]{background:#176536;border-color:#176536;color:#fff}
 .cs-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.cs-card{display:flex;flex-direction:column;min-width:0;border:1px solid #cbd5cc;border-top:5px solid #176536;background:#fff;box-shadow:0 8px 22px rgba(15,35,25,.08);padding:18px 18px 16px}
+.cs-card{scroll-margin-top:170px}.cs-card:target{box-shadow:0 0 0 3px #b8892b,0 8px 22px rgba(15,35,25,.12)}.cs-card{display:flex;flex-direction:column;min-width:0;border:1px solid #cbd5cc;border-top:5px solid #176536;background:#fff;box-shadow:0 8px 22px rgba(15,35,25,.08);padding:18px 18px 16px}
 .cs-card[hidden]{display:none!important}
 .cs-grp{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#176536;margin-bottom:6px}
 .cs-card h3{margin:0 0 6px;color:#143823;font-size:1.3rem;line-height:1.15;overflow-wrap:anywhere}
@@ -77,7 +77,7 @@
 <h3>John the Baptist</h3><p class="cs-sub">The Son of Zacharias Who Preached in the Wilderness and Bore Witness to Jesus</p><p class="cs-ref"><span>Key Scripture</span> Luke 1:5–25, 57–80; 3:1–20; Matthew 3:1–15</p>
 <div class="cs-actions"><a class="cs-btn cs-read" href="pdf-viewer.html?f=assets/Bible_Character_Study_John_the_Baptist.pdf" aria-label="Read the John the Baptist study in the PDF viewer">Read Study</a></div></li><li class="cs-card" data-group="Israel&#x27;s line" data-name="peter"><span class="cs-grp">Israel&#x27;s line</span>
 <h3>Peter</h3><p class="cs-sub">One of the Twelve, Sent to Israel, and the Apostle Acts 1–8 Shows Speaking at Jerusalem</p><p class="cs-ref"><span>Key Scripture</span> Acts 1–8</p>
-<div class="cs-actions"><a class="cs-btn cs-read" href="pdf-viewer.html?f=assets/Bible_Character_Study_Peter.pdf" aria-label="Read the Peter study in the PDF viewer">Read Study</a></div></li><li class="cs-card" data-group="The Hinge: Acts" data-name="cornelius"><span class="cs-grp">The Hinge: Acts</span>
+<div class="cs-actions"><a class="cs-btn cs-read" href="pdf-viewer.html?f=assets/Bible_Character_Study_Peter.pdf" aria-label="Read the Peter study in the PDF viewer">Read Study</a></div></li><li class="cs-card" id="cornelius" data-group="The Hinge: Acts" data-name="cornelius"><span class="cs-grp">The Hinge: Acts</span>
 <h3>Cornelius</h3><p class="cs-sub">The Centurion of Caesarea to Whom Peter Was Sent</p><p class="cs-ref"><span>Key Scripture</span> Acts 10:1–48; 11:1–18</p>
 <div class="cs-actions"><a class="cs-btn cs-read" href="pdf-viewer.html?f=assets/Bible_Character_Study_Cornelius.pdf" aria-label="Read the Cornelius study in the PDF viewer">Read Study</a></div></li><li class="cs-card" data-group="The Hinge: Acts" data-name="stephen"><span class="cs-grp">The Hinge: Acts</span>
 <h3>Stephen</h3><p class="cs-sub">The Man Full of Faith and of the Holy Ghost Chosen at Jerusalem, Who Was Brought Before the Council, Answered the High Priest, Saw Jesus Standing on the Right Hand of God, and Was Stoned</p><p class="cs-ref"><span>Key Scripture</span> Acts 6:1–15; 7:1–60; 8:1–2; 11:19; 22:20</p>
