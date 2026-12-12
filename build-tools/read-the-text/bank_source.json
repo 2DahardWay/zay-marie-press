@@ -1,0 +1,5828 @@
+[
+ {
+  "id": "S01",
+  "v": 8,
+  "q": 1,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Genesis 4:15",
+  "stem": "According to Genesis 4:15, why did the LORD set a mark upon Cain?",
+  "ok": "Lest any finding him should kill him",
+  "bad": [
+   [
+    "To show every other person that Cain was guilty",
+    "Verse 15 gives protection as the stated purpose; guilt is not named as the reason."
+   ],
+   [
+    "To fix Cain's descendants as a separate people",
+    "No descendants or people are mentioned in verse 15."
+   ],
+   [
+    "Because Cain asked to be marked",
+    "Cain's request in 4:13\u201314 is about his fear; he does not ask for a mark."
+   ]
+  ],
+  "sup": [
+   "Gen 4:13\u201315"
+  ],
+  "quo": [
+   "lest any finding him should kill him"
+  ],
+  "notice": "The verse gives the purpose in the same sentence that reports the mark.",
+  "beyond": "Yes: what the mark was, and who 'others' were, are argued in the Reader Question.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "S02",
+  "v": 3,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Hosea 11:1",
+  "stem": "In Hosea 11:1, whom does the LORD say he called out of Egypt as 'my son'?",
+  "ok": "Israel, when he was a child",
+  "bad": [
+   [
+    "The Messiah",
+    "Hosea 11:1 does not name the Messiah; Matthew's use of the verse is a separate question."
+   ],
+   [
+    "Moses",
+    "Moses is not named in the verse."
+   ],
+   [
+    "Joseph",
+    "Joseph is not named in the verse."
+   ]
+  ],
+  "sup": [
+   "Hos 11:1"
+  ],
+  "quo": [
+   "When Israel was a child, then I loved him, and called my son out of Egypt"
+  ],
+  "notice": "Hosea says it of Israel in the past.",
+  "beyond": "Yes: how Matthew 2:15 uses the line is the Reader Question's subject.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "S03",
+  "v": 6,
+  "q": 7,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Psalm 68:18",
+  "stem": "Which verb does Psalm 68:18 use of what was done with gifts?",
+  "ok": "Received gifts for men",
+  "bad": [
+   [
+    "Gave gifts to men",
+    "This is the wording of Ephesians 4:8, not of Psalm 68:18."
+   ],
+   [
+    "Scattered gifts among the rebellious",
+    "No such act is stated in the verse."
+   ],
+   [
+    "Carried gifts back to heaven",
+    "The verse does not say what became of the gifts."
+   ]
+  ],
+  "sup": [
+   "Ps 68:18",
+   "Eph 4:8"
+  ],
+  "quo": [
+   "received gifts for men",
+   "gave gifts unto men"
+  ],
+  "notice": "The psalm and Ephesians use different verbs.",
+  "beyond": "Yes: why Paul writes 'gave' is the Reader Question.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "S04",
+  "v": 10,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Luke 22:37",
+  "stem": "What reason does the Lord give in Luke 22:37 for the words he speaks in verses 35\u201336?",
+  "ok": "That what is written must be accomplished in him: he was reckoned among the transgressors",
+  "bad": [
+   [
+    "So that the disciples could defend themselves against Rome",
+    "Verse 37 states a different reason."
+   ],
+   [
+    "Because they had lacked supplies when he first sent them out",
+    "That recalls verse 35; the reason in verse 37 is introduced by 'For I say unto you'."
+   ],
+   [
+    "So that Peter could cut off the servant's ear",
+    "The ear is cut off later, in verse 50."
+   ]
+  ],
+  "sup": [
+   "Luke 22:36\u201338"
+  ],
+  "quo": [
+   "And he was reckoned among the transgressors"
+  ],
+  "notice": "The Lord states his reason in the verse.",
+  "beyond": "Yes: what it means for the disciples to buy a sword, and 'It is enough', is argued.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "S05",
+  "v": 7,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Proverbs 26:4\u20135",
+  "stem": "Proverbs 26:4\u20135 gives two commands about a fool in nearly the same words. What reason does verse 5 give for answering him?",
+  "ok": "Lest he be wise in his own conceit",
+  "bad": [
+   [
+    "Lest thou also be like unto him",
+    "That is the reason given in verse 4, for not answering."
+   ],
+   [
+    "Because a rod is for the fool's back",
+    "That is Proverbs 26:3."
+   ],
+   [
+    "Because the fool will thank thee",
+    "No such reason is stated."
+   ]
+  ],
+  "sup": [
+   "Prov 26:3\u20135"
+  ],
+  "quo": [
+   "Lest he be wise in his own conceit",
+   "lest thou also be like unto him"
+  ],
+  "notice": "Both reasons are printed in the text.",
+  "beyond": "Yes: how the two verses are read together.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "S08",
+  "v": 9,
+  "q": 1,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "2 Samuel 6:6\u20137",
+  "stem": "What reason does 2 Samuel 6:7 give for God smiting Uzzah?",
+  "ok": "For his error",
+  "bad": [
+   [
+    "Because he was not a Levite",
+    "The verse does not state this."
+   ],
+   [
+    "Because David had not sacrificed first",
+    "Sacrifices are mentioned at 6:13, after this event; no such reason is given here."
+   ],
+   [
+    "Because the oxen shook the ark",
+    "The oxen shaking it is the occasion in 6:6; the reason given in 6:7 is different."
+   ]
+  ],
+  "sup": [
+   "2Sam 6:6\u20137"
+  ],
+  "quo": [
+   "God smote him there for his error"
+  ],
+  "notice": "The verse names the reason.",
+  "beyond": "Yes: what the error was.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "S10",
+  "v": 1,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Acts 20:21",
+  "stem": "In Acts 20:21, what two things does Paul say he testified to both Jews and Greeks?",
+  "ok": "Repentance toward God, and faith toward our Lord Jesus Christ",
+  "bad": [
+   [
+    "Faith toward God, and baptism in the name of Jesus",
+    "Baptism is not named in this verse."
+   ],
+   [
+    "Obedience to the law, and faith in Christ",
+    "The law is not named in this verse."
+   ],
+   [
+    "Repentance toward Christ, and faith toward God",
+    "The terms are reversed; the verse says repentance toward God and faith toward our Lord Jesus Christ."
+   ]
+  ],
+  "sup": [
+   "Acts 20:21"
+  ],
+  "quo": [
+   "repentance toward God, and faith toward our Lord Jesus Christ"
+  ],
+  "notice": "The verse names repentance beside faith.",
+  "beyond": "Yes: how repentance and faith relate is the disputed Reader Question; only the wording is scored.",
+  "dispute": true,
+  "risk": "high",
+  "proto": true
+ },
+ {
+  "id": "U01",
+  "v": 8,
+  "q": 1,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Genesis 4:15\u201316",
+  "stem": "Which of these does Genesis 4:15\u201316 not tell us?",
+  "ok": "What the mark on Cain was",
+  "bad": [
+   [
+    "That the mark was set so that no one finding him would kill him",
+    "It is stated in 4:15."
+   ],
+   [
+    "That Cain went out from the presence of the LORD",
+    "It is stated in 4:16."
+   ],
+   [
+    "That sevenfold vengeance would fall on whoever slew Cain",
+    "It is stated in 4:15."
+   ]
+  ],
+  "sup": [
+   "Gen 4:15\u201316"
+  ],
+  "quo": [
+   "lest any finding him should kill him",
+   "went out from the presence of the LORD"
+  ],
+  "notice": "The passage reports the mark and gives no description of it.",
+  "beyond": "Yes: the readings of the mark.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "U03",
+  "v": 9,
+  "q": 4,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "2 Kings 3:27",
+  "stem": "Which of these does 2 Kings 3:27 not state?",
+  "ok": "Whose indignation fell on Israel",
+  "bad": [
+   [
+    "That the king of Moab offered his eldest son as a burnt offering",
+    "It is stated in the verse."
+   ],
+   [
+    "That there was great indignation against Israel",
+    "It is stated in the verse."
+   ],
+   [
+    "That the kings departed and returned to their own land",
+    "It is stated in the verse."
+   ]
+  ],
+  "sup": [
+   "2Kgs 3:27"
+  ],
+  "quo": [
+   "there was great indignation against Israel"
+  ],
+  "notice": "The verse reports the indignation without naming its source.",
+  "beyond": "Yes: the readings of 'indignation'.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": true
+ },
+ {
+  "id": "U04",
+  "v": 10,
+  "q": 1,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Matthew 19:23\u201326",
+  "stem": "Which of these does Matthew 19:23\u201326 not mention?",
+  "ok": "A gate in Jerusalem named the Needle",
+  "bad": [
+   [
+    "A camel",
+    "Verse 24 mentions it."
+   ],
+   [
+    "The eye of a needle",
+    "Verse 24 mentions it."
+   ],
+   [
+    "That with God all things are possible",
+    "Verse 26 states it."
+   ]
+  ],
+  "sup": [
+   "Matt 19:23\u201326"
+  ],
+  "quo": [
+   "It is easier for a camel to go through the eye of a needle"
+  ],
+  "notice": "No gate is mentioned in the passage.",
+  "beyond": "Yes: the readings of the saying.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "U05",
+  "v": 2,
+  "q": 10,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "1 Corinthians 15:29\u201330",
+  "stem": "Which of these does 1 Corinthians 15:29\u201330 not tell us?",
+  "ok": "How the baptism for the dead was carried out",
+  "bad": [
+   [
+    "That some are baptized for the dead",
+    "It is stated in 15:29."
+   ],
+   [
+    "That Paul asks why 'we' stand in jeopardy every hour",
+    "It is stated in 15:30."
+   ],
+   [
+    "That the question turns on whether the dead rise at all",
+    "15:29 asks 'If the dead rise not at all'."
+   ]
+  ],
+  "sup": [
+   "1Cor 15:29\u201330"
+  ],
+  "quo": [
+   "baptized for the dead",
+   "stand we in jeopardy every hour"
+  ],
+  "notice": "The verse names the practice and does not describe it.",
+  "beyond": "Yes: the readings.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": true
+ },
+ {
+  "id": "U06",
+  "v": 9,
+  "q": 10,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Ezekiel 4:4\u20136",
+  "stem": "Which of these does Ezekiel 4:4\u20136 not tell us?",
+  "ok": "From what year the 390 and 40 years are counted",
+  "bad": [
+   [
+    "That Ezekiel lay 390 days on his left side",
+    "It is stated in 4:5."
+   ],
+   [
+    "That a day is appointed for each year",
+    "It is stated in 4:5\u20136."
+   ],
+   [
+    "That he was to bear the iniquity of Judah forty days",
+    "It is stated in 4:6."
+   ]
+  ],
+  "sup": [
+   "Ezek 4:4\u20136"
+  ],
+  "quo": [
+   "I have laid upon thee the years of their iniquity"
+  ],
+  "notice": "The passage gives the counts and no starting point.",
+  "beyond": "Yes: the sign-act.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "U07",
+  "v": 10,
+  "q": 9,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Jude 9",
+  "stem": "Which of these does Jude 9 not tell us?",
+  "ok": "Why the devil disputed about the body of Moses",
+  "bad": [
+   [
+    "That Michael the archangel contended with the devil",
+    "Stated in verse 9."
+   ],
+   [
+    "That the dispute was about the body of Moses",
+    "Stated in verse 9."
+   ],
+   [
+    "That Michael said 'The Lord rebuke thee'",
+    "Stated in verse 9."
+   ]
+  ],
+  "sup": [
+   "Jude 1:9"
+  ],
+  "quo": [
+   "The Lord rebuke thee"
+  ],
+  "notice": "The verse reports the contention and its words, not its cause.",
+  "beyond": "Yes: the source of the account.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "U09",
+  "v": 8,
+  "q": 6,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Exodus 23:19",
+  "stem": "Which of these does Exodus 23:19 not give?",
+  "ok": "A reason for the command about the kid",
+  "bad": [
+   [
+    "A command about the first of the firstfruits",
+    "It is stated in the verse."
+   ],
+   [
+    "The words 'seethe a kid in his mother's milk'",
+    "They are in the verse."
+   ],
+   [
+    "That the firstfruits go to the house of the LORD",
+    "Stated in the verse."
+   ]
+  ],
+  "sup": [
+   "Exod 23:19"
+  ],
+  "quo": [
+   "Thou shalt not seethe a kid in his mother's milk"
+  ],
+  "notice": "The verse gives the command without a reason.",
+  "beyond": "Yes: the readings.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "U10",
+  "v": 7,
+  "q": 2,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Judges 11:39\u201340",
+  "stem": "Which of these does Judges 11:39\u201340 not tell us?",
+  "ok": "A description of how he carried out the vow",
+  "bad": [
+   [
+    "That he did with her according to his vow",
+    "Stated in 11:39."
+   ],
+   [
+    "That she knew no man",
+    "Stated in 11:39."
+   ],
+   [
+    "That the daughters of Israel lamented her yearly",
+    "Stated in 11:40."
+   ]
+  ],
+  "sup": [
+   "Judg 11:39\u201340"
+  ],
+  "quo": [
+   "did with her according to his vow",
+   "she knew no man"
+  ],
+  "notice": "Notice what verse 39 reports: the father “did with her according to his vow.” The verse says that much and goes no further, and its next line turns to the custom of Israel's daughters.",
+  "beyond": "Yes: the whole question of what he did.",
+  "dispute": true,
+  "risk": "high",
+  "proto": true
+ },
+ {
+  "id": "C01",
+  "v": 6,
+  "q": 3,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Matthew 4:6; Psalm 91:11",
+  "stem": "Psalm 91:11 says the angels will keep thee 'in all thy ways'. Which of these is not in Satan's quotation in Matthew 4:6?",
+  "ok": "To keep thee in all thy ways",
+  "bad": [
+   [
+    "He shall give his angels charge concerning thee",
+    "It is in Matthew 4:6."
+   ],
+   [
+    "In their hands they shall bear thee up",
+    "It is in Matthew 4:6."
+   ],
+   [
+    "Lest at any time thou dash thy foot against a stone",
+    "It is in Matthew 4:6."
+   ]
+  ],
+  "sup": [
+   "Matt 4:6",
+   "Ps 91:11\u201312"
+  ],
+  "quo": [
+   "to keep thee in all thy ways"
+  ],
+  "notice": "Comparing the two texts shows what Satan's quotation does not include.",
+  "beyond": "Yes: whether the omission was deliberate is Inferred and is not scored.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "C02",
+  "v": 1,
+  "q": 9,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Matthew 11:2\u20133",
+  "stem": "Where was John when he sent two of his disciples to ask the Lord 'Art thou he that should come?'",
+  "ok": "In prison",
+  "bad": [
+   [
+    "In the wilderness of Judaea",
+    "That was where his ministry began (3:1)."
+   ],
+   [
+    "At the river Jordan",
+    "He baptized there earlier."
+   ],
+   [
+    "At Herod's court",
+    "The text places him in prison."
+   ]
+  ],
+  "sup": [
+   "Matt 11:2\u20133"
+  ],
+  "quo": [
+   "Now when John had heard in the prison"
+  ],
+  "notice": "The opening verse gives his place.",
+  "beyond": "Yes: the kingdom 'suffereth violence' saying that follows.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "C03",
+  "v": 9,
+  "q": 2,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "1 Kings 13:8\u20139",
+  "stem": "What had the LORD charged the man of God in 1 Kings 13:9, before the old prophet met him?",
+  "ok": "Eat no bread, drink no water, nor return the same way",
+  "bad": [
+   [
+    "He cried against the altar in the word of the LORD",
+    "That is the man of God's message at 13:2, not the charge in 13:9."
+   ],
+   [
+    "Come home with me, and refresh thyself",
+    "That is the king's invitation (13:7), not the LORD's charge."
+   ],
+   [
+    "Come home with me, and eat bread",
+    "That is the old prophet's invitation (13:15), the opposite of the charge."
+   ]
+  ],
+  "sup": [
+   "1Kgs 13:8\u20139"
+  ],
+  "quo": [
+   "Eat no bread, nor drink water, nor turn again by the same way that thou camest"
+  ],
+  "notice": "The charge is given before the later encounter.",
+  "beyond": "Yes: why he was punished.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "C05",
+  "v": 2,
+  "q": 8,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Mark 3:28\u201330",
+  "stem": "According to Mark 3:30, what reason is given for the Lord's saying about the blasphemy against the Holy Ghost?",
+  "ok": "Because they said, He hath an unclean spirit",
+  "bad": [
+   [
+    "Because they said, He is beside himself",
+    "That was said by his friends, in Mark 3:21."
+   ],
+   [
+    "Because they said, He hath Beelzebub",
+    "Mark 3:22 records the scribes saying this earlier; verse 30 gives a different statement as the reason."
+   ],
+   [
+    "Because they asked for a sign",
+    "Not stated in this passage."
+   ]
+  ],
+  "sup": [
+   "Mark 3:28\u201330"
+  ],
+  "quo": [
+   "Because they said, He hath an unclean spirit"
+  ],
+  "notice": "Mark states the reason in his own words.",
+  "beyond": "Yes: whether it can be committed today.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": true
+ },
+ {
+  "id": "C06",
+  "v": 3,
+  "q": 9,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Matthew 5:5; Psalm 37:11",
+  "stem": "Which earlier Scripture does Matthew 5:5 repeat almost word for word?",
+  "ok": "Psalm 37:11",
+  "bad": [
+   [
+    "Psalm 2:8",
+    "It concerns the nations as an inheritance, not the meek."
+   ],
+   [
+    "Isaiah 61:1",
+    "It speaks of good tidings to the meek, not of inheriting the earth."
+   ],
+   [
+    "Deuteronomy 30:14",
+    "It concerns the word being near, not the meek."
+   ]
+  ],
+  "sup": [
+   "Matt 5:5",
+   "Ps 37:11"
+  ],
+  "quo": [
+   "the meek shall inherit the earth"
+  ],
+  "notice": "The two verses match.",
+  "beyond": "Yes: who the meek are and what 'the earth' is.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "C07",
+  "v": 6,
+  "q": 5,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Acts 1:16\u201320",
+  "stem": "In Acts 1:16\u201320, to whom does Peter apply the words of the Psalms about a desolate habitation and another taking his office?",
+  "ok": "Judas",
+  "bad": [
+   [
+    "Matthias",
+    "Matthias is the replacement chosen at 1:26, not the one the verses are applied to."
+   ],
+   [
+    "Barsabas called Justus",
+    "He is one of the two nominated at 1:23."
+   ],
+   [
+    "Annas",
+    "Annas is not named in the passage."
+   ]
+  ],
+  "sup": [
+   "Acts 1:16\u201320"
+  ],
+  "quo": [
+   "Let his habitation be desolate",
+   "his bishoprick let another take"
+  ],
+  "notice": "Peter names Judas and applies both verses.",
+  "beyond": "Yes: whether believers pray these psalms.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "C08",
+  "v": 2,
+  "q": 3,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Matthew 28:16",
+  "stem": "According to Matthew 28:16, who went into Galilee to the mountain where Jesus had appointed them, before the words of 28:18\u201320 are spoken?",
+  "ok": "The eleven disciples",
+  "bad": [
+   [
+    "The seventy",
+    "The seventy are not mentioned in Matthew."
+   ],
+   [
+    "Five hundred brethren",
+    "This is in 1 Corinthians 15:6, not Matthew 28:16."
+   ],
+   [
+    "The twelve apostles",
+    "Matthew 28:16 says 'eleven'."
+   ]
+  ],
+  "sup": [
+   "Matt 28:16"
+  ],
+  "quo": [
+   "the eleven disciples went away into Galilee"
+  ],
+  "notice": "The verse names those addressed.",
+  "beyond": "Yes: what the commission means.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": true
+ },
+ {
+  "id": "C09",
+  "v": 10,
+  "q": 5,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Romans 7:24\u20138:2",
+  "stem": "In Romans 7:24\u201325, what follows right after 'O wretched man that I am! who shall deliver me from the body of this death?'",
+  "ok": "I thank God through Jesus Christ our Lord",
+  "bad": [
+   [
+    "There is none righteous, no, not one",
+    "This is Romans 3:10."
+   ],
+   [
+    "Let not sin therefore reign",
+    "This is Romans 6:12."
+   ],
+   [
+    "Nevertheless I live",
+    "This is Galatians 2:20."
+   ]
+  ],
+  "sup": [
+   "Rom 7:24\u201325",
+   "Rom 8:1\u20132"
+  ],
+  "quo": [
+   "I thank God through Jesus Christ our Lord"
+  ],
+  "notice": "Notice what comes right after the cry of 7:24: “I thank God through Jesus Christ our Lord.” Read on into 8:1–2 and watch how the passage continues.",
+  "beyond": "Yes: who the man is.",
+  "dispute": true,
+  "risk": "high",
+  "proto": true
+ },
+ {
+  "id": "C10",
+  "v": 4,
+  "q": 7,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Luke 18:18\u201322",
+  "stem": "What question did the ruler ask that the Lord answers in Luke 18:20\u201322?",
+  "ok": "What shall I do to inherit eternal life?",
+  "bad": [
+   [
+    "Which is the great commandment in the law?",
+    "That question is in Matthew 22:36."
+   ],
+   [
+    "Who is my neighbour?",
+    "That question is in Luke 10:29."
+   ],
+   [
+    "Is it lawful to give tribute to Caesar?",
+    "That question is in Luke 20:22."
+   ]
+  ],
+  "sup": [
+   "Luke 18:18"
+  ],
+  "quo": [
+   "what shall I do to inherit eternal life"
+  ],
+  "notice": "The question is given before the Lord's answer.",
+  "beyond": "Yes: what 'sell all' means.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "P01",
+  "v": 3,
+  "q": 10,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Luke 17:20\u201322",
+  "stem": "In Luke 17:22, to whom does the Lord turn after answering the Pharisees?",
+  "ok": "His disciples",
+  "bad": [
+   [
+    "The multitude",
+    "The verse names the disciples."
+   ],
+   [
+    "The scribes",
+    "The scribes are not named in this passage."
+   ],
+   [
+    "The Gentiles",
+    "No Gentiles are mentioned."
+   ]
+  ],
+  "sup": [
+   "Luke 17:20\u201322"
+  ],
+  "quo": [
+   "he said unto the disciples"
+  ],
+  "notice": "The text marks a change of audience.",
+  "beyond": "Yes: the meaning of 'within you'.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "P02",
+  "v": 9,
+  "q": 2,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "1 Kings 13:18",
+  "stem": "Who says in 1 Kings 13:18 'an angel spake unto me by the word of the LORD'?",
+  "ok": "The old prophet of Bethel",
+  "bad": [
+   [
+    "The man of God",
+    "He is the one told this."
+   ],
+   [
+    "The king Jeroboam",
+    "The king is not the speaker."
+   ],
+   [
+    "The lion",
+    "The lion does not speak."
+   ]
+  ],
+  "sup": [
+   "1Kgs 13:18"
+  ],
+  "quo": [
+   "an angel spake unto me by the word of the LORD"
+  ],
+  "notice": "The text adds: 'But he lied unto him'.",
+  "beyond": "Yes: why the man of God was killed.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "P03",
+  "v": 6,
+  "q": 3,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Matthew 4:7",
+  "stem": "Who says 'It is written again' in Matthew 4:7?",
+  "ok": "Jesus",
+  "bad": [
+   [
+    "Satan",
+    "Satan says 'It is written' in verse 6."
+   ],
+   [
+    "The angels that ministered to him",
+    "The angels appear in 4:11 and do not speak in this passage."
+   ],
+   [
+    "Peter",
+    "Peter is not present."
+   ]
+  ],
+  "sup": [
+   "Matt 4:6\u20137"
+  ],
+  "quo": [
+   "It is written again"
+  ],
+  "notice": "Both speakers use 'It is written'.",
+  "beyond": "Yes: how each uses Scripture.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "P04",
+  "v": 6,
+  "q": 1,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Matthew 27:46\u201347",
+  "stem": "Who says 'This man calleth for Elias' in Matthew 27:47?",
+  "ok": "Some of those who stood there",
+  "bad": [
+   [
+    "Jesus",
+    "He cried 'Eli, Eli' in verse 46."
+   ],
+   [
+    "The centurion",
+    "He speaks at verse 54."
+   ],
+   [
+    "Pilate",
+    "Pilate is not present in this scene."
+   ]
+  ],
+  "sup": [
+   "Matt 27:46\u201347"
+  ],
+  "quo": [
+   "This man calleth for Elias"
+  ],
+  "notice": "The bystanders speak after the cry.",
+  "beyond": "Yes: what the cry means.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "P06",
+  "v": 8,
+  "q": 4,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Genesis 32:30",
+  "stem": "Who says 'I have seen God face to face, and my life is preserved'?",
+  "ok": "Jacob",
+  "bad": [
+   [
+    "The man who wrestled with him",
+    "Jacob speaks after the wrestling."
+   ],
+   [
+    "Esau",
+    "Esau comes in chapter 33."
+   ],
+   [
+    "Laban",
+    "Laban appears earlier in chapter 31 and is not the speaker here."
+   ]
+  ],
+  "sup": [
+   "Gen 32:30"
+  ],
+  "quo": [
+   "I have seen God face to face, and my life is preserved"
+  ],
+  "notice": "Jacob's own words are stated.",
+  "beyond": "Yes: who the man was.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "P07",
+  "v": 1,
+  "q": 6,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Romans 10:1",
+  "stem": "For whom does Paul say in Romans 10:1 his heart's desire and prayer to God is that they might be saved?",
+  "ok": "Israel",
+  "bad": [
+   [
+    "The Gentiles",
+    "The verse names Israel."
+   ],
+   [
+    "Jews and Greeks alike",
+    "10:12 says there is no difference between them, but verse 1 names Israel."
+   ],
+   [
+    "The believers at Rome",
+    "Verse 1 names Israel."
+   ]
+  ],
+  "sup": [
+   "Rom 10:1"
+  ],
+  "quo": [
+   "my heart's desire and prayer to God for Israel is, that they might be saved"
+  ],
+  "notice": "Paul names the people.",
+  "beyond": "Yes: what verse 9\u201310 means.",
+  "dispute": true,
+  "risk": "high",
+  "proto": true
+ },
+ {
+  "id": "P09",
+  "v": 5,
+  "q": 5,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "2 Corinthians 12:8\u20139",
+  "stem": "Who says 'My grace is sufficient for thee' in 2 Corinthians 12:9?",
+  "ok": "The Lord, to Paul",
+  "bad": [
+   [
+    "Paul, to himself",
+    "Paul reports being told it."
+   ],
+   [
+    "The Spirit",
+    "12:8 names the Lord; the Spirit is not named as speaker."
+   ],
+   [
+    "The messenger of Satan",
+    "The thorn is not said to speak."
+   ]
+  ],
+  "sup": [
+   "2Cor 12:8\u20139"
+  ],
+  "quo": [
+   "My grace is sufficient for thee"
+  ],
+  "notice": "Paul writes 'he said unto me'.",
+  "beyond": "Yes: unanswered prayer.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "P10",
+  "v": 2,
+  "q": 8,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Matthew 12:24",
+  "stem": "Who says 'This fellow doth not cast out devils, but by Beelzebub the prince of the devils' in Matthew 12:24?",
+  "ok": "The Pharisees",
+  "bad": [
+   [
+    "The multitudes",
+    "The multitudes ask 'Is not this the son of David?' in verse 23."
+   ],
+   [
+    "His disciples",
+    "The disciples are not the speakers."
+   ],
+   [
+    "The Sadducees",
+    "They are not named in this passage."
+   ]
+  ],
+  "sup": [
+   "Matt 12:23\u201324"
+  ],
+  "quo": [
+   "This fellow doth not cast out devils, but by Beelzebub the prince of the devils"
+  ],
+  "notice": "The verse names the speakers.",
+  "beyond": "Yes: the unpardonable sin.",
+  "dispute": false,
+  "risk": "low",
+  "proto": true
+ },
+ {
+  "id": "N01",
+  "v": 1,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Corinthians 15:52",
+  "stem": "According to 1 Corinthians 15:52, when is the change of the dead and the living?",
+  "ok": "At the last trump",
+  "bad": [
+   [
+    "At the first trumpet",
+    "The verse says 'last trump'."
+   ],
+   [
+    "When the seventh angel sounds",
+    "That wording belongs to Revelation 11:15, a different passage."
+   ],
+   [
+    "At the voice of the archangel",
+    "That wording belongs to 1 Thessalonians 4:16."
+   ]
+  ],
+  "sup": [
+   "1Cor 15:51\u201352"
+  ],
+  "quo": [
+   "at the last trump"
+  ],
+  "notice": "Paul gives the time in the verse.",
+  "beyond": "Yes: whether it is the trumpet of Revelation 11.",
+  "dispute": true,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N02",
+  "v": 1,
+  "q": 5,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Ezekiel 16:49",
+  "stem": "What does Ezekiel 16:49 name as the iniquity of Sodom?",
+  "ok": "Pride, fulness of bread, and abundance of idleness",
+  "bad": [
+   [
+    "Giving themselves over to fornication, and going after strange flesh",
+    "That is Jude 7, not Ezekiel 16:49."
+   ],
+   [
+    "The men of the city, even the men of Sodom, compassed the house round",
+    "That is Genesis 19:4, not Ezekiel 16:49."
+   ],
+   [
+    "Vexed his righteous soul from day to day with their unlawful deeds",
+    "That is 2 Peter 2:8, not Ezekiel 16:49."
+   ]
+  ],
+  "sup": [
+   "Ezek 16:49"
+  ],
+  "quo": [
+   "pride, fulness of bread, and abundance of idleness"
+  ],
+  "notice": "The verse also says she did not strengthen the hand of the poor and needy.",
+  "beyond": "Yes: Genesis 19 and Jude 7 are read together in the Reader Question.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N03",
+  "v": 1,
+  "q": 5,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Jude 7",
+  "stem": "According to Jude 7, what are Sodom and Gomorrha set forth as?",
+  "ok": "An example, suffering the vengeance of eternal fire",
+  "bad": [
+   [
+    "Giving themselves over to fornication, and going after strange flesh",
+    "Jude 7 says this of what they did, not of what they are set forth as."
+   ],
+   [
+    "Brimstone and fire from the LORD out of heaven",
+    "That is what rained on them (Genesis 19:24), not what Jude 7 says they are set forth as."
+   ],
+   [
+    "The cities about them in like manner",
+    "That names the cities with them; it is not what they are set forth as."
+   ]
+  ],
+  "sup": [
+   "Jude 1:7"
+  ],
+  "quo": [
+   "set forth for an example, suffering the vengeance of eternal fire"
+  ],
+  "notice": "The verse also names fornication and 'strange flesh'.",
+  "beyond": "Yes: why Sodom was destroyed.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N04",
+  "v": 1,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Isaiah 9:6",
+  "stem": "Which of these is not among the names given in Isaiah 9:6?",
+  "ok": "Immanuel",
+  "bad": [
+   [
+    "Wonderful",
+    "It is in the verse."
+   ],
+   [
+    "The mighty God",
+    "It is in the verse."
+   ],
+   [
+    "The Prince of Peace",
+    "It is in the verse."
+   ]
+  ],
+  "sup": [
+   "Isa 9:6"
+  ],
+  "quo": [
+   "The mighty God, The everlasting Father, The Prince of Peace"
+  ],
+  "notice": "'Immanuel' is the name given in Isaiah 7:14.",
+  "beyond": "Yes: what the title 'Everlasting Father' means.",
+  "dispute": false,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N05",
+  "v": 1,
+  "q": 7,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Ephesians 4:30",
+  "stem": "Which of these does Ephesians 4:30 not state?",
+  "ok": "That the Spirit departs when he is grieved",
+  "bad": [
+   [
+    "That the Holy Spirit of God is to be not grieved",
+    "It is stated."
+   ],
+   [
+    "That believers are sealed by him",
+    "It is stated."
+   ],
+   [
+    "That the sealing is unto the day of redemption",
+    "It is stated."
+   ]
+  ],
+  "sup": [
+   "Eph 4:30"
+  ],
+  "quo": [
+   "grieve not the holy Spirit of God, whereby ye are sealed unto the day of redemption"
+  ],
+  "notice": "The verse says nothing of the Spirit departing.",
+  "beyond": "Yes: the meaning of grieving.",
+  "dispute": false,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N09",
+  "v": 2,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Mark 16:16",
+  "stem": "According to Mark 16:16, who shall be damned?",
+  "ok": "He that believeth not",
+  "bad": [
+   [
+    "He that believeth and is baptized",
+    "That is the first half of the verse; it says he shall be saved."
+   ],
+   [
+    "He that is not baptized",
+    "The verse names unbelief, not the lack of baptism."
+   ],
+   [
+    "They shall speak with new tongues",
+    "Mark 16:17 names tongues among the signs that follow them that believe; it is not who is damned."
+   ]
+  ],
+  "sup": [
+   "Mark 16:16"
+  ],
+  "quo": [
+   "but he that believeth not shall be damned"
+  ],
+  "notice": "The verse also says 'He that believeth and is baptized shall be saved'.",
+  "beyond": "Yes: baptism and salvation.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N10",
+  "v": 2,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Acts 22:16",
+  "stem": "What does Ananias tell Paul to do in Acts 22:16 (as Paul reports it)?",
+  "ok": "Arise, and be baptized, and wash away thy sins, calling on the name of the Lord",
+  "bad": [
+   [
+    "Arise, and go into the city, and it shall be told thee what thou must do",
+    "These are the Lord's words at 22:10."
+   ],
+   [
+    "Receive thy sight, and be filled with the Holy Ghost",
+    "These are Ananias's words in Acts 9:17."
+   ],
+   [
+    "Go thy way: for he is a chosen vessel unto me",
+    "These are the Lord's words in Acts 9:15."
+   ]
+  ],
+  "sup": [
+   "Acts 22:10",
+   "Acts 22:16"
+  ],
+  "quo": [
+   "arise, and be baptized, and wash away thy sins, calling on the name of the Lord"
+  ],
+  "notice": "Paul reports Ananias's words in his own account.",
+  "beyond": "Yes: the Reader Question argues what baptism does.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N11",
+  "v": 2,
+  "q": 5,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Hebrews 6:4\u20136",
+  "stem": "According to Hebrews 6:4\u20136, what is impossible for those who fall away?",
+  "ok": "To renew them again unto repentance",
+  "bad": [
+   [
+    "Not laying again the foundation of repentance from dead works",
+    "That is Hebrews 6:1, a different statement."
+   ],
+   [
+    "Let us go on unto perfection",
+    "That is Hebrews 6:1, not what 6:4\u20136 says is impossible."
+   ],
+   [
+    "Were made partakers of the Holy Ghost",
+    "That describes those spoken of in 6:4; it is not what is said to be impossible."
+   ]
+  ],
+  "sup": [
+   "Heb 6:4\u20136"
+  ],
+  "quo": [
+   "to renew them again unto repentance"
+  ],
+  "notice": "The verses also say they crucify the Son of God afresh.",
+  "beyond": "Yes: who is addressed and what falling away means.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N12",
+  "v": 2,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Revelation 12:5",
+  "stem": "In Revelation 12:5, what is said to happen to the woman's child?",
+  "ok": "Her child was caught up unto God, and to his throne",
+  "bad": [
+   [
+    "The dragon devoured it as soon as it was born",
+    "12:4 says the dragon stood ready to devour it; 12:5 says it was caught up."
+   ],
+   [
+    "It was hidden in the wilderness for 1,260 days",
+    "12:6 says the woman fled to the wilderness."
+   ],
+   [
+    "It was sealed in the forehead with the Father's name",
+    "Sealing is at 7:3 and 14:1."
+   ]
+  ],
+  "sup": [
+   "Rev 12:4\u20136"
+  ],
+  "quo": [
+   "her child was caught up unto God, and to his throne"
+  ],
+  "notice": "The verse does not identify the child.",
+  "beyond": "Yes: who the child is.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N13",
+  "v": 2,
+  "q": 7,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Romans 11:25",
+  "stem": "Until when does Romans 11:25 say blindness in part has happened to Israel?",
+  "ok": "Until the fulness of the Gentiles be come in",
+  "bad": [
+   [
+    "Until the Deliverer comes out of Sion",
+    "11:26 follows the limit; it is not the limit named in 11:25."
+   ],
+   [
+    "Until Israel is provoked to jealousy",
+    "The provoking is verse 11 and 14, not the limit in 11:25."
+   ],
+   [
+    "Until the root is holy",
+    "Not stated as the limit."
+   ]
+  ],
+  "sup": [
+   "Rom 11:25\u201326"
+  ],
+  "quo": [
+   "blindness in part is happened to Israel, until the fulness of the Gentiles be come in"
+  ],
+  "notice": "The verse states a limit.",
+  "beyond": "Yes: who 'all Israel' is.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N14",
+  "v": 2,
+  "q": 9,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Genesis 6:1\u20134",
+  "stem": "Which of these does Genesis 6:1\u20134 not state?",
+  "ok": "Who the sons of God were",
+  "bad": [
+   [
+    "That the sons of God saw the daughters of men",
+    "Stated in 6:2."
+   ],
+   [
+    "That there were giants in the earth in those days",
+    "Stated in 6:4."
+   ],
+   [
+    "That children were born to them",
+    "Stated in 6:4."
+   ]
+  ],
+  "sup": [
+   "Gen 6:1\u20134"
+  ],
+  "quo": [
+   "the sons of God saw the daughters of men that they were fair"
+  ],
+  "notice": "The passage uses the phrase without defining it.",
+  "beyond": "Yes: the readings of the phrase.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N15",
+  "v": 3,
+  "q": 1,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Matthew 16:21",
+  "stem": "What does Matthew 16:21 say Jesus began to show his disciples, just before the saying about taking up the cross?",
+  "ok": "That he must go unto Jerusalem, suffer many things, and be killed",
+  "bad": [
+   [
+    "That the kingdom would be restored to Israel at that time",
+    "Not stated in the verse."
+   ],
+   [
+    "That the Twelve would sit upon twelve thrones judging Israel",
+    "That is 19:28."
+   ],
+   [
+    "That Peter would deny him before the cock crew",
+    "That is 26:34."
+   ]
+  ],
+  "sup": [
+   "Matt 16:21"
+  ],
+  "quo": [
+   "he must go unto Jerusalem, and suffer many things"
+  ],
+  "notice": "The verse is the lead-in to Peter's reply and the saying that follows.",
+  "beyond": "Yes: who the saying is addressed to.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N16",
+  "v": 3,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Thessalonians 5:19\u201320",
+  "stem": "What command immediately follows 'Quench not the Spirit' in 1 Thessalonians 5:19\u201320?",
+  "ok": "Despise not prophesyings",
+  "bad": [
+   [
+    "Pray without ceasing",
+    "That is verse 17, before."
+   ],
+   [
+    "Prove all things",
+    "That is verse 21, after."
+   ],
+   [
+    "Rejoice evermore",
+    "That is verse 16."
+   ]
+  ],
+  "sup": [
+   "1Thess 5:16\u201321"
+  ],
+  "quo": [
+   "Quench not the Spirit. Despise not prophesyings"
+  ],
+  "notice": "The commands stand in sequence.",
+  "beyond": "Yes: what quenching means.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N17",
+  "v": 3,
+  "q": 4,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Philippians 2:13",
+  "stem": "What does Philippians 2:13, the verse after 'work out your own salvation', say God does?",
+  "ok": "Worketh in you both to will and to do of his good pleasure",
+  "bad": [
+   [
+    "Worketh all things after the counsel of his own will",
+    "That is Ephesians 1:11."
+   ],
+   [
+    "Giveth you the Spirit of adoption",
+    "That is Romans 8:15."
+   ],
+   [
+    "Hath not given you the spirit of fear",
+    "That is 2 Timothy 1:7."
+   ]
+  ],
+  "sup": [
+   "Phil 2:12\u201313"
+  ],
+  "quo": [
+   "it is God which worketh in you both to will and to do of his good pleasure"
+  ],
+  "notice": "The next verse completes the thought.",
+  "beyond": "Yes: what 'work out' means.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N19",
+  "v": 3,
+  "q": 6,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "1 Peter 3:18\u201320",
+  "stem": "Which of these does 1 Peter 3:18\u201320 not state?",
+  "ok": "What Christ proclaimed to the spirits in prison",
+  "bad": [
+   [
+    "That Christ suffered once for sins",
+    "Stated in 3:18."
+   ],
+   [
+    "That the spirits were disobedient in the days of Noah",
+    "Stated in 3:20."
+   ],
+   [
+    "That eight souls were saved by water",
+    "Stated in 3:20."
+   ]
+  ],
+  "sup": [
+   "1Pet 3:18\u201320"
+  ],
+  "quo": [
+   "by which also he went and preached unto the spirits in prison"
+  ],
+  "notice": "The passage says he preached; it does not state the content.",
+  "beyond": "Yes: who the spirits are.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N21",
+  "v": 3,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Habakkuk 2:3",
+  "stem": "What does Habakkuk 2:3 say to do if the vision tarry?",
+  "ok": "Wait for it",
+  "bad": [
+   [
+    "Write it again",
+    "Writing is commanded in 2:2, before."
+   ],
+   [
+    "Cry unto the LORD",
+    "Not stated."
+   ],
+   [
+    "Run with it",
+    "2:2 says he may run that readeth it; it is not the command for tarrying."
+   ]
+  ],
+  "sup": [
+   "Hab 2:2\u20133"
+  ],
+  "quo": [
+   "though it tarry, wait for it"
+  ],
+  "notice": "The command stands beside the promise that it will surely come.",
+  "beyond": "Yes: how Paul and Hebrews use 2:4.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N22",
+  "v": 4,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "James 2:24",
+  "stem": "What does James 2:24 say a man is justified by?",
+  "ok": "By works, and not by faith only",
+  "bad": [
+   [
+    "By faith without the deeds of the law",
+    "That is Romans 3:28."
+   ],
+   [
+    "By faith only",
+    "The verse says 'not by faith only'."
+   ],
+   [
+    "By the law of Moses",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Jas 2:24"
+  ],
+  "quo": [
+   "by works a man is justified, and not by faith only"
+  ],
+  "notice": "The verse is quoted as written.",
+  "beyond": "Yes: how it relates to Paul.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N23",
+  "v": 4,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Peter 3:21",
+  "stem": "What does 1 Peter 3:21 say baptism is not?",
+  "ok": "The putting away of the filth of the flesh",
+  "bad": [
+   [
+    "The answer of a good conscience toward God",
+    "The verse says that is what it is."
+   ],
+   [
+    "The washing of regeneration",
+    "That wording is Titus 3:5."
+   ],
+   [
+    "A sign for Israel",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "1Pet 3:21"
+  ],
+  "quo": [
+   "Not the putting away of the filth of the flesh, but the answer of a good conscience toward God"
+  ],
+  "notice": "The verse also says baptism 'doth also now save us'.",
+  "beyond": "Yes: what baptism does.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N25",
+  "v": 4,
+  "q": 5,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Matthew 7:15\u201316",
+  "stem": "According to Matthew 7:15\u201316, how are false prophets to be known?",
+  "ok": "By their fruits",
+  "bad": [
+   [
+    "By their wonderful works",
+    "Wonderful works are named in 7:22 by those who are refused."
+   ],
+   [
+    "By their sheep's clothing",
+    "The clothing is how they come (7:15)."
+   ],
+   [
+    "By their prophecies",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Matt 7:15\u201316"
+  ],
+  "quo": [
+   "Ye shall know them by their fruits"
+  ],
+  "notice": "The Lord himself commands discernment in the same chapter.",
+  "beyond": "Yes: what 'judge not' forbids.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N26",
+  "v": 4,
+  "q": 8,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Matthew 19:27",
+  "stem": "What question does Peter ask in Matthew 19:27, just before the saying 'many that are first shall be last'?",
+  "ok": "What shall we have therefore?",
+  "bad": [
+   [
+    "Who then can be saved?",
+    "That is 19:25."
+   ],
+   [
+    "How oft shall my brother sin against me?",
+    "That is 18:21."
+   ],
+   [
+    "What good thing shall I do?",
+    "That is 19:16."
+   ]
+  ],
+  "sup": [
+   "Matt 19:25\u201330"
+  ],
+  "quo": [
+   "what shall we have therefore"
+  ],
+  "notice": "The question comes before the saying.",
+  "beyond": "Yes: what the saying means.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N27",
+  "v": 4,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Corinthians 6:2\u20133",
+  "stem": "Which two things does 1 Corinthians 6:2\u20133 say the saints shall judge?",
+  "ok": "The world, and angels",
+  "bad": [
+   [
+    "The twelve tribes of Israel, and the world",
+    "'The twelve tribes of Israel' is Matthew 19:28."
+   ],
+   [
+    "The quick and the dead",
+    "That is 2 Timothy 4:1."
+   ],
+   [
+    "The nations, and angels",
+    "Verse 2 says 'the world'."
+   ]
+  ],
+  "sup": [
+   "1Cor 6:2\u20133"
+  ],
+  "quo": [
+   "the saints shall judge the world",
+   "we shall judge angels"
+  ],
+  "notice": "Both are in the passage.",
+  "beyond": "Yes: what the judging is.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N28",
+  "v": 4,
+  "q": 6,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Matthew 18:21\u201322",
+  "stem": "Which of these is not in Peter's question and the Lord's answer in Matthew 18:21\u201322?",
+  "ok": "A condition that the brother must repent",
+  "bad": [
+   [
+    "The words 'till seven times'",
+    "In 18:21."
+   ],
+   [
+    "The words 'until seventy times seven'",
+    "In 18:22."
+   ],
+   [
+    "That the brother sins against Peter",
+    "In 18:21."
+   ]
+  ],
+  "sup": [
+   "Matt 18:21\u201322"
+  ],
+  "quo": [
+   "till seven times",
+   "Until seventy times seven"
+  ],
+  "notice": "The scope is these two verses only; Luke 17:3 states a condition in its own setting.",
+  "beyond": "Yes: the forgiveness teaching in context.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N29",
+  "v": 5,
+  "q": 1,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Romans 12:2",
+  "stem": "Which of these does Romans 12:2 not state?",
+  "ok": "That God shows his will by a sign",
+  "bad": [
+   [
+    "That believers are not to be conformed to this world",
+    "Stated."
+   ],
+   [
+    "That they are transformed by the renewing of the mind",
+    "Stated."
+   ],
+   [
+    "That they may prove the will of God",
+    "Stated."
+   ]
+  ],
+  "sup": [
+   "Rom 12:2"
+  ],
+  "quo": [
+   "be ye transformed by the renewing of your mind"
+  ],
+  "notice": "No sign is mentioned in the verse.",
+  "beyond": "Yes: knowing God's will.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N30",
+  "v": 5,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Romans 5:3",
+  "stem": "What does Romans 5:3 say tribulation worketh?",
+  "ok": "Patience",
+  "bad": [
+   [
+    "Hope",
+    "Hope comes at the end of the sequence in 5:4."
+   ],
+   [
+    "Experience",
+    "Experience comes after patience."
+   ],
+   [
+    "Peace",
+    "Peace is 5:1."
+   ]
+  ],
+  "sup": [
+   "Rom 5:3\u20134"
+  ],
+  "quo": [
+   "tribulation worketh patience"
+  ],
+  "notice": "The sequence is stated.",
+  "beyond": "Yes: why God allows suffering.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N32",
+  "v": 5,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "2 Timothy 1:7",
+  "stem": "Which three things does 2 Timothy 1:7 say God has given?",
+  "ok": "Power, love, and a sound mind",
+  "bad": [
+   [
+    "Faith, hope, and charity",
+    "That is 1 Corinthians 13:13."
+   ],
+   [
+    "Joy, peace, and longsuffering",
+    "Galatians 5:22, a list of fruit."
+   ],
+   [
+    "Wisdom, knowledge, and understanding",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "2Tim 1:7"
+  ],
+  "quo": [
+   "of power, and of love, and of a sound mind"
+  ],
+  "notice": "The verse also says what he has not given.",
+  "beyond": "Yes: dealing with fear.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N33",
+  "v": 5,
+  "q": 9,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "2 Samuel 12:20",
+  "stem": "What does 2 Samuel 12:20 say David did after he learned that the child was dead?",
+  "ok": "Arose, washed, and worshipped in the house of the LORD",
+  "bad": [
+   [
+    "Fasted and wept, and lay all night upon the earth",
+    "That is what he did while the child was alive, 12:16."
+   ],
+   [
+    "Sent for Nathan and confessed the sin again",
+    "Not stated in verse 20."
+   ],
+   [
+    "Built an altar and offered burnt offerings",
+    "Not stated in verse 20."
+   ]
+  ],
+  "sup": [
+   "2Sam 12:20\u201323"
+  ],
+  "quo": [
+   "came into the house of the LORD, and worshipped"
+  ],
+  "notice": "Notice the sequence in verse 20: David arose, washed, anointed himself, changed his apparel, and came into the house of the LORD, and worshipped.",
+  "beyond": "Yes: what David means by 12:23.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N35",
+  "v": 6,
+  "q": 1,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Luke 23:46",
+  "stem": "What does Luke 23:46 record the Lord saying with a loud voice at the end?",
+  "ok": "Father, into thy hands I commend my spirit",
+  "bad": [
+   [
+    "It is finished, and he bowed his head",
+    "That is John 19:30."
+   ],
+   [
+    "Father, forgive them; for they know not what they do",
+    "That is Luke 23:34."
+   ],
+   [
+    "I thirst, and they gave him vinegar",
+    "That is John 19:28\u201329."
+   ]
+  ],
+  "sup": [
+   "Luke 23:46"
+  ],
+  "quo": [
+   "Father, into thy hands I commend my spirit"
+  ],
+  "notice": "Luke records a different word at the same hour from Matthew.",
+  "beyond": "Yes: what the cry in Matthew 27:46 means.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N36",
+  "v": 6,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Psalm 82:7",
+  "stem": "What does Psalm 82:7 say will happen to those called 'gods'?",
+  "ok": "Ye shall die like men, and fall like one of the princes",
+  "bad": [
+   [
+    "I have said, Ye are gods",
+    "That is Psalm 82:6, not verse 7."
+   ],
+   [
+    "All of you are children of the most High",
+    "That is Psalm 82:6, not verse 7."
+   ],
+   [
+    "Arise, O God, judge the earth",
+    "That is Psalm 82:8, not verse 7."
+   ]
+  ],
+  "sup": [
+   "Ps 82:6\u20137"
+  ],
+  "quo": [
+   "But ye shall die like men, and fall like one of the princes"
+  ],
+  "notice": "The verse follows 'Ye are gods'.",
+  "beyond": "Yes: John 10:34.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N37",
+  "v": 6,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Ephesians 4:31",
+  "stem": "Which of these is not in the list of things to be put away in Ephesians 4:31?",
+  "ok": "Covetousness",
+  "bad": [
+   [
+    "Bitterness",
+    "In the list."
+   ],
+   [
+    "Wrath",
+    "In the list."
+   ],
+   [
+    "Clamour",
+    "In the list."
+   ]
+  ],
+  "sup": [
+   "Eph 4:31"
+  ],
+  "quo": [
+   "Let all bitterness, and wrath, and anger, and clamour, and evil speaking, be put away from you, with all malice"
+  ],
+  "notice": "Covetousness appears in 5:3.",
+  "beyond": "Yes: what 4:26 permits.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N40",
+  "v": 6,
+  "q": 10,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Acts 13:33",
+  "stem": "According to Acts 13:33, in what way has God fulfilled the promise?",
+  "ok": "In that he hath raised up Jesus again",
+  "bad": [
+   [
+    "In that he sent him in the fulness of time",
+    "That is Galatians 4:4."
+   ],
+   [
+    "In that he anointed him with the Holy Ghost",
+    "That is Acts 10:38."
+   ],
+   [
+    "In that he set him at his own right hand",
+    "That is Ephesians 1:20."
+   ]
+  ],
+  "sup": [
+   "Acts 13:32\u201333"
+  ],
+  "quo": [
+   "in that he hath raised up Jesus again; as it is also written in the second psalm"
+  ],
+  "notice": "Paul cites the second psalm.",
+  "beyond": "Yes: what 'begotten' means.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N41",
+  "v": 6,
+  "q": 2,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "John 10:33",
+  "stem": "Who says 'thou, being a man, makest thyself God' in John 10:33?",
+  "ok": "The Jews",
+  "bad": [
+   [
+    "The Pharisees",
+    "John 10:33 says 'The Jews answered him'."
+   ],
+   [
+    "The disciples",
+    "They are not the speakers."
+   ],
+   [
+    "Pilate",
+    "Pilate is not present in this passage."
+   ]
+  ],
+  "sup": [
+   "John 10:31\u201333"
+  ],
+  "quo": [
+   "thou, being a man, makest thyself God"
+  ],
+  "notice": "The verse names the speakers.",
+  "beyond": "Yes: 'ye are gods'.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N43",
+  "v": 7,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Samuel 16:14",
+  "stem": "After the Spirit of the LORD departed from Saul, what troubled him?",
+  "ok": "An evil spirit from the LORD",
+  "bad": [
+   [
+    "A lying spirit in the mouth of the prophets",
+    "That is 1 Kings 22:22."
+   ],
+   [
+    "An unclean spirit from the tombs",
+    "Mark 5, not stated here."
+   ],
+   [
+    "A spirit of jealousy",
+    "Numbers 5:14, not stated here."
+   ]
+  ],
+  "sup": [
+   "1Sam 16:14"
+  ],
+  "quo": [
+   "an evil spirit from the LORD troubled him"
+  ],
+  "notice": "The verse names the source.",
+  "beyond": "Yes: what it means.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N44",
+  "v": 7,
+  "q": 4,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "2 Samuel 24:10",
+  "stem": "What does David say to the LORD in 2 Samuel 24:10 after numbering the people?",
+  "ok": "I have sinned greatly in that I have done",
+  "bad": [
+   [
+    "Satan hath provoked me",
+    "That is the wording of 1 Chronicles 21:1 about Satan, not David's words here."
+   ],
+   [
+    "Thou hast moved me against them",
+    "That wording is 24:1, in the narrator's voice."
+   ],
+   [
+    "Joab hath counselled me",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "2Sam 24:10"
+  ],
+  "quo": [
+   "I have sinned greatly in that I have done"
+  ],
+  "notice": "David's own confession is stated.",
+  "beyond": "Yes: who moved David.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N46",
+  "v": 7,
+  "q": 5,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Numbers 22:12",
+  "stem": "Who says 'Thou shalt not go with them' in Numbers 22:12, and to whom?",
+  "ok": "God, to Balaam",
+  "bad": [
+   [
+    "The angel of the LORD, to Balak",
+    "Not stated."
+   ],
+   [
+    "Balak, to Balaam",
+    "Balak does not speak in this verse."
+   ],
+   [
+    "Balaam, to the princes",
+    "Balaam answers the princes in 22:13."
+   ]
+  ],
+  "sup": [
+   "Num 22:12\u201313"
+  ],
+  "quo": [
+   "Thou shalt not go with them"
+  ],
+  "notice": "The verse names the speaker.",
+  "beyond": "Yes: the later permission.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N47",
+  "v": 7,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Joshua 10:12",
+  "stem": "Upon what place does Joshua command the sun to stand still?",
+  "ok": "Gibeon",
+  "bad": [
+   [
+    "Beth-horon",
+    "The pursuit is by the way of Beth-horon (10:10)."
+   ],
+   [
+    "Ajalon",
+    "The moon is commanded to stand in the valley of Ajalon."
+   ],
+   [
+    "Makkedah",
+    "Makkedah is where the kings hid (10:16)."
+   ]
+  ],
+  "sup": [
+   "Josh 10:12"
+  ],
+  "quo": [
+   "Sun, stand thou still upon Gibeon"
+  ],
+  "notice": "The verse names two places.",
+  "beyond": "Yes: whether it was literal.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N48",
+  "v": 7,
+  "q": 7,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Psalm 137:1",
+  "stem": "Where does Psalm 137:1 say they sat down and wept?",
+  "ok": "By the rivers of Babylon",
+  "bad": [
+   [
+    "By the river Chebar",
+    "Ezekiel 1:1 names Chebar; Psalm 137:1 names Babylon's rivers."
+   ],
+   [
+    "By the waters of Marah",
+    "Exodus 15:23, not this psalm."
+   ],
+   [
+    "By Jordan",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Ps 137:1",
+   "Ezek 1:1"
+  ],
+  "quo": [
+   "By the rivers of Babylon, there we sat down"
+  ],
+  "notice": "The verse also says they remembered Zion.",
+  "beyond": "Yes: verse 9.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N49",
+  "v": 7,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Ecclesiastes 12:7",
+  "stem": "According to Ecclesiastes 12:7, what returns unto God who gave it?",
+  "ok": "The spirit",
+  "bad": [
+   [
+    "The dust",
+    "The dust returns to the earth."
+   ],
+   [
+    "The soul",
+    "The verse says spirit."
+   ],
+   [
+    "The breath",
+    "3:19 says all have one breath; 12:7 says the spirit returns."
+   ]
+  ],
+  "sup": [
+   "Eccl 12:7"
+  ],
+  "quo": [
+   "the spirit shall return unto God who gave it"
+  ],
+  "notice": "Notice that verse 7 names two things: the dust returns to the earth as it was, and the spirit returns unto God who gave it.",
+  "beyond": "Yes: 3:19\u201321.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N50",
+  "v": 7,
+  "q": 1,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "1 Samuel 28:15",
+  "stem": "In 1 Samuel 28:15, whom does the narrator name as saying to Saul 'Why hast thou disquieted me, to bring me up?'",
+  "ok": "Samuel",
+  "bad": [
+   [
+    "The woman of Endor",
+    "28:12 has her speaking after she saw Samuel; 28:15 attributes these words to Samuel."
+   ],
+   [
+    "The LORD",
+    "Not named."
+   ],
+   [
+    "Saul",
+    "Saul answers in the same verse."
+   ]
+  ],
+  "sup": [
+   "1Sam 28:15"
+  ],
+  "quo": [
+   "And Samuel said to Saul, Why hast thou disquieted me"
+  ],
+  "notice": "Notice that verse 15 names the speaker itself: “And Samuel said to Saul.”",
+  "beyond": "Yes: whether it was Samuel.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N51",
+  "v": 8,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Genesis 9:25",
+  "stem": "Whom does Noah curse in Genesis 9:25?",
+  "ok": "Canaan",
+  "bad": [
+   [
+    "Ham",
+    "Ham is named as Canaan's father (9:18, 22), not as the one cursed."
+   ],
+   [
+    "Shem",
+    "Shem is blessed."
+   ],
+   [
+    "Japheth",
+    "Japheth is enlarged."
+   ]
+  ],
+  "sup": [
+   "Gen 9:22\u201327"
+  ],
+  "quo": [
+   "Cursed be Canaan"
+  ],
+  "notice": "Notice Noah's own words in verse 25: “Cursed be Canaan.” The curse names Canaan.",
+  "beyond": "Yes: why Canaan.",
+  "dispute": false,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N52",
+  "v": 8,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Genesis 31:9",
+  "stem": "Whom does Jacob say took away Laban's cattle and gave them to him in Genesis 31:9?",
+  "ok": "God",
+  "bad": [
+   [
+    "The angel of the LORD",
+    "The angel speaks in a dream in 31:11."
+   ],
+   [
+    "Laban's sons",
+    "They complain in 31:1."
+   ],
+   [
+    "Jacob's rods",
+    "The rods are in 30:37\u201341; 31:9 names God."
+   ]
+  ],
+  "sup": [
+   "Gen 31:9"
+  ],
+  "quo": [
+   "Thus God hath taken away the cattle of your father, and given them to me"
+  ],
+  "notice": "Jacob says it himself.",
+  "beyond": "Yes: the rods.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N53",
+  "v": 8,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Genesis 32:29",
+  "stem": "When Jacob asks the man's name in Genesis 32:29, what does the man answer?",
+  "ok": "Wherefore is it that thou dost ask after my name?",
+  "bad": [
+   [
+    "I am the God of Beth-el, where thou anointedst the pillar",
+    "That is the angel's word in 31:13."
+   ],
+   [
+    "I AM THAT I AM: say unto Israel, I AM hath sent me",
+    "Exodus 3:14."
+   ],
+   [
+    "Fear not, Abram: I am thy shield",
+    "Genesis 15:1."
+   ]
+  ],
+  "sup": [
+   "Gen 32:29"
+  ],
+  "quo": [
+   "Wherefore is it that thou dost ask after my name"
+  ],
+  "notice": "He does not give a name in the verse.",
+  "beyond": "Yes: who the man was.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N54",
+  "v": 8,
+  "q": 5,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Exodus 4:25",
+  "stem": "Who circumcised the son in Exodus 4:25?",
+  "ok": "Zipporah",
+  "bad": [
+   [
+    "Moses",
+    "Moses is not named as the one circumcising."
+   ],
+   [
+    "Aaron",
+    "Aaron meets Moses later (4:27)."
+   ],
+   [
+    "Jethro",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Exod 4:24\u201326"
+  ],
+  "quo": [
+   "Then Zipporah took a sharp stone, and cut off the foreskin of her son"
+  ],
+  "notice": "The verse names her.",
+  "beyond": "Yes: why the LORD sought to kill him.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N58",
+  "v": 9,
+  "q": 3,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "2 Kings 2:23\u201324",
+  "stem": "Which of these does 2 Kings 2:23\u201324 not state?",
+  "ok": "How many of the forty and two died",
+  "bad": [
+   [
+    "That Elisha cursed them in the name of the LORD",
+    "Stated in 2:24."
+   ],
+   [
+    "That two she bears came out of the wood",
+    "Stated in 2:24."
+   ],
+   [
+    "That forty and two were torn",
+    "Stated in 2:24."
+   ]
+  ],
+  "sup": [
+   "2Kgs 2:23\u201324"
+  ],
+  "quo": [
+   "tare forty and two children of them"
+  ],
+  "notice": "The verse says 'tare', not 'died'.",
+  "beyond": "Yes: the whole question.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N59",
+  "v": 9,
+  "q": 5,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Job 1:12",
+  "stem": "What limit does the LORD set in Job 1:12?",
+  "ok": "Only upon himself put not forth thine hand",
+  "bad": [
+   [
+    "Touch not his wife, nor his household",
+    "Not stated."
+   ],
+   [
+    "But save his life",
+    "That is Job 2:6, the limit on the second occasion."
+   ],
+   [
+    "Spare his children, and his servants",
+    "Not stated; the children die in 1:18\u201319."
+   ]
+  ],
+  "sup": [
+   "Job 1:12",
+   "Job 2:6"
+  ],
+  "quo": [
+   "only upon himself put not forth thine hand"
+  ],
+  "notice": "The limit is in the verse.",
+  "beyond": "Yes: why the LORD allowed it.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N60",
+  "v": 9,
+  "q": 5,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Job 2:3",
+  "stem": "Who says 'thou movedst me against him, to destroy him without cause', and to whom?",
+  "ok": "The LORD, to Satan",
+  "bad": [
+   [
+    "Satan, to the LORD",
+    "The words are the LORD's."
+   ],
+   [
+    "Job's wife, to Job",
+    "She speaks at 2:9."
+   ],
+   [
+    "Eliphaz, to Job",
+    "He speaks later, from chapter 4."
+   ]
+  ],
+  "sup": [
+   "Job 2:3"
+  ],
+  "quo": [
+   "although thou movedst me against him, to destroy him without cause"
+  ],
+  "notice": "The verse names the speaker and the addressee.",
+  "beyond": "Yes: why the LORD permitted it.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N61",
+  "v": 9,
+  "q": 6,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Psalm 51:4",
+  "stem": "In Psalm 51:4, against whom does David say he has sinned?",
+  "ok": "Thee only",
+  "bad": [
+   [
+    "Uriah the Hittite",
+    "He is not named in the psalm text."
+   ],
+   [
+    "Nathan",
+    "Not stated."
+   ],
+   [
+    "Bath-sheba",
+    "Not named in the psalm text."
+   ]
+  ],
+  "sup": [
+   "Ps 51:4"
+  ],
+  "quo": [
+   "Against thee, thee only, have I sinned"
+  ],
+  "notice": "The verse just before verse 5.",
+  "beyond": "Yes: verse 5.",
+  "dispute": false,
+  "risk": "medium",
+  "proto": false
+ },
+ {
+  "id": "N63",
+  "v": 9,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Jeremiah 20:9",
+  "stem": "What does Jeremiah say the word was like in Jeremiah 20:9?",
+  "ok": "A burning fire shut up in my bones",
+  "bad": [
+   [
+    "A hammer that breaketh the rock",
+    "That is Jeremiah 23:29."
+   ],
+   [
+    "A lamp unto my feet",
+    "That is Psalm 119:105."
+   ],
+   [
+    "A sharp sword",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Jer 20:9"
+  ],
+  "quo": [
+   "his word was in mine heart as a burning fire shut up in my bones"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: verse 7.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N65",
+  "v": 9,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Ezekiel 4:6",
+  "stem": "For how many days does Ezekiel 4:6 say he is to lie on his right side?",
+  "ok": "Forty days",
+  "bad": [
+   [
+    "Three hundred and ninety days",
+    "That is the left side, 4:5."
+   ],
+   [
+    "Four hundred and thirty days",
+    "The sum of the two; not stated."
+   ],
+   [
+    "Seven days",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Ezek 4:5\u20136"
+  ],
+  "quo": [
+   "thou shalt bear the iniquity of the house of Judah forty days"
+  ],
+  "notice": "The verse gives the count.",
+  "beyond": "Yes: the sign-act.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N67",
+  "v": 10,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "John 6:63",
+  "stem": "What does the Lord say his words are in John 6:63?",
+  "ok": "Spirit, and life",
+  "bad": [
+   [
+    "Bread from heaven",
+    "That is said of the bread in 6:32\u201335, not of his words in 6:63."
+   ],
+   [
+    "Meat indeed",
+    "6:55 says his flesh is meat indeed, not his words."
+   ],
+   [
+    "Drink indeed",
+    "6:55 says his blood is drink indeed, not his words."
+   ]
+  ],
+  "sup": [
+   "John 6:63"
+  ],
+  "quo": [
+   "the words that I speak unto you, they are spirit, and they are life"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: eating the flesh.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N68",
+  "v": 10,
+  "q": 5,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Romans 7:6",
+  "stem": "Which statement is in Romans 7:6?",
+  "ok": "But now we are delivered from the law, that being dead wherein we were held",
+  "bad": [
+   [
+    "O wretched man that I am! who shall deliver me?",
+    "That is 7:24."
+   ],
+   [
+    "I thank God through Jesus Christ our Lord",
+    "That is 7:25."
+   ],
+   [
+    "There is therefore now no condemnation to them which are in Christ Jesus",
+    "That is 8:1."
+   ]
+  ],
+  "sup": [
+   "Rom 7:6"
+  ],
+  "quo": [
+   "now we are delivered from the law"
+  ],
+  "notice": "The verse sets the frame.",
+  "beyond": "Yes: the man of 7:14\u201325.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N71",
+  "v": 10,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Peter 4:6",
+  "stem": "What purpose does 1 Peter 4:6 give for the gospel being preached to them that are dead?",
+  "ok": "That they might be judged according to men in the flesh, but live according to God in the spirit",
+  "bad": [
+   [
+    "That they might be delivered from the prison of the spirits",
+    "Not stated in verse 6."
+   ],
+   [
+    "That they might be made perfect together with us",
+    "Hebrews 11:40."
+   ],
+   [
+    "That they might rest from their labours, and their works follow them",
+    "Revelation 14:13."
+   ]
+  ],
+  "sup": [
+   "1Pet 4:6"
+  ],
+  "quo": [
+   "that they might be judged according to men in the flesh, but live according to God in the spirit"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: who the dead are.",
+  "dispute": true,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "N72",
+  "v": 10,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Revelation 4:8",
+  "stem": "How many wings does Revelation 4:8 give each of the four living creatures?",
+  "ok": "Six",
+  "bad": [
+   [
+    "Four",
+    "Ezekiel 1:6 gives four wings."
+   ],
+   [
+    "Two",
+    "Not stated in the verse."
+   ],
+   [
+    "Eight",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Rev 4:8",
+   "Ezek 1:6"
+  ],
+  "quo": [
+   "four beasts had each of them six wings about him"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: whether they are the same as Ezekiel's.",
+  "dispute": false,
+  "risk": "low",
+  "proto": false
+ },
+ {
+  "id": "N75",
+  "v": 2,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 28:19\u201320",
+  "stem": "Which of these is in Matthew 28:19\u201320?",
+  "ok": "Baptizing them in the name of the Father, and of the Son, and of the Holy Ghost",
+  "bad": [
+   [
+    "Preach the gospel to every creature",
+    "Mark 16:15, a different account."
+   ],
+   [
+    "Tarry ye in the city of Jerusalem",
+    "Luke 24:49, a different account."
+   ],
+   [
+    "Receive ye the Holy Ghost",
+    "John 20:22, a different account."
+   ]
+  ],
+  "sup": [
+   "Matt 28:19\u201320"
+  ],
+  "quo": [
+   "baptizing them in the name of the Father, and of the Son, and of the Holy Ghost"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: what the commission means.",
+  "dispute": false,
+  "risk": "high",
+  "proto": false
+ },
+ {
+  "id": "M01",
+  "v": 1,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 25:21, 23",
+  "stem": "In Matthew 25:21 and 25:23, how do the servants with five talents and two talents compare in what their lord says to them?",
+  "ok": "He says the same words to both",
+  "bad": [
+   [
+    "He praises the first more highly than the second",
+    "The words in 25:21 and 25:23 are the same."
+   ],
+   [
+    "He rebukes the second for gaining less",
+    "Not stated; he says 'Well done' to both."
+   ],
+   [
+    "He gives the second servant a smaller rule",
+    "Both are told they will be made ruler over many things."
+   ]
+  ],
+  "sup": [
+   "Matt 25:21",
+   "Matt 25:23"
+  ],
+  "quo": [
+   "Well done, good and faithful servant; thou hast been faithful over a few things, I will make thee ruler over many things"
+  ],
+  "notice": "Read both verses side by side.",
+  "beyond": "Yes: whom the servants represent.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M04",
+  "v": 1,
+  "q": 9,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 11:11\u201312",
+  "stem": "In Matthew 11:11\u201312, what does the Lord say about the kingdom of heaven from the days of John the Baptist until now?",
+  "ok": "The kingdom of heaven suffereth violence, and the violent take it by force",
+  "bad": [
+   [
+    "The kingdom of heaven is taken from the unbelieving and given to a nation bringing forth fruits",
+    "That is Matthew 21:43."
+   ],
+   [
+    "The kingdom of heaven is like unto a grain of mustard seed",
+    "That is Matthew 13:31."
+   ],
+   [
+    "The kingdom of heaven is at hand",
+    "That is Matthew 3:2 and 4:17."
+   ]
+  ],
+  "sup": [
+   "Matt 11:11\u201312"
+  ],
+  "quo": [
+   "the kingdom of heaven suffereth violence, and the violent take it by force"
+  ],
+  "notice": "The verse fixes the period: from the days of John until now.",
+  "beyond": "Yes: what the violence is.",
+  "dispute": true,
+  "risk": "medium"
+ },
+ {
+  "id": "M05",
+  "v": 1,
+  "q": 9,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 11:14",
+  "stem": "In Matthew 11:14, what does the Lord say of John the Baptist, if they will receive it?",
+  "ok": "This is Elias, which was for to come",
+  "bad": [
+   [
+    "This is the Christ, which was for to come",
+    "John denies this elsewhere; the verse says Elias."
+   ],
+   [
+    "This is the prophet like unto Moses",
+    "Not stated in this verse."
+   ],
+   [
+    "This is the voice of one crying in the wilderness",
+    "That is how John describes himself in John 1:23."
+   ]
+  ],
+  "sup": [
+   "Matt 11:14"
+  ],
+  "quo": [
+   "this is Elias, which was for to come"
+  ],
+  "notice": "The statement carries the condition 'if ye will receive it'.",
+  "beyond": "Yes: John 1:21.",
+  "dispute": true,
+  "risk": "medium"
+ },
+ {
+  "id": "M07",
+  "v": 1,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "2 Corinthians 12:7",
+  "stem": "What does 2 Corinthians 12:7 call the thorn in the flesh?",
+  "ok": "The messenger of Satan to buffet me",
+  "bad": [
+   [
+    "An angel of light",
+    "Satan is described that way in 11:14."
+   ],
+   [
+    "A minister of righteousness",
+    "False ministers are described that way in 11:15."
+   ],
+   [
+    "A false apostle",
+    "False apostles are named in 11:13."
+   ]
+  ],
+  "sup": [
+   "2Cor 12:7",
+   "2Cor 11:13\u201315"
+  ],
+  "quo": [
+   "the messenger of Satan to buffet me"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: what the thorn was.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M09",
+  "v": 1,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Corinthians 15:3\u20134",
+  "stem": "Which three events does 1 Corinthians 15:3\u20134 say Christ underwent 'according to the scriptures'?",
+  "ok": "Died for our sins, was buried, and rose again the third day",
+  "bad": [
+   [
+    "Was born of a virgin, died, and ascended",
+    "Not the list in verses 3\u20134."
+   ],
+   [
+    "Was baptized, crucified, and raised",
+    "Baptism is not in the list."
+   ],
+   [
+    "Was betrayed, buried, and raised",
+    "Betrayal is not in the list."
+   ]
+  ],
+  "sup": [
+   "1Cor 15:3\u20134"
+  ],
+  "quo": [
+   "Christ died for our sins according to the scriptures; And that he was buried, and that he rose again the third day"
+  ],
+  "notice": "The passage defines what it calls the gospel.",
+  "beyond": "Yes: what the gospel is.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M10",
+  "v": 1,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Acts 2:38",
+  "stem": "According to Acts 2:38, what does Peter tell them to do, in order to the remission of sins?",
+  "ok": "Repent, and be baptized every one of you in the name of Jesus Christ",
+  "bad": [
+   [
+    "Believe, and be circumcised every one of you",
+    "Circumcision is not in the verse."
+   ],
+   [
+    "Repent, and be baptized in the name of the Father",
+    "The verse says the name of Jesus Christ."
+   ],
+   [
+    "Repent, and wait in Jerusalem",
+    "Waiting is Luke 24:49."
+   ]
+  ],
+  "sup": [
+   "Acts 2:38"
+  ],
+  "quo": [
+   "Repent, and be baptized every one of you in the name of Jesus Christ for the remission of sins"
+  ],
+  "notice": "The verse also promises the gift of the Holy Ghost.",
+  "beyond": "Yes: what baptism does.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M11",
+  "v": 1,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Romans 10:8\u20139",
+  "stem": "According to Romans 10:8, where does Paul say 'the word' is?",
+  "ok": "Nigh thee, in thy mouth, and in thy heart",
+  "bad": [
+   [
+    "In heaven, that thou shouldest bring it down",
+    "Verse 6 says do not say this."
+   ],
+   [
+    "In the deep, that thou shouldest bring it up",
+    "Verse 7 says do not say this."
+   ],
+   [
+    "In the law of Moses",
+    "Not stated in verse 8."
+   ]
+  ],
+  "sup": [
+   "Rom 10:6\u20139"
+  ],
+  "quo": [
+   "The word is nigh thee, even in thy mouth, and in thy heart"
+  ],
+  "notice": "The verse quotes an earlier writing.",
+  "beyond": "Yes: Deuteronomy 30:14.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M15",
+  "v": 1,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Revelation 11:15",
+  "stem": "In Revelation 11:15, what do the great voices say at the sounding of the seventh angel?",
+  "ok": "The kingdoms of this world are become the kingdoms of our Lord, and of his Christ",
+  "bad": [
+   [
+    "The dead in Christ shall rise first",
+    "That is 1 Thessalonians 4:16."
+   ],
+   [
+    "We shall not all sleep, but we shall all be changed",
+    "That is 1 Corinthians 15:51."
+   ],
+   [
+    "Babylon the great is fallen, is fallen",
+    "That is Revelation 14:8."
+   ]
+  ],
+  "sup": [
+   "Rev 11:15"
+  ],
+  "quo": [
+   "The kingdoms of this world are become the kingdoms of our Lord, and of his Christ"
+  ],
+  "notice": "The verse names the seventh angel.",
+  "beyond": "Yes: how it relates to 1 Corinthians 15:52.",
+  "dispute": true,
+  "risk": "medium"
+ },
+ {
+  "id": "M16",
+  "v": 2,
+  "q": 1,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Luke 17:34\u201336",
+  "stem": "In Luke 17:34, how many are said to be in one bed, and what happens to them?",
+  "ok": "Two; the one shall be taken, and the other shall be left",
+  "bad": [
+   [
+    "Three; two shall be taken, and one left",
+    "The verse says two."
+   ],
+   [
+    "Two; both shall be taken",
+    "The verse says one and the other."
+   ],
+   [
+    "Two; both shall be left",
+    "The verse says one and the other."
+   ]
+  ],
+  "sup": [
+   "Luke 17:34"
+  ],
+  "quo": [
+   "there shall be two men in one bed; the one shall be taken, and the other shall be left"
+  ],
+  "notice": "The saying is repeated for a mill and a field in the next verses.",
+  "beyond": "Yes: what 'taken' means.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M17",
+  "v": 2,
+  "q": 1,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Luke 17:37",
+  "stem": "In Luke 17:37, what do the disciples ask, and what is the Lord's answer?",
+  "ok": "They ask 'Where, Lord?'; he answers 'Wheresoever the body is, thither will the eagles be gathered together'",
+  "bad": [
+   [
+    "They ask 'When, Lord?'; he answers 'In the day that the Son of man is revealed'",
+    "'In the day' is verse 30."
+   ],
+   [
+    "They ask 'Who, Lord?'; he answers 'Two women grinding'",
+    "Verse 35 names the women; it is not the answer to their question."
+   ],
+   [
+    "They ask 'Where, Lord?'; he answers 'In the wilderness'",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Luke 17:37"
+  ],
+  "quo": [
+   "Where, Lord? And he said unto them, Wheresoever the body is, thither will the eagles be gathered together"
+  ],
+  "notice": "The verse ends the saying with the disciples' question.",
+  "beyond": "Yes: where the taken go.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M23",
+  "v": 2,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Corinthians 1:14",
+  "stem": "According to 1 Corinthians 1:14, whom does Paul thank God he baptized?",
+  "ok": "None of you, but Crispus and Gaius",
+  "bad": [
+   [
+    "None of you, but Apollos and Cephas",
+    "They are named in 1:12 as party names."
+   ],
+   [
+    "None of you, but Silas and Timotheus",
+    "They are named in Acts 17\u201318, not here."
+   ],
+   [
+    "None of you, but Priscilla and Aquila",
+    "They are named in Acts 18, not here."
+   ]
+  ],
+  "sup": [
+   "1Cor 1:12",
+   "1Cor 1:14"
+  ],
+  "quo": [
+   "I thank God that I baptized none of you, but Crispus and Gaius"
+  ],
+  "notice": "The verse is followed by 1:16 and 1:17.",
+  "beyond": "Yes: how it relates to Mark 16:16.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M27",
+  "v": 2,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Revelation 2:26\u201327",
+  "stem": "In Revelation 2:26\u201327, what does Christ say will be given to him that overcometh?",
+  "ok": "Power over the nations, to rule them with a rod of iron",
+  "bad": [
+   [
+    "A white stone, and in the stone a new name written",
+    "That is Revelation 2:17."
+   ],
+   [
+    "Him that overcometh will I make a pillar in the temple of my God",
+    "That is Revelation 3:12."
+   ],
+   [
+    "To eat of the tree of life, which is in the midst of the paradise of God",
+    "That is Revelation 2:7."
+   ]
+  ],
+  "sup": [
+   "Rev 2:26\u201327"
+  ],
+  "quo": [
+   "to him will I give power over the nations: And he shall rule them with a rod of iron"
+  ],
+  "notice": "The same phrase appears in Revelation 12:5.",
+  "beyond": "Yes: who the male child is.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M28",
+  "v": 2,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Revelation 14:1",
+  "stem": "Whom does Revelation 14:1 say stood with the Lamb on mount Sion?",
+  "ok": "An hundred forty and four thousand, having his Father's name written in their foreheads",
+  "bad": [
+   [
+    "A great multitude, which no man could number, of all nations, and kindreds, and people, and tongues",
+    "That is Revelation 7:9."
+   ],
+   [
+    "Power unto my two witnesses, and they shall prophesy a thousand two hundred and threescore days",
+    "They are in Revelation 11:3."
+   ],
+   [
+    "The souls of them that were slain for the word of God, and for the testimony which they held",
+    "They are in Revelation 6:9."
+   ]
+  ],
+  "sup": [
+   "Rev 14:1"
+  ],
+  "quo": [
+   "an hundred forty and four thousand, having his Father's name written in their foreheads"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: whether the male child is the same company.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M29",
+  "v": 2,
+  "q": 7,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Romans 11:26",
+  "stem": "According to Romans 11:26, what does Paul say will follow 'and so'?",
+  "ok": "All Israel shall be saved",
+  "bad": [
+   [
+    "The fulness of the Gentiles shall come in",
+    "That is the condition in 11:25."
+   ],
+   [
+    "The root shall be holy",
+    "That is 11:16."
+   ],
+   [
+    "The branches shall be broken off",
+    "That is 11:17."
+   ]
+  ],
+  "sup": [
+   "Rom 11:25\u201326"
+  ],
+  "quo": [
+   "And so all Israel shall be saved"
+  ],
+  "notice": "The verse follows the blindness 'in part'.",
+  "beyond": "Yes: who 'all Israel' is.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M34",
+  "v": 2,
+  "q": 9,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 22:30",
+  "stem": "What does Matthew 22:30 say of the angels of God in heaven?",
+  "ok": "They neither marry, nor are given in marriage",
+  "bad": [
+   [
+    "They are ministering spirits sent forth",
+    "That is Hebrews 1:14."
+   ],
+   [
+    "They are reserved in everlasting chains",
+    "That is Jude 6."
+   ],
+   [
+    "They rejoice over one sinner that repenteth",
+    "That is Luke 15:10."
+   ]
+  ],
+  "sup": [
+   "Matt 22:30"
+  ],
+  "quo": [
+   "in the resurrection they neither marry, nor are given in marriage, but are as the angels of God in heaven"
+  ],
+  "notice": "The verse speaks of the resurrection.",
+  "beyond": "Yes: whether it explains Genesis 6.",
+  "dispute": true,
+  "risk": "medium"
+ },
+ {
+  "id": "M35",
+  "v": 2,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Corinthians 15:29",
+  "stem": "In 1 Corinthians 15:29, how does Paul refer to those baptized for the dead?",
+  "ok": "He says 'they' who are baptized for the dead",
+  "bad": [
+   [
+    "He says 'we' who are baptized for the dead",
+    "The verse uses 'they'; 'we' is verse 30."
+   ],
+   [
+    "He says 'ye' who are baptized for the dead",
+    "The verse uses 'they'."
+   ],
+   [
+    "He says 'I' who am baptized for the dead",
+    "The verse uses 'they'."
+   ]
+  ],
+  "sup": [
+   "1Cor 15:29\u201330"
+  ],
+  "quo": [
+   "what shall they do which are baptized for the dead",
+   "why stand we in jeopardy every hour"
+  ],
+  "notice": "Compare 15:29 with 15:30.",
+  "beyond": "Yes: what the practice was.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M36",
+  "v": 3,
+  "q": 1,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 16:24",
+  "stem": "Whom does Matthew 16:24 say Jesus spoke to when he said 'If any man will come after me, let him deny himself'?",
+  "ok": "His disciples",
+  "bad": [
+   [
+    "The multitude gathered at the mountain",
+    "The multitude is addressed in Mark 8:34 with the disciples; Matthew 16:24 names the disciples."
+   ],
+   [
+    "The Pharisees and Sadducees",
+    "They are named in 16:1."
+   ],
+   [
+    "The chief priests and elders",
+    "They are named in 16:21."
+   ]
+  ],
+  "sup": [
+   "Matt 16:24"
+  ],
+  "quo": [
+   "Then said Jesus unto his disciples, If any man will come after me, let him deny himself, and take up his cross"
+  ],
+  "notice": "The verse names the audience.",
+  "beyond": "Yes: what taking up the cross means.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M39",
+  "v": 3,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 2:15",
+  "stem": "What does Matthew 2:15 say was fulfilled by Joseph, Mary and the child staying in Egypt until Herod's death?",
+  "ok": "That which was spoken of the Lord by the prophet, Out of Egypt have I called my son",
+  "bad": [
+   [
+    "Out of Bethlehem shall he come forth that is to be ruler",
+    "Matthew 2:6 quotes Micah about Bethlehem."
+   ],
+   [
+    "He shall be called a Nazarene",
+    "Matthew 2:23 says this."
+   ],
+   [
+    "A voice was heard in Rama",
+    "Matthew 2:18 quotes Jeremiah."
+   ]
+  ],
+  "sup": [
+   "Matt 2:15"
+  ],
+  "quo": [
+   "Out of Egypt have I called my son"
+  ],
+  "notice": "Matthew introduces the words as 'spoken of the Lord by the prophet'.",
+  "beyond": "Yes: how Matthew uses Hosea.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M40",
+  "v": 3,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Thessalonians 5:21",
+  "stem": "What does 1 Thessalonians 5:21 say to do with all things?",
+  "ok": "Prove all things; hold fast that which is good",
+  "bad": [
+   [
+    "Prove all things; hold fast the form of sound words",
+    "The 'form of sound words' is 2 Timothy 1:13."
+   ],
+   [
+    "Try the spirits whether they are of God",
+    "That is 1 John 4:1."
+   ],
+   [
+    "Despise not all things; hold fast that which is good",
+    "The verse says 'prove'."
+   ]
+  ],
+  "sup": [
+   "1Thess 5:21"
+  ],
+  "quo": [
+   "Prove all things; hold fast that which is good"
+  ],
+  "notice": "The command follows 'Despise not prophesyings'.",
+  "beyond": "Yes: what quenching means.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M43",
+  "v": 3,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "2 Peter 2:4\u20135",
+  "stem": "Which two examples does 2 Peter 2:4\u20135 name besides the angels that sinned?",
+  "ok": "The old world, and Noah the eighth person",
+  "bad": [
+   [
+    "The cities of Sodom and Gomorrha",
+    "Verse 6 adds them; verses 4\u20135 name the old world and Noah."
+   ],
+   [
+    "Cain and Balaam",
+    "Jude 1:11 names them; 2 Peter 2:4\u20135 does not."
+   ],
+   [
+    "The people out of the land of Egypt",
+    "Jude 1:5 names them; 2 Peter 2:4\u20135 does not."
+   ]
+  ],
+  "sup": [
+   "2Pet 2:4\u20135"
+  ],
+  "quo": [
+   "spared not the old world, but saved Noah the eighth person"
+  ],
+  "notice": "Verses 4 and 5 list angels, the old world and Noah.",
+  "beyond": "Yes: how Peter and Jude relate.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M44",
+  "v": 3,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Jude 6",
+  "stem": "According to Jude 6, where are the angels which kept not their first estate reserved?",
+  "ok": "In everlasting chains under darkness unto the judgment of the great day",
+  "bad": [
+   [
+    "In the bottomless pit until the thousand years",
+    "Not the wording of Jude 6."
+   ],
+   [
+    "In the lake of fire, prepared for the devil",
+    "Matthew 25:41 speaks of fire prepared for the devil and his angels."
+   ],
+   [
+    "In the air, as the prince of the power thereof",
+    "Ephesians 2:2 speaks of the prince of the power of the air."
+   ]
+  ],
+  "sup": [
+   "Jude 1:6"
+  ],
+  "quo": [
+   "he hath reserved in everlasting chains under darkness unto the judgment of the great day"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: whether it is the same event as 1 Peter 3:19.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M48",
+  "v": 3,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Hebrews 10:38",
+  "stem": "Which of these is the wording of Hebrews 10:38?",
+  "ok": "Now the just shall live by faith: but if any man draw back, my soul shall have no pleasure in him",
+  "bad": [
+   [
+    "For therein is the righteousness of God revealed from faith to faith: as it is written, The just shall live by faith",
+    "That is Romans 1:17."
+   ],
+   [
+    "But that no man is justified by the law in the sight of God, it is evident: for, The just shall live by faith",
+    "That is Galatians 3:11."
+   ],
+   [
+    "Behold, his soul which is lifted up is not upright in him: but the just shall live by his faith",
+    "That is Habakkuk 2:4."
+   ]
+  ],
+  "sup": [
+   "Heb 10:38"
+  ],
+  "quo": [
+   "Now the just shall live by faith: but if any man draw back, my soul shall have no pleasure in him"
+  ],
+  "notice": "The verse joins the saying to a warning.",
+  "beyond": "Yes: how the three NT uses differ.",
+  "dispute": true,
+  "risk": "medium"
+ },
+ {
+  "id": "M49",
+  "v": 3,
+  "q": 9,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Psalm 37:11",
+  "stem": "What does Psalm 37:11 say the meek shall do?",
+  "ok": "Inherit the earth, and delight themselves in the abundance of peace",
+  "bad": [
+   [
+    "Inherit the kingdom, and dwell in the house of the LORD",
+    "Not the wording."
+   ],
+   [
+    "Possess the gates of their enemies, and be blessed",
+    "Genesis 22:17 has possess the gate of his enemies."
+   ],
+   [
+    "See God, and be called the children of God",
+    "Matthew 5:8\u20139."
+   ]
+  ],
+  "sup": [
+   "Ps 37:11"
+  ],
+  "quo": [
+   "the meek shall inherit the earth; and shall delight themselves in the abundance of peace"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: Matthew 5:5.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M52",
+  "v": 4,
+  "q": 1,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 10:22",
+  "stem": "What does Matthew 10:22 say shall be saved?",
+  "ok": "He that endureth to the end",
+  "bad": [
+   [
+    "He that believeth and is baptized",
+    "Mark 16:16."
+   ],
+   [
+    "He that receiveth a prophet",
+    "Matthew 10:41 speaks of a prophet's reward."
+   ],
+   [
+    "He that findeth his life",
+    "Matthew 10:39 says he shall lose it."
+   ]
+  ],
+  "sup": [
+   "Matt 10:22"
+  ],
+  "quo": [
+   "he that endureth to the end shall be saved"
+  ],
+  "notice": "The verse also says 'ye shall be hated of all men for my name's sake'.",
+  "beyond": "Yes: what end and saved mean.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M57",
+  "v": 4,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Romans 10:12\u201313",
+  "stem": "In Romans 10:13, what does Paul say whosoever shall do shall be saved?",
+  "ok": "Call upon the name of the Lord",
+  "bad": [
+   [
+    "Believe in his heart",
+    "This is verse 9\u201310."
+   ],
+   [
+    "Confess with his mouth",
+    "This is verse 9\u201310."
+   ],
+   [
+    "Keep the commandments",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Rom 10:12\u201313"
+  ],
+  "quo": [
+   "whosoever shall call upon the name of the Lord shall be saved"
+  ],
+  "notice": "The verse is a quotation.",
+  "beyond": "Yes: Joel 2:32.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M58",
+  "v": 4,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Acts 2:21",
+  "stem": "What does Peter say in Acts 2:21 shall come to pass?",
+  "ok": "Whosoever shall call on the name of the Lord shall be saved",
+  "bad": [
+   [
+    "All flesh shall see the salvation of God",
+    "Luke 3:6."
+   ],
+   [
+    "Your sons and your daughters shall prophesy",
+    "Acts 2:17."
+   ],
+   [
+    "The sun shall be turned into darkness",
+    "Acts 2:20."
+   ]
+  ],
+  "sup": [
+   "Acts 2:21"
+  ],
+  "quo": [
+   "whosoever shall call on the name of the Lord shall be saved"
+  ],
+  "notice": "The verse closes the Joel quotation.",
+  "beyond": "Yes: how Acts 2 and Romans 10 use Joel.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M59",
+  "v": 4,
+  "q": 5,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 7:5",
+  "stem": "What does Matthew 7:5 say after the beam is cast out of thine own eye?",
+  "ok": "Then shalt thou see clearly to cast out the mote out of thy brother's eye",
+  "bad": [
+   [
+    "Judge not, that ye be not judged",
+    "That is Matthew 7:1."
+   ],
+   [
+    "For with what judgment ye judge, ye shall be judged",
+    "That is Matthew 7:2."
+   ],
+   [
+    "Give not that which is holy unto the dogs",
+    "That is Matthew 7:6."
+   ]
+  ],
+  "sup": [
+   "Matt 7:5"
+  ],
+  "quo": [
+   "then shalt thou see clearly to cast out the mote out of thy brother's eye"
+  ],
+  "notice": "The verse follows the command to cast out the beam.",
+  "beyond": "Yes: what 'judge not' forbids.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M60",
+  "v": 4,
+  "q": 5,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "John 7:24",
+  "stem": "What does John 7:24 say to judge?",
+  "ok": "Judge not according to the appearance, but judge righteous judgment",
+  "bad": [
+   [
+    "Judge not, that ye be not judged",
+    "That is Matthew 7:1."
+   ],
+   [
+    "Judge nothing before the time, until the Lord come",
+    "That is 1 Corinthians 4:5."
+   ],
+   [
+    "Who art thou that judgest another man's servant",
+    "That is Romans 14:4."
+   ]
+  ],
+  "sup": [
+   "John 7:24"
+  ],
+  "quo": [
+   "Judge not according to the appearance, but judge righteous judgment"
+  ],
+  "notice": "The verse commands judging, with a standard.",
+  "beyond": "Yes: how it relates to Matthew 7:1.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M61",
+  "v": 4,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Luke 17:3",
+  "stem": "In Luke 17:3, what does the Lord say to do if thy brother trespass against thee?",
+  "ok": "Rebuke him; and if he repent, forgive him",
+  "bad": [
+   [
+    "Forgive him seventy times seven",
+    "Matthew 18:22."
+   ],
+   [
+    "Tell it unto the church",
+    "Matthew 18:17."
+   ],
+   [
+    "Let him be unto thee as an heathen man",
+    "Matthew 18:17."
+   ]
+  ],
+  "sup": [
+   "Luke 17:3"
+  ],
+  "quo": [
+   "If thy brother trespass against thee, rebuke him; and if he repent, forgive him"
+  ],
+  "notice": "The condition 'if he repent' is in this verse.",
+  "beyond": "Yes: how it relates to Matthew 18.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M63",
+  "v": 4,
+  "q": 7,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Luke 18:21",
+  "stem": "In Luke 18:21, what does the ruler say just before Jesus tells him to sell all?",
+  "ok": "All these have I kept from my youth up",
+  "bad": [
+   [
+    "What shall I do to inherit eternal life?",
+    "That is verse 18."
+   ],
+   [
+    "Lord, I believe; help thou mine unbelief",
+    "Mark 9:24."
+   ],
+   [
+    "All that thou hast said, I will do",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Luke 18:21"
+  ],
+  "quo": [
+   "All these have I kept from my youth up"
+  ],
+  "notice": "The ruler answers about the commandments.",
+  "beyond": "Yes: why Jesus answers as he does.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M64",
+  "v": 4,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 20:16",
+  "stem": "What does Matthew 20:16 say, as the close of the parable of the labourers?",
+  "ok": "So the last shall be first, and the first last: for many be called, but few chosen",
+  "bad": [
+   [
+    "Many shall come from the east and west",
+    "Matthew 8:11."
+   ],
+   [
+    "He that is least among you all, the same shall be great",
+    "Luke 9:48."
+   ],
+   [
+    "Many that are first shall be last; and the last shall be first",
+    "Matthew 19:30 has this wording."
+   ]
+  ],
+  "sup": [
+   "Matt 20:16"
+  ],
+  "quo": [
+   "So the last shall be first, and the first last: for many be called, but few chosen"
+  ],
+  "notice": "Matthew 19:30 and 20:16 differ in wording.",
+  "beyond": "Yes: how they relate.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M66",
+  "v": 4,
+  "q": 9,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Matthew 11:20\u201324",
+  "stem": "Just before Matthew 11:28, what does Jesus upbraid the cities for in 11:20?",
+  "ok": "Because they repented not",
+  "bad": [
+   [
+    "Because they received him not",
+    "Luke 9:53 says this of a Samaritan village."
+   ],
+   [
+    "Because they crucified him",
+    "Not stated."
+   ],
+   [
+    "Because they asked a sign",
+    "Matthew 12:39 speaks of seeking a sign."
+   ]
+  ],
+  "sup": [
+   "Matt 11:20"
+  ],
+  "quo": [
+   "because they repented not"
+  ],
+  "notice": "The cities are named in verse 21.",
+  "beyond": "Yes: how the invitation follows.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M67",
+  "v": 4,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Matthew 19:28",
+  "stem": "In Matthew 19:28, what does Jesus say the apostles shall do 'in the regeneration'?",
+  "ok": "Sit upon twelve thrones, judging the twelve tribes of Israel",
+  "bad": [
+   [
+    "Sit upon the throne of David, reigning over the nations",
+    "Not the wording."
+   ],
+   [
+    "Sit upon twelve thrones, judging the angels",
+    "1 Corinthians 6:3 speaks of judging angels."
+   ],
+   [
+    "Sit upon twelve thrones, judging the world",
+    "1 Corinthians 6:2 speaks of judging the world."
+   ]
+  ],
+  "sup": [
+   "Matt 19:28"
+  ],
+  "quo": [
+   "ye also shall sit upon twelve thrones, judging the twelve tribes of Israel"
+  ],
+  "notice": "The verse names the tribes.",
+  "beyond": "Yes: how it relates to 1 Corinthians 6.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M69",
+  "v": 5,
+  "q": 1,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Thessalonians 5:18",
+  "stem": "What does 1 Thessalonians 5:18 say is the will of God in Christ Jesus concerning you?",
+  "ok": "In every thing give thanks",
+  "bad": [
+   [
+    "Rejoice evermore",
+    "Verse 16."
+   ],
+   [
+    "Pray without ceasing",
+    "Verse 17."
+   ],
+   [
+    "Quench not the Spirit",
+    "Verse 19."
+   ]
+  ],
+  "sup": [
+   "1Thess 5:16\u201319"
+  ],
+  "quo": [
+   "In every thing give thanks: for this is the will of God in Christ Jesus concerning you"
+  ],
+  "notice": "The commands in verses 16\u201319 are consecutive.",
+  "beyond": "Yes: how these relate to personal choices.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M70",
+  "v": 5,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "2 Timothy 3:12",
+  "stem": "What does 2 Timothy 3:12 say about all that will live godly in Christ Jesus?",
+  "ok": "They shall suffer persecution",
+  "bad": [
+   [
+    "They shall want no good thing",
+    "Psalm 34:10."
+   ],
+   [
+    "They shall be hated of all men",
+    "Matthew 10:22."
+   ],
+   [
+    "They shall prosper in all they do",
+    "Psalm 1:3."
+   ]
+  ],
+  "sup": [
+   "2Tim 3:12"
+  ],
+  "quo": [
+   "all that will live godly in Christ Jesus shall suffer persecution"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: why God allows suffering.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M71",
+  "v": 5,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Philippians 1:29",
+  "stem": "What does Philippians 1:29 say is given in the behalf of Christ?",
+  "ok": "Not only to believe on him, but also to suffer for his sake",
+  "bad": [
+   [
+    "Not only to believe on him, but also to be baptized in his name",
+    "Not the wording."
+   ],
+   [
+    "Not only to believe on him, but also to reign with him",
+    "2 Timothy 2:12."
+   ],
+   [
+    "Not only to believe on him, but also to be like him",
+    "1 John 3:2."
+   ]
+  ],
+  "sup": [
+   "Phil 1:29"
+  ],
+  "quo": [
+   "it is given in the behalf of Christ, not only to believe on him, but also to suffer for his sake"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: why suffering comes.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M73",
+  "v": 5,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "2 Timothy 3:15",
+  "stem": "What does 2 Timothy 3:15 say the holy scriptures are able to do?",
+  "ok": "Make thee wise unto salvation through faith which is in Christ Jesus",
+  "bad": [
+   [
+    "Make thee perfect, throughly furnished unto all good works",
+    "Verse 17 says this of the man of God."
+   ],
+   [
+    "Make thee free from the law of sin and death",
+    "Romans 8:2."
+   ],
+   [
+    "Make thee able ministers of the new testament",
+    "2 Corinthians 3:6."
+   ]
+  ],
+  "sup": [
+   "2Tim 3:15"
+  ],
+  "quo": [
+   "the holy scriptures, which are able to make thee wise unto salvation through faith which is in Christ Jesus"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: how to deal with doubt.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M75",
+  "v": 5,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Galatians 5:16",
+  "stem": "What does Galatians 5:16 say about walking in the Spirit?",
+  "ok": "Walk in the Spirit, and ye shall not fulfil the lust of the flesh",
+  "bad": [
+   [
+    "Walk in the Spirit, and ye shall not be under the law",
+    "Verse 18 says if ye be led of the Spirit ye are not under the law."
+   ],
+   [
+    "Walk in the Spirit, and ye shall have no tribulation",
+    "Not stated."
+   ],
+   [
+    "Walk in the Spirit, and sin shall have no dominion",
+    "Romans 6:14."
+   ]
+  ],
+  "sup": [
+   "Gal 5:16"
+  ],
+  "quo": [
+   "Walk in the Spirit, and ye shall not fulfil the lust of the flesh"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: how temptation is dealt with.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M76",
+  "v": 5,
+  "q": 5,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "2 Corinthians 12:9",
+  "stem": "What does the Lord say to Paul in 2 Corinthians 12:9?",
+  "ok": "My grace is sufficient for thee: for my strength is made perfect in weakness",
+  "bad": [
+   [
+    "Ask, and it shall be given you; seek, and ye shall find",
+    "Matthew 7:7."
+   ],
+   [
+    "I will never leave thee, nor forsake thee",
+    "Hebrews 13:5."
+   ],
+   [
+    "Fear not: for I am with thee",
+    "Isaiah 41:10."
+   ]
+  ],
+  "sup": [
+   "2Cor 12:9"
+  ],
+  "quo": [
+   "My grace is sufficient for thee: for my strength is made perfect in weakness"
+  ],
+  "notice": "The Lord's answer follows Paul's three requests.",
+  "beyond": "Yes: what unanswered prayer means.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M78",
+  "v": 5,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Colossians 3:16",
+  "stem": "What does Colossians 3:16 say should dwell in you richly in all wisdom?",
+  "ok": "The word of Christ",
+  "bad": [
+   [
+    "The Spirit of Christ",
+    "Romans 8:9."
+   ],
+   [
+    "The peace of God",
+    "Philippians 4:7."
+   ],
+   [
+    "The love of God",
+    "Not the wording."
+   ]
+  ],
+  "sup": [
+   "Col 3:16"
+  ],
+  "quo": [
+   "Let the word of Christ dwell in you richly in all wisdom"
+  ],
+  "notice": "The verse adds teaching and admonishing in psalms and hymns.",
+  "beyond": "Yes: how to deal with dryness.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M79",
+  "v": 5,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Galatians 6:9",
+  "stem": "What does Galatians 6:9 say about well doing?",
+  "ok": "Let us not be weary in well doing: for in due season we shall reap, if we faint not",
+  "bad": [
+   [
+    "Let us not be weary in well doing: for the harvest is plenteous",
+    "Matthew 9:37."
+   ],
+   [
+    "Let us not be weary in well doing: for the time is short",
+    "1 Corinthians 7:29."
+   ],
+   [
+    "Let us not be weary in well doing: for we shall rest",
+    "Not the wording."
+   ]
+  ],
+  "sup": [
+   "Gal 6:9"
+  ],
+  "quo": [
+   "let us not be weary in well doing: for in due season we shall reap, if we faint not"
+  ],
+  "notice": "The verse carries the condition 'if we faint not'.",
+  "beyond": "Yes: how to persevere.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M80",
+  "v": 5,
+  "q": 7,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Colossians 2:14",
+  "stem": "What does Colossians 2:14 say was blotted out and nailed to the cross?",
+  "ok": "The handwriting of ordinances that was against us",
+  "bad": [
+   [
+    "The record of our sins which are many",
+    "Not the wording."
+   ],
+   [
+    "The vail of the temple",
+    "Matthew 27:51 speaks of the vail rent."
+   ],
+   [
+    "The law of commandments",
+    "Ephesians 2:15 speaks of the law of commandments."
+   ]
+  ],
+  "sup": [
+   "Col 2:14"
+  ],
+  "quo": [
+   "Blotting out the handwriting of ordinances that was against us, which was contrary to us, and took it out of the way, nailing it to his cross"
+  ],
+  "notice": "The verse follows 'having forgiven you all trespasses'.",
+  "beyond": "Yes: what it means for guilt.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M81",
+  "v": 5,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Romans 8:15",
+  "stem": "What does Romans 8:15 say believers have not received?",
+  "ok": "The spirit of bondage again to fear",
+  "bad": [
+   [
+    "The spirit of slumber, eyes that they should not see",
+    "Romans 11:8."
+   ],
+   [
+    "The spirit of the world, but the spirit which is of God",
+    "1 Corinthians 2:12."
+   ],
+   [
+    "The spirit of error",
+    "1 John 4:6."
+   ]
+  ],
+  "sup": [
+   "Rom 8:15"
+  ],
+  "quo": [
+   "ye have not received the spirit of bondage again to fear; but ye have received the Spirit of adoption"
+  ],
+  "notice": "The verse says both halves.",
+  "beyond": "Yes: how fear is addressed.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M82",
+  "v": 5,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Philippians 4:7",
+  "stem": "What does Philippians 4:7 say the peace of God shall do?",
+  "ok": "Keep your hearts and minds through Christ Jesus",
+  "bad": [
+   [
+    "Rule in your hearts, to the which ye are called",
+    "Colossians 3:15."
+   ],
+   [
+    "Be multiplied unto you",
+    "1 Peter 1:2."
+   ],
+   [
+    "Guard the flock committed to you",
+    "Not the wording."
+   ]
+  ],
+  "sup": [
+   "Phil 4:7"
+  ],
+  "quo": [
+   "the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: how fear is dealt with.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M83",
+  "v": 5,
+  "q": 9,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "2 Samuel 12:23",
+  "stem": "What does David say in 2 Samuel 12:23 about going to the child and the child returning?",
+  "ok": "I shall go to him, but he shall not return to me",
+  "bad": [
+   [
+    "He shall return to me, and I shall go to him",
+    "The verse says he shall not return."
+   ],
+   [
+    "I shall not go to him, and he shall not return",
+    "The verse says I shall go to him."
+   ],
+   [
+    "He shall go to the LORD, and I shall remain",
+    "Not the wording."
+   ]
+  ],
+  "sup": [
+   "2Sam 12:23"
+  ],
+  "quo": [
+   "I shall go to him, but he shall not return to me"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: what it means for infants.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M84",
+  "v": 5,
+  "q": 9,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "2 Samuel 12:22",
+  "stem": "What does David say in 2 Samuel 12:22 he reasoned before the child died?",
+  "ok": "Who can tell whether God will be gracious to me, that the child may live?",
+  "bad": [
+   [
+    "Surely the LORD will heal the child",
+    "Not stated."
+   ],
+   [
+    "The LORD hath taken away my sin",
+    "12:13 says the LORD put away his sin."
+   ],
+   [
+    "It is the LORD: let him do what seemeth him good",
+    "1 Samuel 3:18 is Eli's wording."
+   ]
+  ],
+  "sup": [
+   "2Sam 12:22"
+  ],
+  "quo": [
+   "Who can tell whether GOD will be gracious to me, that the child may live"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: what David means in verse 23.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M85",
+  "v": 5,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Corinthians 8:7",
+  "stem": "What does 1 Corinthians 8:7 say about some who eat things offered to an idol?",
+  "ok": "Their conscience being weak is defiled",
+  "bad": [
+   [
+    "Their conscience being seared is hardened",
+    "1 Timothy 4:2 speaks of a seared conscience."
+   ],
+   [
+    "Their conscience being good is clear",
+    "Not the wording."
+   ],
+   [
+    "Their conscience being evil is purged",
+    "Hebrews 10:22 speaks of an evil conscience."
+   ]
+  ],
+  "sup": [
+   "1Cor 8:7"
+  ],
+  "quo": [
+   "their conscience being weak is defiled"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: what the conscience is.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M86",
+  "v": 6,
+  "q": 1,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Psalm 22:1",
+  "stem": "Which words open Psalm 22?",
+  "ok": "My God, my God, why hast thou forsaken me?",
+  "bad": [
+   [
+    "The LORD is my shepherd; I shall not want",
+    "Psalm 23:1."
+   ],
+   [
+    "Hear my prayer, O LORD, and let my cry come unto thee",
+    "Psalm 102:1."
+   ],
+   [
+    "Out of the depths have I cried unto thee, O LORD",
+    "Psalm 130:1."
+   ]
+  ],
+  "sup": [
+   "Ps 22:1"
+  ],
+  "quo": [
+   "My God, my God, why hast thou forsaken me"
+  ],
+  "notice": "The verse is quoted in Matthew 27:46.",
+  "beyond": "Yes: what the cry means.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M88",
+  "v": 6,
+  "q": 3,
+  "cat": "context",
+  "ev": "stated",
+  "scope": "Matthew 4:6\u20137",
+  "stem": "In Matthew 4:7, how does Jesus answer Satan's quotation of Psalm 91?",
+  "ok": "It is written again, Thou shalt not tempt the Lord thy God",
+  "bad": [
+   [
+    "It is written, Man shall not live by bread alone",
+    "That is Matthew 4:4."
+   ],
+   [
+    "Get thee behind me, Satan: thou art an offence unto me",
+    "That is Matthew 16:23."
+   ],
+   [
+    "Thou shalt worship the Lord thy God, and him only shalt thou serve",
+    "That is Matthew 4:10."
+   ]
+  ],
+  "sup": [
+   "Matt 4:6\u20137"
+  ],
+  "quo": [
+   "It is written again, Thou shalt not tempt the Lord thy God"
+  ],
+  "notice": "The answer is Jesus' own quotation.",
+  "beyond": "Yes: how Satan used the psalm.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M89",
+  "v": 6,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Psalm 91:11",
+  "stem": "In Psalm 91:11, what does the promise say about the angels 'in all thy ways'?",
+  "ok": "He shall give his angels charge over thee, to keep thee in all thy ways",
+  "bad": [
+   [
+    "He shall send his angel before thee, to bring thee into the place",
+    "Exodus 23:20."
+   ],
+   [
+    "He shall give his angels charge concerning thee, and in their hands they shall bear thee up",
+    "Matthew 4:6 quoting."
+   ],
+   [
+    "He shall encamp his angels round about thee",
+    "Psalm 34:7 has the angel encamping."
+   ]
+  ],
+  "sup": [
+   "Ps 91:11"
+  ],
+  "quo": [
+   "he shall give his angels charge over thee, to keep thee in all thy ways"
+  ],
+  "notice": "Matthew 4:6 does not include the words 'in all thy ways'.",
+  "beyond": "Yes: why the quotation was misleading.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M90",
+  "v": 6,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Hebrews 2:8",
+  "stem": "What does Hebrews 2:8 say 'we see not yet'?",
+  "ok": "All things put under him",
+  "bad": [
+   [
+    "All things made new",
+    "Revelation 21:5."
+   ],
+   [
+    "All enemies made his footstool",
+    "Hebrews 10:13 has enemies made his footstool."
+   ],
+   [
+    "All the kingdoms of the world",
+    "Revelation 11:15."
+   ]
+  ],
+  "sup": [
+   "Heb 2:8"
+  ],
+  "quo": [
+   "But now we see not yet all things put under him"
+  ],
+  "notice": "The verse follows the quotation of Psalm 8.",
+  "beyond": "Yes: how Psalm 8 is used.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M95",
+  "v": 6,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Psalm 4:4",
+  "stem": "Which of these is the wording of Psalm 4:4 in the KJV?",
+  "ok": "Stand in awe, and sin not: commune with your own heart upon your bed, and be still",
+  "bad": [
+   [
+    "Be ye angry, and sin not: let not the sun go down upon your wrath",
+    "That is Ephesians 4:26."
+   ],
+   [
+    "Let every man be swift to hear, slow to speak, slow to wrath",
+    "That is James 1:19."
+   ],
+   [
+    "Cease from anger, and forsake wrath: fret not thyself in any wise to do evil",
+    "That is Psalm 37:8."
+   ]
+  ],
+  "sup": [
+   "Ps 4:4"
+  ],
+  "quo": [
+   "Stand in awe, and sin not: commune with your own heart upon your bed, and be still"
+  ],
+  "notice": "The KJV reads differently from Ephesians 4:26.",
+  "beyond": "Yes: how Paul uses the psalm.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M97",
+  "v": 6,
+  "q": 7,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Ephesians 4:8",
+  "stem": "In Ephesians 4:8, what does Paul say he did when he ascended up on high?",
+  "ok": "Led captivity captive, and gave gifts unto men",
+  "bad": [
+   [
+    "Received gifts for men",
+    "Psalm 68:18."
+   ],
+   [
+    "Sat down on the right hand of the Majesty",
+    "Hebrews 1:3."
+   ],
+   [
+    "Spoiled principalities and powers",
+    "Colossians 2:15."
+   ]
+  ],
+  "sup": [
+   "Eph 4:8"
+  ],
+  "quo": [
+   "he led captivity captive, and gave gifts unto men"
+  ],
+  "notice": "The verse introduces the quotation with 'wherefore he saith'.",
+  "beyond": "Yes: why Ephesians words it differently.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M98",
+  "v": 6,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Psalm 90:4",
+  "stem": "In Psalm 90:4, to what are a thousand years in the LORD's sight compared?",
+  "ok": "Yesterday when it is past, and as a watch in the night",
+  "bad": [
+   [
+    "A day of rain, and a night of sleep",
+    "Not the wording."
+   ],
+   [
+    "A morning cloud, and an early dew",
+    "Hosea 6:4."
+   ],
+   [
+    "A tale that is told",
+    "Psalm 90:9 has a tale that is told."
+   ]
+  ],
+  "sup": [
+   "Ps 90:4"
+  ],
+  "quo": [
+   "a thousand years in thy sight are but as yesterday when it is past, and as a watch in the night"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: how Peter uses it.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M101",
+  "v": 6,
+  "q": 9,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Psalm 95:11",
+  "stem": "What does God say in Psalm 95:11 about those whose hearts hardened?",
+  "ok": "They should not enter into my rest",
+  "bad": [
+   [
+    "They should not see the land which I sware",
+    "Numbers 14:23."
+   ],
+   [
+    "They should die in the wilderness",
+    "Numbers 14:35."
+   ],
+   [
+    "They should be scattered among the nations",
+    "Not the wording."
+   ]
+  ],
+  "sup": [
+   "Ps 95:11"
+  ],
+  "quo": [
+   "Unto whom I sware in my wrath that they should not enter into my rest"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: what the rest is.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M102",
+  "v": 6,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Hebrews 1:5",
+  "stem": "In Hebrews 1:5, which two sayings does the writer use to ask 'unto which of the angels said he'?",
+  "ok": "Thou art my Son, this day have I begotten thee; and I will be to him a Father",
+  "bad": [
+   [
+    "Sit on my right hand; and I will make thine enemies thy footstool",
+    "Hebrews 1:13."
+   ],
+   [
+    "Thy throne, O God, is for ever; and the sceptre of righteousness",
+    "Hebrews 1:8."
+   ],
+   [
+    "Let all the angels of God worship him; and he maketh his angels spirits",
+    "Hebrews 1:6\u20137."
+   ]
+  ],
+  "sup": [
+   "Heb 1:5"
+  ],
+  "quo": [
+   "Thou art my Son, this day have I begotten thee? And again, I will be to him a Father, and he shall be to me a Son"
+  ],
+  "notice": "The verse quotes Psalm 2:7 and 2 Samuel 7:14.",
+  "beyond": "Yes: what 'begotten' means.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M103",
+  "v": 6,
+  "q": 10,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Psalm 2:7",
+  "stem": "In Psalm 2:7, who says 'Thou art my Son; this day have I begotten thee'?",
+  "ok": "The LORD",
+  "bad": [
+   [
+    "The kings of the earth",
+    "Psalm 2:2 has them setting themselves against the LORD; they are not the one who speaks in verse 7."
+   ],
+   [
+    "The psalmist",
+    "The psalmist reports what the LORD hath said unto him; the words are the LORD's."
+   ],
+   [
+    "The heathen",
+    "Psalm 2:1 has them raging; they are not the one who speaks in verse 7."
+   ]
+  ],
+  "sup": [
+   "Ps 2:7"
+  ],
+  "quo": [
+   "The LORD hath said unto me, Thou art my Son; this day have I begotten thee"
+  ],
+  "notice": "The speaker is stated in the verse.",
+  "beyond": "Yes: what 'this day' means.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M106",
+  "v": 7,
+  "q": 1,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Samuel 28:6",
+  "stem": "According to 1 Samuel 28:6, by which three ways did the LORD not answer Saul?",
+  "ok": "Neither by dreams, nor by Urim, nor by prophets",
+  "bad": [
+   [
+    "Neither by angels, nor by Urim, nor by priests",
+    "Not the list."
+   ],
+   [
+    "Neither by dreams, nor by visions, nor by the ark",
+    "Not the list."
+   ],
+   [
+    "Neither by lots, nor by Urim, nor by singers",
+    "Not the list."
+   ]
+  ],
+  "sup": [
+   "1Sam 28:6"
+  ],
+  "quo": [
+   "the LORD answered him not, neither by dreams, nor by Urim, nor by prophets"
+  ],
+  "notice": "The list is in the verse.",
+  "beyond": "Yes: why Saul went to Endor.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M110",
+  "v": 7,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Samuel 16:13\u201314",
+  "stem": "According to 1 Samuel 16:13\u201314, what followed David's anointing, and what departed from Saul?",
+  "ok": "The Spirit of the LORD came upon David; the Spirit of the LORD departed from Saul",
+  "bad": [
+   [
+    "The Spirit of the LORD came upon Saul; it departed from David",
+    "Reversed."
+   ],
+   [
+    "The Spirit of God departed from Samuel; it came upon Jesse",
+    "Not stated."
+   ],
+   [
+    "The Spirit of the LORD came upon David and Saul",
+    "Only David is said to receive it here."
+   ]
+  ],
+  "sup": [
+   "1Sam 16:13\u201314"
+  ],
+  "quo": [
+   "the Spirit of the LORD came upon David from that day forward",
+   "the Spirit of the LORD departed from Saul"
+  ],
+  "notice": "The two verses stand in sequence.",
+  "beyond": "Yes: what the evil spirit was.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M111",
+  "v": 7,
+  "q": 3,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "1 Samuel 18:10",
+  "stem": "In 1 Samuel 18:10, what does the narrator say came upon Saul 'on the morrow'?",
+  "ok": "The evil spirit from God",
+  "bad": [
+   [
+    "The Spirit of the LORD",
+    "Not stated."
+   ],
+   [
+    "A lying spirit",
+    "1 Kings 22:22."
+   ],
+   [
+    "A spirit of heaviness",
+    "Isaiah 61:3."
+   ]
+  ],
+  "sup": [
+   "1Sam 18:10"
+  ],
+  "quo": [
+   "the evil spirit from God came upon Saul"
+  ],
+  "notice": "The verse names the source.",
+  "beyond": "Yes: what 'from God' means.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M118",
+  "v": 7,
+  "q": 7,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Psalm 137:8",
+  "stem": "Whom does Psalm 137:8 call 'O daughter of Babylon' and say shall be destroyed?",
+  "ok": "The daughter of Babylon",
+  "bad": [
+   [
+    "The daughter of Zion",
+    "Zion is named in verse 1 and 3."
+   ],
+   [
+    "The daughter of Edom",
+    "Edom is named in verse 7."
+   ],
+   [
+    "The daughter of Jerusalem",
+    "Not named in verse 8."
+   ]
+  ],
+  "sup": [
+   "Ps 137:8"
+  ],
+  "quo": [
+   "O daughter of Babylon, who art to be destroyed"
+  ],
+  "notice": "The verse addresses Babylon.",
+  "beyond": "Yes: verse 9.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M121",
+  "v": 7,
+  "q": 8,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Ecclesiastes 9:5",
+  "stem": "According to Ecclesiastes 9:5, what do the living know?",
+  "ok": "That they shall die",
+  "bad": [
+   [
+    "That the spirit of man goeth upward",
+    "3:21 asks who knoweth this."
+   ],
+   [
+    "That God shall judge the righteous and the wicked",
+    "3:17 says this."
+   ],
+   [
+    "That there is nothing better than to rejoice",
+    "3:22 says this."
+   ]
+  ],
+  "sup": [
+   "Eccl 3:17",
+   "Eccl 3:21",
+   "Eccl 3:22",
+   "Eccl 9:5"
+  ],
+  "quo": [
+   "the living know that they shall die"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: what the dead experience.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M124",
+  "v": 7,
+  "q": 9,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Ecclesiastes 12:13",
+  "stem": "What does Ecclesiastes 12:13 give as 'the whole duty of man'?",
+  "ok": "Fear God, and keep his commandments",
+  "bad": [
+   [
+    "Remember thy Creator in the days of thy youth",
+    "Verse 1."
+   ],
+   [
+    "Love the LORD thy God with all thine heart",
+    "Deuteronomy 6:5."
+   ],
+   [
+    "Do justly, and love mercy",
+    "Micah 6:8."
+   ]
+  ],
+  "sup": [
+   "Eccl 12:13"
+  ],
+  "quo": [
+   "Fear God, and keep his commandments: for this is the whole duty of man"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: how it ends the book.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M125",
+  "v": 7,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Proverbs 26:4",
+  "stem": "How does Proverbs 26:4 word the command about answering a fool?",
+  "ok": "Answer not a fool according to his folly, lest thou also be like unto him",
+  "bad": [
+   [
+    "Answer a fool according to his folly, lest he be wise in his own conceit",
+    "Verse 5."
+   ],
+   [
+    "Answer not a fool, lest he be wise in his own conceit",
+    "Not the wording."
+   ],
+   [
+    "Speak not in the ears of a fool",
+    "Proverbs 23:9."
+   ]
+  ],
+  "sup": [
+   "Prov 26:4"
+  ],
+  "quo": [
+   "Answer not a fool according to his folly, lest thou also be like unto him"
+  ],
+  "notice": "Verses 4 and 5 give opposite commands with different reasons.",
+  "beyond": "Yes: how they are read.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M126",
+  "v": 7,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Proverbs 26:5",
+  "stem": "How does Proverbs 26:5 word the command about answering a fool?",
+  "ok": "Answer a fool according to his folly, lest he be wise in his own conceit",
+  "bad": [
+   [
+    "Answer not a fool according to his folly, lest thou also be like unto him",
+    "Verse 4."
+   ],
+   [
+    "Answer a fool, that he may be corrected",
+    "Not the wording."
+   ],
+   [
+    "Answer a fool according to his wisdom, lest he be wise in his own conceit",
+    "Not the wording; the verse says 'folly'."
+   ]
+  ],
+  "sup": [
+   "Prov 26:5"
+  ],
+  "quo": [
+   "Answer a fool according to his folly, lest he be wise in his own conceit"
+  ],
+  "notice": "The verse follows verse 4 directly.",
+  "beyond": "Yes: why they stand together.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M130",
+  "v": 8,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Genesis 9:18",
+  "stem": "In Genesis 9:18, who is described as 'the father of Canaan'?",
+  "ok": "Ham",
+  "bad": [
+   [
+    "Shem",
+    "Shem is named separately."
+   ],
+   [
+    "Japheth",
+    "Japheth is named separately."
+   ],
+   [
+    "Noah",
+    "Noah is the father of the three sons."
+   ]
+  ],
+  "sup": [
+   "Gen 9:18"
+  ],
+  "quo": [
+   "Ham is the father of Canaan"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: why Canaan is cursed.",
+  "dispute": false,
+  "risk": "high"
+ },
+ {
+  "id": "M131",
+  "v": 8,
+  "q": 2,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Genesis 9:26\u201327",
+  "stem": "In Genesis 9:26\u201327, what does Noah say of Canaan after the blessing of Shem and the enlarging of Japheth?",
+  "ok": "Canaan shall be his servant",
+  "bad": [
+   [
+    "Canaan shall be a lord over his brethren",
+    "Not stated; it is the opposite."
+   ],
+   [
+    "Canaan shall dwell in the tents of Shem only",
+    "Verse 27 says Japheth dwells in the tents of Shem."
+   ],
+   [
+    "Canaan shall be destroyed",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Gen 9:26\u201327"
+  ],
+  "quo": [
+   "Canaan shall be his servant"
+  ],
+  "notice": "The refrain is repeated.",
+  "beyond": "Yes: why Canaan.",
+  "dispute": false,
+  "risk": "high"
+ },
+ {
+  "id": "M133",
+  "v": 8,
+  "q": 3,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Genesis 31:11\u201312",
+  "stem": "In Genesis 31:11\u201312, who speaks to Jacob in a dream, and what does he say Jacob should lift up?",
+  "ok": "The angel of God; Jacob's eyes",
+  "bad": [
+   [
+    "Laban; Jacob's flock",
+    "Not the speaker."
+   ],
+   [
+    "Rachel; Jacob's staff",
+    "Not the speaker."
+   ],
+   [
+    "The LORD; Jacob's rods",
+    "The speaker is the angel of God in 31:11."
+   ]
+  ],
+  "sup": [
+   "Gen 31:11\u201312"
+  ],
+  "quo": [
+   "the angel of God spake unto me in a dream",
+   "Lift up now thine eyes"
+  ],
+  "notice": "The speaker is named in verse 11.",
+  "beyond": "Yes: who caused the flocks.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M135",
+  "v": 8,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Genesis 32:30",
+  "stem": "What does Jacob call the place in Genesis 32:30, and why?",
+  "ok": "Peniel: for I have seen God face to face, and my life is preserved",
+  "bad": [
+   [
+    "Mahanaim: This is God's host",
+    "That is Genesis 32:2."
+   ],
+   [
+    "Galeed: This heap is a witness between me and thee this day",
+    "That is Genesis 31:48."
+   ],
+   [
+    "Elbethel: because there God appeared unto him",
+    "That is Genesis 35:7."
+   ]
+  ],
+  "sup": [
+   "Gen 32:30"
+  ],
+  "quo": [
+   "Peniel: for I have seen God face to face, and my life is preserved"
+  ],
+  "notice": "The verse gives the name and reason.",
+  "beyond": "Yes: who Jacob saw.",
+  "dispute": true,
+  "risk": "medium"
+ },
+ {
+  "id": "M137",
+  "v": 8,
+  "q": 5,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Exodus 4:24\u201326",
+  "stem": "Which of these does Exodus 4:24\u201326 not state?",
+  "ok": "The reason the LORD sought to kill him",
+  "bad": [
+   [
+    "That Zipporah circumcised her son",
+    "Stated in 4:25."
+   ],
+   [
+    "That the LORD let him go",
+    "Stated in 4:26."
+   ],
+   [
+    "That Zipporah said 'a bloody husband art thou'",
+    "Stated in 4:25 and 4:26."
+   ]
+  ],
+  "sup": [
+   "Exod 4:24\u201326"
+  ],
+  "quo": [
+   "the LORD met him, and sought to kill him",
+   "a bloody husband thou art"
+  ],
+  "notice": "The passage gives the event and the result; no reason is stated within it.",
+  "beyond": "Yes: why.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M139",
+  "v": 8,
+  "q": 6,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Deuteronomy 14:21",
+  "stem": "What does Deuteronomy 14:21 say about the kid in the same verse as eating that which dieth of itself?",
+  "ok": "Thou shalt not seethe a kid in his mother's milk",
+  "bad": [
+   [
+    "Thou shalt not eat a kid until the eighth day",
+    "Leviticus 22:27 has the eighth day."
+   ],
+   [
+    "Thou shalt not offer a kid for a trespass offering",
+    "Not the wording."
+   ],
+   [
+    "Thou shalt not take the dam with the young",
+    "Deuteronomy 22:6."
+   ]
+  ],
+  "sup": [
+   "Deut 14:21"
+  ],
+  "quo": [
+   "Thou shalt not seethe a kid in his mother's milk"
+  ],
+  "notice": "The command appears here in a chapter on clean and unclean food.",
+  "beyond": "Yes: how the three places relate.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M140",
+  "v": 8,
+  "q": 7,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Exodus 33:11",
+  "stem": "What does Exodus 33:11 say the LORD spake unto Moses?",
+  "ok": "Face to face, as a man speaketh unto his friend",
+  "bad": [
+   [
+    "Mouth to mouth, even apparently, and not in dark speeches",
+    "Numbers 12:8."
+   ],
+   [
+    "In a voice out of the midst of the fire",
+    "Deuteronomy 4:12."
+   ],
+   [
+    "In a cloud upon the mount",
+    "Not the wording."
+   ]
+  ],
+  "sup": [
+   "Exod 33:11"
+  ],
+  "quo": [
+   "the LORD spake unto Moses face to face, as a man speaketh unto his friend"
+  ],
+  "notice": "The verse is followed by the request in verse 18.",
+  "beyond": "Yes: how it relates to 33:20.",
+  "dispute": false,
+  "risk": "medium"
+ },
+ {
+  "id": "M147",
+  "v": 8,
+  "q": 10,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Numbers 22:28",
+  "stem": "In Numbers 22:28, who asks 'What have I done unto thee, that thou hast smitten me these three times?'",
+  "ok": "The ass, to Balaam",
+  "bad": [
+   [
+    "Balaam, to the ass",
+    "Balaam answers in verse 29."
+   ],
+   [
+    "The angel, to Balaam",
+    "The angel speaks in verse 32."
+   ],
+   [
+    "Balak, to Balaam",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Num 22:28"
+  ],
+  "quo": [
+   "the LORD opened the mouth of the ass, and she said unto Balaam, What have I done unto thee, that thou hast smitten me these three times"
+  ],
+  "notice": "The speaker and addressee are in the verse.",
+  "beyond": "Yes: how the ass spoke.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M148",
+  "v": 8,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "2 Peter 2:16",
+  "stem": "In 2 Peter 2:16, what does Peter say 'forbad the madness of the prophet'?",
+  "ok": "The dumb ass speaking with man's voice",
+  "bad": [
+   [
+    "The angel of the LORD with a drawn sword",
+    "Numbers 22:31."
+   ],
+   [
+    "The word of the LORD to Balaam",
+    "Numbers 22:12."
+   ],
+   [
+    "The princes of Moab",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "2Pet 2:16"
+  ],
+  "quo": [
+   "the dumb ass speaking with man's voice forbad the madness of the prophet"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: how Peter uses the account.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M166",
+  "v": 9,
+  "q": 9,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Ezekiel 1:10",
+  "stem": "In Ezekiel 1:10, which four faces does the prophet say each living creature had?",
+  "ok": "A man, a lion, an ox, and an eagle",
+  "bad": [
+   [
+    "A man, a lion, a calf, and an eagle",
+    "Revelation 4:7 has a calf; Ezekiel 1:10 has an ox."
+   ],
+   [
+    "A man, a lion, a bear, and a leopard",
+    "Daniel 7 has these beasts."
+   ],
+   [
+    "A man, an ox, a serpent, and a dove",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Ezek 1:10"
+  ],
+  "quo": [
+   "they four had the face of a man, and the face of a lion, on the right side: and they four had the face of an ox on the left side; they four also had the face of an eagle"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: how the faces are read.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M168",
+  "v": 9,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Ezekiel 4:5",
+  "stem": "In Ezekiel 4:5, how many days does the LORD say Ezekiel shall lay on the house of Israel's iniquity?",
+  "ok": "Three hundred and ninety days",
+  "bad": [
+   [
+    "Forty days",
+    "Verse 6."
+   ],
+   [
+    "Four hundred and thirty days",
+    "Not stated."
+   ],
+   [
+    "Seven days",
+    "Ezekiel 3:15 speaks of seven days."
+   ]
+  ],
+  "sup": [
+   "Ezek 4:5"
+  ],
+  "quo": [
+   "three hundred and ninety days, so shalt thou bear the iniquity of the house of Israel"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: the sign-act.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M175",
+  "v": 10,
+  "q": 3,
+  "cat": "speaker",
+  "ev": "stated",
+  "scope": "Luke 22:38",
+  "stem": "In Luke 22:38, who says 'Lord, behold, here are two swords', and what does Jesus answer?",
+  "ok": "The disciples; he answers 'It is enough'",
+  "bad": [
+   [
+    "Peter alone; he answers 'Put up again thy sword'",
+    "Matthew 26:52."
+   ],
+   [
+    "The disciples; he answers 'Get thee behind me'",
+    "Not stated."
+   ],
+   [
+    "Judas; he answers 'That thou doest, do quickly'",
+    "John 13:27."
+   ]
+  ],
+  "sup": [
+   "Luke 22:38"
+  ],
+  "quo": [
+   "And they said, Lord, behold, here are two swords. And he said unto them, It is enough"
+  ],
+  "notice": "The speakers and answer are in the verse.",
+  "beyond": "Yes: why 'it is enough'.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M176",
+  "v": 10,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "John 6:53",
+  "stem": "What does Jesus say in John 6:53 about those who eat not the flesh of the Son of man?",
+  "ok": "Ye have no life in you",
+  "bad": [
+   [
+    "Ye have no part in me",
+    "John 13:8."
+   ],
+   [
+    "Ye shall in no wise enter the kingdom",
+    "Matthew 18:3."
+   ],
+   [
+    "Ye shall be cast out into outer darkness",
+    "Matthew 8:12."
+   ]
+  ],
+  "sup": [
+   "John 6:53"
+  ],
+  "quo": [
+   "Except ye eat the flesh of the Son of man, and drink his blood, ye have no life in you"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: what eating means.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M177",
+  "v": 10,
+  "q": 4,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "John 6:35",
+  "stem": "What does John 6:35 say about him that cometh and him that believeth?",
+  "ok": "He that cometh to me shall never hunger; and he that believeth on me shall never thirst",
+  "bad": [
+   [
+    "He that eateth me shall never hunger; and he that drinketh me shall never thirst",
+    "The verse says 'cometh' and 'believeth'."
+   ],
+   [
+    "He that heareth my words shall never hunger; and he that keepeth them shall never thirst",
+    "Not the wording."
+   ],
+   [
+    "He that followeth me shall never walk in darkness",
+    "John 8:12."
+   ]
+  ],
+  "sup": [
+   "John 6:35"
+  ],
+  "quo": [
+   "he that cometh to me shall never hunger; and he that believeth on me shall never thirst"
+  ],
+  "notice": "The verse uses 'cometh' and 'believeth'.",
+  "beyond": "Yes: how it relates to 6:53.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M178",
+  "v": 10,
+  "q": 5,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Romans 7:14",
+  "stem": "How does Romans 7:14 word the speaker's description of himself?",
+  "ok": "But I am carnal, sold under sin",
+  "bad": [
+   [
+    "But I am dead indeed unto sin",
+    "Romans 6:11 wording."
+   ],
+   [
+    "But I am in the Spirit, if so be that the Spirit of God dwell in you",
+    "Romans 8:9 wording."
+   ],
+   [
+    "But I am not under the law, but under grace",
+    "Romans 6:14 wording."
+   ]
+  ],
+  "sup": [
+   "Rom 6:11",
+   "Rom 6:14",
+   "Rom 7:14",
+   "Rom 8:9"
+  ],
+  "quo": [
+   "but I am carnal, sold under sin"
+  ],
+  "notice": "The verse is in the present tense.",
+  "beyond": "Yes: who the speaker is.",
+  "dispute": true,
+  "risk": "high"
+ },
+ {
+  "id": "M185",
+  "v": 10,
+  "q": 9,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Jude 1:9",
+  "stem": "In Jude 9, what does Michael say to the devil?",
+  "ok": "The Lord rebuke thee",
+  "bad": [
+   [
+    "The LORD rebuke thee, O Satan",
+    "Zechariah 3:2."
+   ],
+   [
+    "Get thee behind me",
+    "Matthew 16:23."
+   ],
+   [
+    "Depart from me",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Jude 1:9"
+  ],
+  "quo": [
+   "durst not bring against him a railing accusation, but said, The Lord rebuke thee"
+  ],
+  "notice": "The verse says it.",
+  "beyond": "Yes: what the dispute was about.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M186",
+  "v": 10,
+  "q": 9,
+  "cat": "unsaid",
+  "ev": "stated",
+  "scope": "Jude 1:9",
+  "stem": "Which of these does Jude 9 not state?",
+  "ok": "How the dispute ended",
+  "bad": [
+   [
+    "That Michael the archangel contended with the devil",
+    "Stated."
+   ],
+   [
+    "That the dispute was about the body of Moses",
+    "Stated."
+   ],
+   [
+    "That Michael durst not bring a railing accusation",
+    "Stated."
+   ]
+  ],
+  "sup": [
+   "Jude 1:9"
+  ],
+  "quo": [
+   "Michael the archangel, when contending with the devil he disputed about the body of Moses"
+  ],
+  "notice": "The verse gives the dispute and the saying, not the outcome.",
+  "beyond": "Yes: the whole account.",
+  "dispute": false,
+  "risk": "low"
+ },
+ {
+  "id": "M188",
+  "v": 10,
+  "q": 10,
+  "cat": "say",
+  "ev": "stated",
+  "scope": "Revelation 4:7",
+  "stem": "How does Revelation 4:7 describe the four beasts?",
+  "ok": "The first like a lion, the second like a calf, the third with a face as a man, the fourth like a flying eagle",
+  "bad": [
+   [
+    "The first like a man, the second like a lion, the third like an ox, the fourth like an eagle",
+    "That is Ezekiel 1:10's order."
+   ],
+   [
+    "The first like a lion, the second like a bear, the third like a leopard, the fourth like a dragon",
+    "Daniel 7."
+   ],
+   [
+    "The first like a lamb, the second like a lion, the third like a man, the fourth like a dove",
+    "Not stated."
+   ]
+  ],
+  "sup": [
+   "Rev 4:7"
+  ],
+  "quo": [
+   "the first beast was like a lion, and the second beast like a calf, and the third beast had a face as a man, and the fourth beast was like a flying eagle"
+  ],
+  "notice": "The verse gives its own order.",
+  "beyond": "Yes: how it compares to Ezekiel 1.",
+  "dispute": false,
+  "risk": "low"
+ }
+]

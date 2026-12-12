@@ -1,0 +1,24 @@
+const S=require('./selector.js');const bank=JSON.parse(require('fs').readFileSync(process.argv[2]));
+const byId={};bank.forEach(a=>byId[a.id]=a);
+const start=process.argv[3]||'2027-01-01',N=365;
+const st1={fallback:{}},st2={fallback:{}};
+const A=S.replay(bank,start,N,st1),B=S.replay(bank,start,N,st2);
+let r={};
+r.days=A.length;r.allFive=A.every(s=>s&&s.length===5);r.deterministic=JSON.stringify(A)===JSON.stringify(B);
+r.dupItem=A.filter(s=>new Set(s).size<5).length;
+r.dupEntry=A.filter(s=>new Set(s.map(i=>byId[i].v+'-'+byId[i].q)).size<5).length;
+r.gt1high=A.filter(s=>s.filter(i=>byId[i].risk==='high').length>1).length;
+r.gt1unsaid=A.filter(s=>s.filter(i=>byId[i].cat==='unsaid').length>1).length;
+r.gt1speaker=A.filter(s=>s.filter(i=>byId[i].cat==='speaker').length>1).length;
+r.gt3say=A.filter(s=>s.filter(i=>byId[i].cat==='say').length>3).length;
+r.gt2vol=A.filter(s=>{const c={};s.forEach(i=>c[byId[i].v]=(c[byId[i].v]||0)+1);return Math.max(...Object.values(c))>2}).length;
+const used={};A.forEach(s=>s.forEach(i=>used[i]=(used[i]||0)+1));r.reachable=Object.keys(used).length;r.minUse=Math.min(...Object.values(used));r.maxUse=Math.max(...Object.values(used));
+const last={};let gaps=[];A.forEach((s,d)=>s.forEach(i=>{if(i in last)gaps.push(d-last[i]);last[i]=d;}));r.minGap=Math.min(...gaps);gaps.sort((a,b)=>a-b);r.medianGap=gaps[gaps.length>>1];
+const cc={};A.forEach(s=>{const k=new Set(s.map(i=>byId[i].cat)).size;cc[k]=(cc[k]||0)+1});r.catsPerSet=cc;
+const vv={};A.forEach(s=>{const k=new Set(s.map(i=>byId[i].v)).size;vv[k]=(vv[k]||0)+1});r.volsPerSet=vv;
+const sh={};A.forEach(s=>s.forEach(i=>sh[byId[i].cat]=(sh[byId[i].cat]||0)+1));r.catShare=sh;
+r.high0=A.filter(s=>!s.some(i=>byId[i].risk==='high')).length;
+r.fallbackUse=st1.fallback;
+// also an arbitrary later span (cross-year)
+const C=S.replay(bank,'2028-02-20',366,{fallback:{}});r.leapSpanAllFive=C.every(s=>s&&s.length===5);
+console.log(JSON.stringify(r,null,1));
