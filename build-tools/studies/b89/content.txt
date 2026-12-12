@@ -1,0 +1,376 @@
+#! What You Will Learn in This Study
+
+By the end of this study, you should be able to:
+
+- Compare the tribe lists of Genesis, Numbers, Deuteronomy, Joshua, Judges, Chronicles, Ezekiel and Revelation name by name and order by order.
+- Trace how each passage reaches the number twelve, and note which names it uses to get there.
+- Locate the places where the text itself states why a tribe is placed, counted or left out.
+- Separate a reason the passage itself states, relevant context elsewhere in Scripture, and a silence the text leaves.
+- Read each list in its own chapter and purpose (a birth record, a blessing, a census, a camp, a land division, a genealogy, a vision) before comparing it with another.
+- Test an explanation offered for a difference against the passages, without adding to what they say.
+
+::: callout STUDY GOAL
+To set the Bible's lists of Israel's tribes side by side so that you can say what each list contains, how each reaches twelve, where the text states a reason for a difference, and where it states none.
+:::
+
+## Study Outline
+
+1. The lists side by side
+2. Birth order and the four mothers
+3. Two blessings: Genesis 49 and Deuteronomy 33
+4. Joseph counted as two, and Levi set apart
+5. Lists ordered by camp, census and land
+6. When a tribe is not named or is counted differently
+7. Ezekiel 48 and Revelation 7
+
+# Introduction
+
+Set Genesis 35, Numbers 1, Deuteronomy 33 and Revelation 7 side by side and the twelve tribes of Israel do not stand in the same places. Levi appears in one list and is absent from the next. Joseph is one name in one chapter and two names, Ephraim and Manasseh, in another. Simeon is not named in Moses' last blessing. Dan and Ephraim are not named among the sealed tribes of Revelation 7. Gad and Asher are not named in David's list of tribal princes in 1 Chronicles 27. A reader who meets these differences usually reaches for a quick answer: either the lists contradict one another, or the differences do not matter. This study begins with neither answer. It compares the lists first.
+
+The study asks three plain questions of each difference. What does this list contain, and in what order? Does the passage itself say why a tribe is placed, counted or left out? Where the passage says nothing, what does it leave unsaid? The lists belong to Israel's Scriptures and name the tribes of Israel. The study reads each list in the setting where it is given and does not apply any list to another group.
+
+The question "why?" can receive three different kinds of answer, and this study keeps them apart. **The passage itself explains.** The immediate passage states the purpose, such as a camp arrangement, a census or a land division. **Broader Scripture supplies context.** Elsewhere Scripture records a history or a pattern that bears on the difference, although the passage containing the difference does not say that history is the cause. **Scripture records the difference without a definite reason.** The lists differ, and nothing in Scripture says why. For each major difference the study sets out what the list itself does, what Scripture elsewhere records, and whether any passage says that the one caused the other.
+
+Four boundaries govern the reading:
+
+1. **Each list is read in its own chapter first.** A list is compared with another only after its own purpose is clear.
+2. **A reason is a reason only where the text states it.** Where a passage says why, the study reports it. Where it does not, the study says so.
+3. **Proposals are reported as proposals.** Where the immediate passage is silent, the study may identify relevant scriptural context or a possible connection, but it does not present that connection as the passage's stated explanation.
+4. **The number is read as written.** Where a passage says "twelve," the study counts the names the passage gives, as the passage gives them.
+
+In this study "the twelve sons" means the sons of Jacob listed in Genesis 35:22–26, and "the tribes" means the tribes as each passage names them.
+
+::: callout READ FIRST
+Make a grid as you read: one row for each list and one column for each tribe name, with Ephraim and Manasseh as separate columns. Mark each cell present or absent, and write in the margin any verse that gives a reason.
+:::
+
+# 1. The Lists Side by Side
+
+The tables give each list as the passage gives it, in the passage's order, with the KJV spelling of the names. Read them once for the names and again for the order.
+
+### 1.1 In Genesis and Exodus
+
+::: table 2,7,6
+| Passage | Order as the passage gives it | What to observe |
+| Gen 29:32–30:24 | Reuben, Simeon, Levi, Judah, Dan, Naphtali, Gad, Asher, Issachar, Zebulun, Joseph | Order of birth. Benjamin is born later (35:18). |
+| Gen 35:22–26 | Leah: Reuben, Simeon, Levi, Judah, Issachar, Zebulun. Rachel: Joseph, Benjamin. Bilhah: Dan, Naphtali. Zilpah: Gad, Asher. | "Now the sons of Jacob were twelve." Grouped by mother. |
+| Gen 46:8–25 | Leah's sons, then Zilpah's (Gad, Asher), Rachel's (Joseph, Benjamin), Bilhah's (Dan, Naphtali) | Grouped by mother in another order. |
+| Exod 1:2–4 | Reuben, Simeon, Levi, Judah, Issachar, Zebulun, Benjamin, Dan, Naphtali, Gad, Asher | Eleven names. "Joseph was in Egypt already" (1:5). |
+| Gen 49:3–27 | Reuben, Simeon, Levi, Judah, Zebulun, Issachar, Dan, Gad, Asher, Naphtali, Joseph, Benjamin | Jacob's blessing. "All these are the twelve tribes of Israel" (49:28). |
+:::
+
+### 1.2 In Numbers, Deuteronomy, Joshua and Judges
+
+::: table 2,7,6
+| Passage | Order as the passage gives it | What to observe |
+| Num 1:5–15 | Reuben, Simeon, Judah, Issachar, Zebulun, Ephraim, Manasseh, Benjamin, Dan, Asher, Gad, Naphtali | The men who stand with Moses. Levi is absent. |
+| Num 1:20–43 | Reuben, Simeon, Gad, Judah, Issachar, Zebulun, Ephraim, Manasseh, Benjamin, Dan, Asher, Naphtali | The census, in the same chapter. Gad moves from eleventh place to third. Levi is not numbered (1:47–49). |
+| Num 2:3–31 | East: Judah, Issachar, Zebulun. South: Reuben, Simeon, Gad. West: Ephraim, Manasseh, Benjamin. North: Dan, Asher, Naphtali. | The camp. Chapters 7 and 10 keep this order. The Levites camp "in the midst" (2:17). |
+| Num 13:4–15 | Reuben, Simeon, Judah, Issachar, Ephraim, Benjamin, Zebulun, Manasseh, Dan, Asher, Naphtali, Gad | The twelve spies. Levi is absent. |
+| Num 26:5–50 | Reuben, Simeon, Gad, Judah, Issachar, Zebulun, Manasseh, Ephraim, Benjamin, Dan, Asher, Naphtali | The second census. Manasseh now comes before Ephraim. The Levites are counted apart (26:57–62). |
+| Num 34:19–28 | Judah, Simeon, Benjamin, Dan, Manasseh, Ephraim, Zebulun, Issachar, Asher, Naphtali | The princes who divide the land among "the nine tribes, and to the half tribe" (34:13). |
+| Deut 27:12–13 | Gerizim: Simeon, Levi, Judah, Issachar, Joseph, Benjamin. Ebal: Reuben, Gad, Asher, Zebulun, Dan, Naphtali. | Six and six. Joseph is one name. |
+| Deut 33:6–25 | Reuben, Judah, Levi, Benjamin, Joseph (Ephraim and Manasseh named in 33:17), Zebulun, Issachar, Gad, Dan, Naphtali, Asher | Moses' blessing. Simeon is not named. |
+| Josh 13–19 | East: Reuben, Gad, half of Manasseh. West: Judah, Ephraim, Manasseh, Benjamin, Simeon, Zebulun, Issachar, Asher, Naphtali, Dan | The allotment. Levi receives cities (21:1–3), not a portion. |
+| Judg 5:14–18 | Ephraim, Benjamin, Machir, Zebulun, Issachar, Reuben, Gilead, Dan, Asher, Naphtali | Deborah's song. Judah, Simeon and Levi are not named. |
+:::
+
+### 1.3 In Chronicles, Ezekiel and Revelation
+
+::: table 2,7,6
+| Passage | Order as the passage gives it | What to observe |
+| 1 Chr 2:1–2 | Reuben, Simeon, Levi, Judah, Issachar, Zebulun, Dan, Joseph, Benjamin, Naphtali, Gad, Asher | "The sons of Israel." |
+| 1 Chr 2:3–8:40 | Judah, Simeon, Reuben, Gad, half of Manasseh, Levi, Issachar, Benjamin, Naphtali, Manasseh, Ephraim, Asher | Genealogies in the order they appear. None is headed Dan or Zebulun. |
+| 1 Chr 27:16–22 | Reuben, Simeon, Levi, Aaron, Judah, Issachar, Zebulun, Naphtali, Ephraim, half of Manasseh, half of Manasseh in Gilead, Benjamin, Dan | The tribal princes: thirteen entries. Gad and Asher are not named. |
+| Ezek 48:1–7, 23–27 | Dan, Asher, Naphtali, Manasseh, Ephraim, Reuben, Judah; the offering; Benjamin, Simeon, Issachar, Zebulun, Gad | Twelve portions, north to south. "Joseph shall have two portions" (47:13). Levi has no tribal portion. |
+| Ezek 48:31–34 | North: Reuben, Judah, Levi. East: Joseph, Benjamin, Dan. South: Simeon, Issachar, Zebulun. West: Gad, Asher, Naphtali. | Twelve gates. Levi has a gate, and Joseph is one name. |
+| Rev 7:5–8 | Juda, Reuben, Gad, Aser, Nepthalim, Manasses, Simeon, Levi, Issachar, Zabulon, Joseph, Benjamin | Twelve thousand sealed from each. Dan and Ephraim are not named. |
+:::
+
+### 1.4 What stays fixed and what moves
+
+Several passages explicitly preserve the number twelve when speaking collectively of Israel's tribes: Jacob's sons "are the twelve tribes of Israel" (Genesis 49:28); Moses builds "twelve pillars, according to the twelve tribes of Israel" (Exodus 24:4); Elijah takes "twelve stones, according to the number of the tribes of the sons of Jacob" (1 Kings 18:31); the land is divided "according to the twelve tribes of Israel" (Ezekiel 47:13). What moves is the names that make up the twelve, their order, and which tribe is present in one list and absent from another. The sections that follow take each movement in turn.
+
+# 2. Birth Order and the Four Mothers
+
+The first list in Scripture is not written as a list. It is a record of births, and the order of the names is the order in which the sons were born.
+
+::: table 3,9,3
+| Mother | Sons, in the order born | Verses |
+| Leah | Reuben, Simeon, Levi, Judah (she "left bearing") | 29:32–35 |
+| Bilhah, Rachel's maid | Dan, Naphtali ("a son," then "a second son") | 30:5–8 |
+| Zilpah, Leah's maid | Gad, Asher ("a son," then "a second son") | 30:10–13 |
+| Leah | Issachar ("the fifth son"), Zebulun ("the sixth son") | 30:17–20 |
+| Rachel | Joseph; later Benjamin, as "she died" | 30:22–24; 35:16–18 |
+:::
+
+Genesis holds more than one organizing principle for the same twelve sons, and the text makes each observable.
+
+**Birth order.** Genesis 29:31–30:24 gives the sons in the order they were born, from Reuben to Joseph, and Genesis 35:16–18 adds Benjamin. Exodus 28:10 states that the names on the stones of the ephod stand "according to their birth." Birth order is therefore a real organizing principle in these passages. It is not the principle of every list that opens with Reuben.
+
+**Maternal grouping.** Genesis 35:23–26 sets the sons out by mother, and each group carries its own label: "The sons of Leah," "The sons of Rachel," "the sons of Bilhah, Rachel's handmaid," "the sons of Zilpah, Leah's handmaid." Genesis 46 does the same with "These be the sons of Leah" (46:15), "These are the sons of Zilpah" (46:18), "These are the sons of Rachel" (46:22) and "These are the sons of Bilhah" (46:25), in the order Leah, Zilpah, Rachel, Bilhah. Here the text itself names the structure, and it is an observable principle of the passage, not an explanation supplied by a reader. Within Leah's group the sons stand in order of birth. Across the groups they do not: in Genesis 35 Dan and Naphtali, who were born before Issachar and Zebulun, come after them because Bilhah's group follows Leah's.
+
+**Where birth order breaks down.** Genesis 49:3–27 opens with Leah's six sons, but Zebulun precedes Issachar, and the later names follow neither birth nor mother: Dan (Bilhah), Gad and Asher (Zilpah), Naphtali (Bilhah), then Joseph and Benjamin. Genesis 49 does not state why. Exodus 1:2–4 gives Leah's six, then Benjamin, then Dan, Naphtali, Gad and Asher, the order of Genesis 35:23–26 with Joseph absent because he "was in Egypt already" (1:5). Genesis 35 and 46 arrange the mothers differently, and the text does not state why; each has its own setting, since Genesis 46 gives "the names of the children of Israel, which came into Egypt" (46:8).
+
+# 3. Two Blessings: Genesis 49 and Deuteronomy 33
+
+Two chapters bless the tribes by name: Jacob's, spoken to his sons, and Moses', spoken before his death. Their orders differ, and Deuteronomy 33 does not name Simeon.
+
+::: table 3,5,5
+| Point | Genesis 49 | Deuteronomy 33 |
+| Speaker and time | Jacob, to his sons, about "that which shall befall you in the last days" (49:1) | Moses, to "the children of Israel," "before his death" (33:1) |
+| Order | Leah's six (Reuben, Simeon, Levi, Judah, Zebulun, Issachar), then Dan, Gad, Asher, Naphtali, then Joseph and Benjamin | Reuben, Judah, Levi, Benjamin, Joseph, Zebulun and Issachar, Gad, Dan, Naphtali, Asher |
+| Reuben | Named first, "Unstable as water" (49:3–4) | Named first: "Let Reuben live, and not die" (33:6) |
+| Simeon | Named with Levi and rebuked: "I will divide them in Jacob" (49:5–7) | Not named |
+| Levi | Named with Simeon (49:5–7) | His own blessing: "Let thy Thummim and thy Urim be with thy holy one" (33:8) |
+| Joseph | One name, with a long blessing (49:22–26) | One name, with Ephraim and Manasseh named inside it (33:13–17) |
+:::
+
+The text states who speaks, to whom, and what is said of each tribe it names. It does not state why Zebulun precedes Issachar in Genesis 49, why Benjamin stands before Joseph in Deuteronomy 33, or why Simeon is not named in Deuteronomy 33. Section 6.2 takes up Simeon.
+
+# 4. Joseph Counted as Two, and Levi Set Apart
+
+Two changes account for much of the difference between the lists. In some lists Joseph is one name and in others two, Ephraim and Manasseh. In some Levi is a tribe like the others and in others Levi is set apart. For these two the text states reasons.
+
+::: table 2,6,7
+| Verse | KJV text | What to observe |
+| Gen 48:5 | And now thy two sons, Ephraim and Manasseh … are mine; as Reuben and Simeon, they shall be mine. | Jacob takes Joseph's two sons as his own. |
+| 1 Chr 5:1–2 | forasmuch as he defiled his father's bed, his birthright was given unto the sons of Joseph … For Judah prevailed above his brethren, and of him came the chief ruler; but the birthright was Joseph's. | The text states why Reuben's birthright passed to Joseph's sons. |
+| Num 1:49–50 | Only thou shalt not number the tribe of Levi … But thou shalt appoint the Levites over the tabernacle of testimony. | The reason Levi is not numbered. |
+| Num 3:12 | I have taken the Levites from among the children of Israel instead of all the firstborn. | Levi stands in the place of the firstborn. |
+| Josh 14:3–4 | but unto the Levites he gave none inheritance among them. For the children of Joseph were two tribes, Manasseh and Ephraim: therefore they gave no part unto the Levites in the land. | One sentence gives both reasons: Joseph is two tribes, and Levi receives no land. |
+| Ezek 47:13 | according to the twelve tribes of Israel: Joseph shall have two portions. | Joseph's two portions stand in the same sentence as the twelve. |
+:::
+
+Genesis 48:5 places Ephraim and Manasseh alongside Jacob's sons. Later tribal lists can therefore count Ephraim and Manasseh separately in place of Joseph, particularly where Levi is set apart. The order of the two varies: Ephraim stands before Manasseh in Genesis 48:20 and Numbers 1:10; Manasseh stands before Ephraim in Numbers 26:28–37, Joshua 14:4 and Ezekiel 48:4–5. Genesis 48:14–20 records Jacob's placing of Ephraim first and his words; the other orders carry no statement.
+
+Levi is the other change. The text gives three connected statements: Levi is not numbered with the tribes because of the tabernacle charge (Numbers 1:49–50); the Levites are taken "instead of all the firstborn" (Numbers 3:12); and Levi has no land because the Lord is its inheritance (Numbers 18:20–24; Deuteronomy 10:8–9; Joshua 13:33). In the camp, census and land arrangements examined here, Levi is generally outside the tribal count or treated separately. Where a list counts the sons of Jacob, or speaks of blessing, genealogy, the gates of the city or the sealed of Revelation 7, Levi is inside it.
+
+::: callout TWO RECURRING WAYS TO MAKE TWELVE
+The lists show two recurring patterns, not a rule for every list. Lists of Jacob's sons may include Joseph and Levi. Camp, census and land arrangements may count Ephraim and Manasseh separately, with Levi set apart, and Joshua 14:3–4 states the reason in one sentence. Other lists serve particular purposes and do not always follow either pattern completely.
+:::
+
+::: table 3,4,5
+| Passage | Levi | Joseph |
+| Gen 35; 49 | A tribe among the sons | One name |
+| Num 1; 2; 13; 26; 34 | Not numbered, or counted apart | Ephraim and Manasseh |
+| Deut 27; 33 | Present | One name (Ephraim and Manasseh inside it in 33:17) |
+| Josh 13–21 | Cities, no tribal portion | Two tribes (14:4) |
+| 1 Chr 27:16–22 | Named, with Aaron apart | Ephraim, and Manasseh in two halves |
+| Ezek 48:1–7, 23–27 | No portion | Two portions |
+| Ezek 48:31–34 | A gate | One gate |
+| Rev 7:5–8 | Named | Joseph and Manasses both named |
+:::
+
+# 5. Lists Ordered by Camp, Census and Land
+
+Many of the ordering differences correspond to the function or structure of the passage. This section takes the cases in which the passage states or shows that function, and does not claim that every order is explained.
+
+### 5.1 Camp and marching order
+
+The camp chapters state their principle: "Every man of the children of Israel shall pitch by his own standard, with the ensign of their father's house" (Numbers 2:2). Numbers 2:3–31 names four standards in order, Judah on the east, Reuben on the south, Ephraim on the west and Dan on the north, each with two tribes beside it, and the Levites stand "in the midst of the camp" (2:17). Numbers 2:34 closes the account with "so they pitched by their standards, and so they set forward." Numbers 10 gives the marching order: Judah's standard goes "in the first place" (10:14), then the Gershonites and Merarites bearing the tabernacle (10:17), Reuben (10:18), the Kohathites (10:21), Ephraim (10:22) and Dan, "the rereward of all the camps" (10:25). This is a case where the passage's purpose directly accounts for the altered sequence: the tribes are placed by camp and march, not by birth or by mother. The text states the camps and the order. It does not state why these tribes stand together under each standard.
+
+### 5.2 Other lists in Numbers
+
+The other lists in Numbers do not repeat the camp order, and each has its own function. Numbers 1:5–15 names the men who stand with Moses. The census (1:20–43) differs from it in one place: Gad stands third, beside Reuben and Simeon, the order of Reuben's camp, where the first list has it eleventh. Numbers 13:2 sends "of every tribe of their fathers … a man, every one a ruler among them," and Numbers 34:17–19 names the men who divide the land. The texts state these functions. They do not state why the names of the spies (13:4–15) or the princes (34:19–28) come in the orders given, and neither follows the camp.
+
+### 5.3 Land: lots and boundaries
+
+Joshua's allotment is not set out by a single geographic formula. Joshua 18:10 states that Joshua "cast lots for them in Shiloh before the LORD," and the lots of chapter 19 come out from the second to the seventh: Simeon, Zebulun, Issachar, Asher, Naphtali, Dan. The chapters give boundaries and cities for each tribe, and the order of the lots does not run steadily in one direction across the land. Numbers 34:13–15 omits Reuben, Gad and half of Manasseh and says why: they "have received their inheritance" east of the Jordan. Joshua 18:2 says "seven tribes" remained. Simeon's land lies "within the inheritance of the children of Judah" (19:1, 9), and Dan's coast "went out too little for them" (19:47). The text records the order in which the lots came out. It does not state why Benjamin's lot (18:11) is the first of the seven or why Dan's is the last.
+
+# 6. When a Tribe Is Not Named or Is Counted Differently
+
+A tribe can be absent from a list, or counted differently, for different reasons. This section separates absences that the passage's own scope or arrangement accounts for (6.1), absences for which broader Scripture supplies context (6.2) and differences that Scripture records without a definite reason (6.3).
+
+The purpose of a list can explain what kind of list it is without necessarily explaining every difference within that list. Identifying Deuteronomy 33 as Moses' blessing explains the kind of list being read. That fact alone does not explain why Simeon is not named. Knowing that a list is a census, a camp, an inheritance list, a blessing, a genealogy or a vision does not by itself supply a reason for every difference in its names, order or omissions.
+
+### 6.1 Where the scope or arrangement accounts for it
+
+::: table 3,4,7
+| Passage | Not named, or counted differently | What the passage gives |
+| Num 1:20–46; 26 | Levi | Levi is not numbered with the tribes: the Levites are appointed over the tabernacle (1:49–50) and counted apart (26:57–62), with "no inheritance given them" (26:62). |
+| Num 34:19–28 | Reuben, Gad, half of Manasseh | The list names the princes who divide the land west of the Jordan. These tribes "have received their inheritance" east of it (34:14–15). Their absence belongs to the stated scope. |
+| Josh 13–19 | Levi has no tribal portion | The arrangement treats Levi differently: no inheritance like the others (13:14, 33; 14:3–4), but cities with their suburbs (21:1–3). Levi is set apart, not left out. |
+| Ezek 48:1–7, 23–27 | Levi has no tribal portion | Ezekiel 44:28 gives the priests no possession, and the Levites have a place in the offering (48:13). The gates (48:31–34) do name Levi. |
+:::
+
+In Numbers 1 and 26 and in Joshua 13–21 the reason is stated in the text, and in Numbers 34 the scope of the list stated in its opening verses accounts for the absence. In Ezekiel 48 the reason is given in part, in a different chapter.
+
+### 6.2 Where broader Scripture supplies context
+
+In each case below the study sets out what the list does, what Scripture elsewhere records, and whether any passage says that the one caused the other.
+
+### Simeon in Deuteronomy 33
+
+**Textual reality.** Moses blesses Israel before his death in Deuteronomy 33, but Simeon is not named. Deuteronomy 33 gives no explicit reason for the omission.
+
+**Scriptural context.** Elsewhere Scripture records the following.
+
+::: table 2,7,6
+| Verse | KJV text | What to observe |
+| Gen 34:25 | two of the sons of Jacob, Simeon and Levi, Dinah's brethren, took each man his sword, and came upon the city boldly, and slew all the males. | Simeon and Levi act together at Shechem. |
+| Gen 49:5 | Simeon and Levi are brethren; instruments of cruelty are in their habitations. | Jacob names them together. |
+| Gen 49:7 | I will divide them in Jacob, and scatter them in Israel. | The pronouncement covers both. |
+| Josh 19:1 | and their inheritance was within the inheritance of the children of Judah. | Simeon's land lies inside Judah's. |
+| Josh 19:9 | for the part of the children of Judah was too much for them | Joshua gives a reason for the placement. |
+:::
+
+**Interpretive connection.** Deuteronomy 33 gives no reason for Simeon's omission. The omission, however, stands within a larger scriptural pattern: Jacob had pronounced that Simeon and Levi would be divided and scattered in Israel, and Joshua later records Simeon's inheritance within Judah's inheritance. These passages provide relevant context for Simeon's diminished separate tribal position, but the text itself does not say that this history is why Moses did not name Simeon. This connection is therefore interpretive rather than explicit.
+
+**Levi as a comparison.** Simeon and Levi receive the same pronouncement in Genesis 49:7, yet their later arrangements develop differently. Deuteronomy 33 gives Levi a blessing of his own: "Let thy Thummim and thy Urim be with thy holy one" (33:8) and "They shall teach Jacob thy judgments, and Israel thy law" (33:10). Numbers 3:12 records the Levites taken "instead of all the firstborn," and Joshua 21:1–3 gives them cities. Genesis 49 is therefore relevant context for Simeon, but it cannot simply be declared the explicit reason for the omission in Deuteronomy 33.
+
+### Dan in Revelation 7
+
+**Textual reality.** Revelation 7 names twelve tribal groups but does not name Dan. The chapter does not explain why Dan is absent.
+
+**Scriptural context.** Elsewhere Scripture records the following.
+
+::: table 2,7,6
+| Verse | KJV text | What to observe |
+| Judg 18:30 | And the children of Dan set up the graven image | Dan and an established graven image. |
+| 1 Kgs 12:29 | And he set the one in Bethel, and the other put he in Dan. | Jeroboam places one of the golden calves (12:28) at Dan. |
+| 1 Kgs 12:30 | And this thing became a sin: for the people went to worship before the one, even unto Dan. | The text calls it a sin. |
+| Ezek 48:1 | Now these are the names of the tribes. … a portion for Dan. | Dan holds the first named portion in Ezekiel's arrangement. |
+:::
+
+These passages establish a significant scriptural association between Dan and idolatrous worship. Ezekiel 48:1 also gives Dan the first named portion in the future territorial arrangement, so Dan does not disappear permanently from Scripture or from Israel's later arrangements.
+
+**Interpretive connection.** Because Revelation 7 itself gives no reason for Dan's omission, the connection with Dan's earlier history of idolatry remains an interpretive explanation rather than an explanation supplied by Revelation. The biblical association is real; the causal connection to Revelation 7 is not expressly stated.
+
+### Ephraim and Joseph in Revelation 7
+
+**Textual reality.** Revelation 7 names Joseph and Manasses and does not name Ephraim.
+
+**Scriptural context.** Elsewhere Scripture records the following.
+
+::: table 2,7,6
+| Verse | KJV text | What to observe |
+| 1 Kgs 12:25 | Then Jeroboam built Shechem in mount Ephraim | The first king of the divided northern tribes builds there. |
+| Hos 4:17 | Ephraim is joined to idols: let him alone. | Ephraim and idols. |
+| Hos 5:3 | I know Ephraim, and Israel is not hid from me: for now, O Ephraim, thou committest whoredom, and Israel is defiled. | Ephraim and Israel are addressed together. |
+| Ezek 48:5 | And by the border of Manasseh, from the east side unto the west side, a portion for Ephraim. | Ephraim has a portion in Ezekiel's arrangement. |
+:::
+
+A reader can observe two possibilities. Ephraim's absence by name may be considered alongside Ephraim's association with idolatry in Hosea, and the name Joseph may be taken as providing tribal representation corresponding to Ephraim. Neither is Revelation's own explanation. Revelation 7 names Joseph and Manasses while leaving Ephraim unnamed. Elsewhere Scripture strongly associates Ephraim with the northern kingdom and idolatry. This provides relevant canonical context, but Revelation does not state that idolatry caused the omission, nor does the chapter explicitly say that the name Joseph is being used as a substitute for Ephraim. Ezekiel 48:5, like Ezekiel 48:1 for Dan, keeps Ephraim visible in a later arrangement.
+
+### 6.3 Where Scripture records the difference without a definite reason
+
+::: table 3,4,6
+| Passage | Not named, or placed differently | What the passage states |
+| Judg 5:14–18 | Judah, Simeon, Levi | The song gives no reason. It names Machir and Gilead where other lists name Manasseh and Gad. |
+| 1 Chr 2:3–8:40 | Dan, Zebulun (no genealogy of their own) | The chapters give no reason. Dan appears in 2:2 only, and Zebulun in 2:1 and among the tribes giving cities to the Levites (6:63, 77). |
+| 1 Chr 27:16–22 | Gad, Asher | The passage gives no reason. It lists thirteen entries and names Aaron beside Levi. |
+:::
+
+Machir is a son of Manasseh (Numbers 26:29), and Gilead lies in the lands of Gad and of half of Manasseh (Joshua 13:24–31). Several differences of order stand in the same category: Zebulun before Issachar in Genesis 49, Benjamin before Joseph in Deuteronomy 33, the orders of the spies and the princes, the order of the lots and the order of Ephraim and Manasseh in lists other than Genesis 48:20. For these the list differs, but Scripture does not reveal why. That is still an answer to the study's governing question, and the study does not fill the silence.
+
+::: callout STATED OR SILENT
+For each tribe not named in the tables above, write one of three words in your notes: stated, context or silent. Then write the verse that gives the reason, the verses that supply context and what they do not say, or the verse that comes nearest and what it does not say.
+:::
+
+# 7. Ezekiel 48 and Revelation 7
+
+Two visions give the tribes in forms that match no earlier list. This section compares only the tribe names and arrangements each vision explicitly gives.
+
+::: table 2,6,7
+| Verse | KJV text | What to observe |
+| Ezek 48:31–32 | one gate of Reuben, one gate of Judah, one gate of Levi. … one gate of Joseph, one gate of Benjamin, one gate of Dan. | The gates give Levi a gate and name Joseph as one. |
+| Rev 7:4 | And I heard the number of them which were sealed: and there were sealed an hundred and forty and four thousand of all the tribes of the children of Israel. | The sealed come from "all the tribes of the children of Israel." |
+| Rev 21:12 | names written thereon, which are the names of the twelve tribes of the children of Israel | Revelation 21 refers to the twelve names and does not list them. |
+:::
+
+Ezekiel 48 uses both ways of making twelve in one chapter. The portions of the land (48:1–7, 23–27) have Manasseh and Ephraim as separate portions and none for Levi. The gates of the city (48:31–34) have Levi and Joseph and no Ephraim or Manasseh. The text gives each list for its own use, one to divide the land and the other to name the gates, and does not describe the two as differing. The portions are a territorial arrangement: Ezekiel 48:1 opens "Now these are the names of the tribes" with the north end and Dan, each portion runs "from the east side unto the west side" (48:5), the offering and sanctuary lie beside Judah's border (48:8), and 48:29 says the land is divided "by lot." Dan and Ephraim both stand in this arrangement (48:1, 48:5).
+
+Revelation 7:5–8 names Juda, Reuben, Gad, Aser, Nepthalim, Manasses, Simeon, Levi, Issachar, Zabulon, Joseph and Benjamin. Set beside the lists above, it shares Levi with the lists of sons and gates, and it names both Manasses and Joseph. It does not name Dan, which appears in every list of the sons and in Ezekiel 48, or Ephraim, which appears in the camp, census and land lists. The passage states the number sealed from each, twelve thousand, and the total, and it says the sealed are "of all the tribes of the children of Israel." The passage does not state why Dan is absent or why Joseph and Manasses appear in the form recorded there. Section 6.2 sets out what Scripture elsewhere records about Dan and Ephraim and why that context is not an explanation Revelation supplies.
+
+This study does not decide who is sealed, what the sealing is or when it occurs, and it does not say why Dan and Ephraim are not named. Those questions belong to other products:
+
+::: table 5,9
+| Neighbour | Ground it covers that this study does not |
+| Study 23, The 144,000 | Who the sealed of Revelation 7 are and what Revelation 7 and 14 say of them. This study compares the names only. |
+| Study 87, The Last Days | The phrase "the last days," including Genesis 49:1. This study reads Genesis 49 for names and order only. |
+| Prophetic Identity Commentary, Volume 2 (The Remnant) | Israel's remnant, argued as a position. This study argues none. |
+| Typology Commentary, Volume 3 (Priesthood Typology) | The priesthood from Aaron and Levi's service. This study reports where Levi stands in the lists. |
+:::
+
+::: callout TRACE
+Choose any three lists from section 1. For each, write the number of names, whether Levi is present, whether Joseph is one name or two, and the verse, if any, that gives a reason for what you found.
+:::
+
+# Conclusion
+
+The tribal lists differ for more than one reason, and the passages show how much Scripture says about each. Some differences arise from purposes the passages state directly: birth and family grouping in Genesis, the census and the camp and marching order in Numbers, Levi's service and the land already received east of the Jordan, the lots of Joshua 18–19 and the territorial portions of Ezekiel 48; Joshua 14:3–4 states in one sentence why Joseph's two sons and Levi's cities shape the count. Two recurring patterns can be observed, in which lists of Jacob's sons include Joseph and Levi and the camp, census and land arrangements count Ephraim and Manasseh separately with Levi set apart, and other lists follow neither pattern completely. Other differences stand within broader scriptural patterns, such as Simeon's division and scattering in Genesis 49:7 and Joshua 19:1 and Dan's association with idolatry in Judges 18 and 1 Kings 12, while Deuteronomy 33 and Revelation 7 do not say that those histories are the cause. Still other differences, among them the orders of Genesis 49 and Numbers 13 and 34 and the lists of Judges 5 and 1 Chronicles 27, are recorded without any definite explanation. Taken together, these passages show that the lists should be compared by asking both what changes and how much Scripture tells us about why, and that Scripture answers that question directly in some places, supplies context in others and leaves the cause unstated in the rest.
+
+# Key Distinctions to Retain
+
+::: table 4,9
+| Distinction | In these passages |
+| Twelve sons and twelve tribes | Genesis 35:22–26 counts twelve sons, with Joseph and Levi. The camp, census and land lists count twelve tribes, with Ephraim and Manasseh and with Levi set apart. |
+| Levi counted and Levi set apart | Levi stands in the lists of sons, blessings, genealogies and gates, and generally outside the tribal count or treated separately in the camp, census and land arrangements examined here (Numbers 1:49; Joshua 14:4). |
+| Joseph one and Joseph two | Joseph is one name in Genesis 49, Deuteronomy 27 and 33 and Ezekiel 48:32, and two in the censuses, the allotment and Ezekiel 48:1–7. |
+| Order by mother, camp and lot | Genesis 35 and 46 order by mother, Numbers 2 by camp, Joshua 19 by lot, Ezekiel 48 by position. |
+| Scope and silence | Levi in Numbers and Joshua and the tribes absent from Numbers 34 are explained by the passage's own scope or arrangement. Simeon in Deuteronomy 33, Gad and Asher in 1 Chronicles 27, and Dan and Ephraim in Revelation 7 are not named and the passage gives no reason. |
+| Three kinds of why | Immediate explanation: the passage itself supplies the reason. Canonical context: other Scripture supplies relevant history or pattern. Unstated cause: the connection may be reasonable, but Scripture does not expressly state why the particular difference occurs. |
+| Purpose of a list | The purpose of a list explains what kind of list it is. It does not by itself explain every difference within it. |
+:::
+
+# Scripture-Tracing Exercise
+
+Open your Bible and read each list in its own chapter before you fill its row. Record the names in the order given, whether Levi is present, whether Joseph is one name or two, which tribe is not named, and which verse, if any, gives a reason.
+
+::: table 5,4,9 tall
+| List | Where to read | Your findings |
+| The census | Numbers 1:20–43 | |
+| The princes of the land | Numbers 34:19–28 | |
+| Moses' blessing | Deuteronomy 33:6–25 | |
+| The portions and the gates | Ezekiel 48:1–7, 23–27, 31–34 | |
+| The sealed | Revelation 7:5–8 | |
+:::
+
+# Review and Discussion Questions
+
+1. List the four mothers of Jacob's sons and the sons each bore. Where does Scripture give them in order of birth, and where by mother?
+2. What does Genesis 48:5 say about Ephraim and Manasseh? What does Joshua 14:4 say about them?
+3. What three statements does the text make about Levi in Numbers 1:49–50, 3:12 and 18:20–24?
+4. Why do Numbers 1:5–15 and 1:20–43 place Gad differently? What does the chapter say, and what does it leave unsaid?
+5. Which tribes are absent from Numbers 34:19–28, and what reason does the text give?
+6. Name one tribe absent from Deuteronomy 33, one from 1 Chronicles 27 and two from Revelation 7. Does the passage state why in each case?
+7. How does Ezekiel 48 use Joseph and Levi differently in the portions and in the gates?
+8. What is the difference between a reason the passage itself states, relevant context elsewhere in Scripture, and a cause Scripture does not state? Give an example of each.
+
+# Teaching Outline
+
+**I. The Lists Side by Side:** Genesis and Exodus; Numbers through Judges; Chronicles, Ezekiel and Revelation; what stays fixed and what moves
+
+**II. Birth Order and the Four Mothers:** order of birth; order by mother; what the text says about order
+
+**III. Two Blessings:** Jacob's blessing; Moses' blessing; what each states and leaves unstated
+
+**IV. Joseph and Levi:** Joseph counted as two; Levi set apart; two recurring ways of making twelve
+
+**V. Camp, Census, Land and Absences:** the camp, census and lots; absences the passage explains; absences with canonical context; differences without a definite reason; Ezekiel 48 and Revelation 7
+
+# Guided Further Study
+
+Open and read each passage below in its chapter before you answer. In each group, observe what is assigned, compare what you found with what this study reports, and record a short conclusion in your own words.
+
+**Observe**
+
+1. Read Genesis 29:31–30:24 and 35:16–26. List the sons in order of birth and by mother.
+2. Read Numbers 1:5–15 and 1:20–47. Mark each place where the two lists differ.
+3. Read Joshua 13:7–8 and 14:1–4. List the tribes that have received land and what the text says about Levi and Joseph.
+4. Read Ezekiel 47:13–48:35. Mark every place where Joseph, Ephraim, Manasseh or Levi is named.
+
+**Compare**
+
+5. Compare Genesis 49:3–27 with Deuteronomy 33:6–25. Write the order of names in each.
+6. Compare 1 Chronicles 2:1–2 with 1 Chronicles 27:16–22. Which tribes are named in one and not the other?
+7. Compare Revelation 7:5–8 with Ezekiel 48:31–34. Which names do the two share?
+8. Read Genesis 34:25–31; 49:5–7; Joshua 19:1, 9; and Deuteronomy 33:6–11. Write what each says of Simeon and of Levi, and what Deuteronomy 33 itself says about Simeon's omission.
+
+**Conclude**
+
+9. Write one sentence stating the two recurring ways the passages make twelve, and one naming a list that follows neither completely.
+10. Write one sentence naming the tribes whose absence the text explains, and where.
+11. Write one sentence naming a difference for which Scripture supplies context but states no cause, and one naming a difference for which it states no reason at all.
+12. State, in your own words and from the text only, why the lists differ.
