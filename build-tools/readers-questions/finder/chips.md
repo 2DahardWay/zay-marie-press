@@ -62,3 +62,12 @@ Sun stopped | Did the sun really stand still? | 7.6
 Psalm 137 | What does the last verse of Psalm 137 mean? | 7.7
 Animals | Do humans and animals die alike? | 7.8
 A fool | Should you answer a fool or not? | 7.10
+Cain's mark | What was the mark of Cain? | 8.1
+Curse of Ham | Why did Noah curse Canaan and not Ham? | 8.2
+Jacob's wrestle | Who wrestled with Jacob? | 8.4
+Kill Moses | Why did the LORD seek to kill Moses? | 8.5
+Kid in milk | What does boiling a kid in its mother's milk mean? | 8.6
+God's back | What are God's back parts in Exodus 33? | 8.7
+Bitter water | What was the ritual of the bitter water? | 8.8
+Brass serpent | Why did God tell Moses to make a brass serpent? | 8.9
+Talking donkey | Did Balaam's donkey really speak? | 8.10
