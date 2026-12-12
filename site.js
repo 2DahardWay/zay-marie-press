@@ -53,7 +53,7 @@ if (toggle && nav) {
       group.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setGroup(false); btn.focus(); } });
       group.addEventListener('focusout', (e) => { if (!group.contains(e.relatedTarget)) setGroup(false); });
       const here = (window.location.pathname.split('/').pop() || '').replace(/\.html$/, '').toLowerCase();
-      if (['resources','start-here','eschatology','questions','acts-overlap-visual-guide','second-coming-map','jesus-ministry-map','bible-lands-atlas','new-testament-use-of-old-testament'].includes(here) || /^reader-questions-/.test(here)) btn.classList.add('current-group');
+      if (['resources','start-here','eschatology','questions','acts-overlap-visual-guide','second-coming-map','jesus-ministry-map','bible-lands-atlas','harmony-of-the-gospels','new-testament-use-of-old-testament'].includes(here) || /^reader-questions-/.test(here)) btn.classList.add('current-group');
     }
   }
   const closeMenu = () => { toggle.setAttribute('aria-expanded', 'false'); toggle.textContent = 'MENU'; nav.classList.remove('open'); };
