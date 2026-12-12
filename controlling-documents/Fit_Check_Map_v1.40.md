@@ -21,7 +21,7 @@ Depth grades come from counts in the publisher's PDFs (argued = named 4+ times, 
 | Parable Study | 35 | Word file |
 | Bible Character Study (free) | 42 | PDF |
 | Free Resource (library) | 21 | library entry |
-| Free Resource | 11 | page |
+| Free Resource | 12 | page |
 | Reader Questions Volume | 10 | PDF |
 | Interactive Map | 5 | page |
 | Course | 1 | page |
