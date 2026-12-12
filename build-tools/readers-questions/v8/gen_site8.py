@@ -11,6 +11,7 @@ VP='reader-questions-08-questions-on-difficult-bible-verses.html'
 PDF='assets/reader-questions-08-questions-on-difficult-bible-verses.pdf'
 SHARE='https://zaymariepress.com/assets/share-reader-questions-08-questions-on-difficult-bible-verses.jpg'
 PAGES=35
+VIEWATTR='target="_blank" rel="noopener" onclick="if(window.open(this.href,\'_blank\')){return false}"'
 def esc(s): return H.escape(s,quote=True)
 STOP=set('what does is are who in the of a an mean means and to by have i my me unto from do for with it that be this these those at on as or his her their'.split())
 def slugify(t):
@@ -59,11 +60,11 @@ for k,e in enumerate(E,1):
     ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":full,"acceptedAnswer":{"@type":"Answer","text":plain(ans)}}],"isPartOf":{"@type":"Book","name":"Reader Questions, Volume 8","url":"https://zaymariepress.com/"+VP},"author":{"@type":"Person","name":"Alexander S. Marien"},"publisher":{"@type":"Organization","name":"Zay-Marie Press"},"inLanguage":"en","isAccessibleForFree":True}
     main=(f'<main><section class="detail-hero"><div class="wrap"><div class="eyebrow">READERS QUESTION SERIES · VOLUME&nbsp;8 · QUESTION&nbsp;{k}</div><h1>{esc(full)}</h1>'
       f'<p class="detail-copy">From <a href="{VP}">Reader Questions, Volume 8: Questions on Difficult Bible Verses</a>. Free to read here; the whole volume is a free PDF.</p>'
-      f'<div class="detail-buyline"><span class="detail-price">Free</span><a class="detail-button" href="{PDF}" download>Download Volume 8 (PDF)</a></div></div></section>'
+      f'<div class="detail-buyline"><span class="detail-price">Free</span><a class="detail-button" href="pdf-viewer.html?f={PDF}" {VIEWATTR}>Download Volume 8 (PDF)</a></div></div></section>'
       f'<section class="detail-section"><div class="wrap rq-q"><div class="rq-answer"><div class="eyebrow">THE ANSWER</div><p>{ans}</p></div>'
       f'<h2>Where the Verses Stand</h2><p>{e["stand"][0]}</p>{kt}<h2>What Carries the Weight</h2>{carry}<h2>The Other Readings</h2>{other}{rt}'
       f'<h2>What It Means for the Reader</h2><p>{e["means"][0]}</p><h2>Related Reading</h2><p>{rqn(e["related"])}</p>'
-      +nav+f'<div class="rq-get"><p>All ten questions in Volume 8 are in one free PDF, with the passages quoted in full.</p><a class="detail-button" href="{PDF}" download>Download the Free PDF</a></div>'
+      +nav+f'<div class="rq-get"><p>All ten questions in Volume 8 are in one free PDF, with the passages quoted in full.</p><a class="detail-button" href="pdf-viewer.html?f={PDF}" {VIEWATTR}>Download the Free PDF</a></div>'
       +f'<a class="back-link" href="{VP}#free">← All ten questions in Volume 8</a> &nbsp; <a class="back-link" href="questions.html">← Reader Questions</a></div></section></main>')
     open(R+fn,'w',encoding='utf-8').write(qhead(full,desc,url,ld)+main+tf)
     index.append({"v":8,"n":k,"t":full,"u":fn,"s":plain(ans),"a":plain(ans)})
@@ -97,7 +98,7 @@ rel=('<div class="study-distinction"><h3>Related Reading</h3><div class="rel-col
 main=(f'<main><section class="detail-hero"><div class="wrap detail-hero-grid"><div class="detail-cover"><picture><source srcset="assets/reader-questions-08-cover.webp" type="image/webp"><img src="assets/reader-questions-08-cover.jpg" alt="Reader Questions, Volume 8: Questions on Difficult Bible Verses cover"></picture></div><div><div class="eyebrow">READERS QUESTION SERIES · VOLUME&nbsp;8</div><h1>Reader Questions</h1><p class="detail-subtitle">Questions on Difficult Bible Verses</p><p class="detail-kicker">What did this passage say, and what does it leave unsaid?</p>'
  '<p class="detail-copy">A reader asks about one hard passage in Genesis, Exodus or Numbers: what the mark of Cain was, why Noah cursed Canaan, who wrestled with Jacob, why the LORD sought to kill Moses, whether a donkey really spoke. Each entry gives the answer first, then walks through the passage and the chapter before it, and marks every point as stated, shown by the context or inferred.</p>'
  '<p class="detail-copy">The entries argue a position and say so. Where another reading is held, it is set beside the answer with the place where it strains.</p>'
- f'<div class="detail-buyline"><span class="detail-price">Free</span><span class="detail-format">Digital PDF · {PAGES} Pages</span><a class="detail-button" href="{PDF}" download>Download the Free PDF</a></div></div></div></section> '
+ f'<div class="detail-buyline"><span class="detail-price">Free</span><span class="detail-format">Digital PDF · {PAGES} Pages</span><a class="detail-button" href="pdf-viewer.html?f={PDF}" {VIEWATTR}>Download the Free PDF</a></div></div></div></section> '
  '<section class="detail-section"><div class="wrap"><div class="eyebrow">ABOUT THIS VOLUME</div><h2>One Passage, Read in Its Own Chapter</h2>'
  '<p class="lead">Each entry answers one question about one passage in the patriarchs, the Law or the wilderness. It begins with the verse, reads it in its own passage and in the chapter before it, and lets the rest of Scripture support what the context shows.</p>'
  '<p class="lead">It is the eighth volume of the Readers Question Series. It is shorter than a Commentary Volume and takes one question at a time, and it is a different kind of book from a Digital Study, which reports what a passage says and leaves the question open. Scripture is quoted from the King James Version throughout.</p>'
@@ -117,7 +118,7 @@ main=(f'<main><section class="detail-hero"><div class="wrap detail-hero-grid"><d
  '<div class="include-item"><h3>What It Means</h3><p>What each answer means for the reader.</p></div>'
  '<div class="include-item"><h3>Related Reading</h3><p>Commentaries and Bible Book Companions on the same passages.</p></div>'
  '<div class="include-item"><h3>Passages Quoted</h3><p>An index of every passage printed in the volume, by entry.</p></div></div> '
- f'<div class="final-buy" id="get-volume"><div><div class="eyebrow">READERS QUESTION SERIES · VOLUME&nbsp;8</div><h2>Reader Questions, Volume 8</h2><p>{PAGES}-page digital PDF · Free · For personal use</p></div><div class="final-offer"><div class="detail-price">Free</div><a class="detail-button" href="{PDF}" download>Download the Free PDF</a></div></div><a class="back-link" href="questions.html">← Back to the Questions page</a></div></section> </main>')
+ f'<div class="final-buy" id="get-volume"><div><div class="eyebrow">READERS QUESTION SERIES · VOLUME&nbsp;8</div><h2>Reader Questions, Volume 8</h2><p>{PAGES}-page digital PDF · Free · For personal use</p></div><div class="final-offer"><div class="detail-price">Free</div><a class="detail-button" href="pdf-viewer.html?f={PDF}" {VIEWATTR}>Download the Free PDF</a></div></div><a class="back-link" href="questions.html">← Back to the Questions page</a></div></section> </main>')
 open(R+VP,'w',encoding='utf-8').write(head+main+retag(foot))
 # ---------- index
 ix=json.load(open(R+'assets/reader-questions-index.json',encoding='utf-8'))
