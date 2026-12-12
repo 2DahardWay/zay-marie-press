@@ -81,3 +81,13 @@ Isaiah 45:7 | Does God create evil? | 9.7
 Jeremiah 20:7 | Did God deceive Jeremiah? | 9.8
 Ezekiel wheels | What were the living creatures in Ezekiel 1? | 9.9
 390 days | Why did Ezekiel lie on his side 390 days? | 9.10
+Camel and needle | What did Jesus mean by a camel through the eye of a needle? | 10.1
+Fig tree | Why did Jesus curse the fig tree? | 10.2
+Buy a sword | Why did Jesus tell them to buy a sword? | 10.3
+Eat his flesh | Did Jesus command us to eat his flesh? | 10.4
+Romans 7 man | Who is the man in Romans 7? | 10.5
+Third heaven | What is the third heaven? | 10.6
+Saviour of all | Is God the Saviour of all men? | 10.7
+Preached to dead | Was the gospel preached to the dead? | 10.8
+Body of Moses | What was the dispute over the body of Moses? | 10.9
+Four creatures | Are the living creatures in Revelation 4 those of Ezekiel 1? | 10.10
