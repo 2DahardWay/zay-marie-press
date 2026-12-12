@@ -1,4 +1,4 @@
-# Pre-Launch Audit — Deferred Items (v1.21, 2026-10-13)
+# Pre-Launch Audit — Deferred Items (v1.26, 2026-12-11)
 
 Working list for the one full website audit before the site opens to the public (Master Standard v1.72, Section 14, Stage 9). While the site is not public, each push gets the light per-integration check; items below are noticed but not yet fixed, or fixed only in part, and wait for the audit. Add to this list as items are found; bump the version and rename the file as it changes. Working record, not a rule.
 
@@ -47,6 +47,7 @@ All 283 root HTML pages loaded at 390, 360 and 320 px: 0 pages with sideways ove
 - Notify-me link: appears under the Checkout Coming Soon buttons on pages that load `site.js` (Studies 19–23 did not load it until 2026-10-09; see v1.9 below). It is a mailto to info@zaymariepress.com, not a form; a real list needs a mail-service account.
 - Collection tile blurbs were shortened to the first sentence or two; the full text stays on each volume page. Series names were left as the Standards fix them.
 - Still for the pre-launch audit: Lighthouse run on the live site; alignment and wording polish; a link-card check of a few share images.
+29. (Added 2026-12-11) New monograph page `how-jesus-rightly-divided-the-bible.html`: checked live at desktop width and locally at 390 px only; walk it at 360 and 320 px, check the hero image and the Resource Library card at phone width, and confirm the Fit Check Map passage tables and PDF grading are re-run to include it (and Cornelius at the Crossroads, which also has none).
 
 ## 2026-10-09 accessibility pass (local, Playwright Chromium; axe-core could not be installed, so this is a hand-written check)
 - Method: every root HTML page (303) loaded at 1280 px with external requests blocked; each visible text element's colour was compared with its effective background and held to WCAG AA (4.5:1, or 3:1 for large text). Findings over gradients or photos cannot be judged this way and are not counted as passes.
@@ -73,3 +74,4 @@ All 283 root HTML pages loaded at 390, 360 and 320 px: 0 pages with sideways ove
 - v1.24, 2026-10-17: item 27, share images of Volumes 1–5 re-lettered “Free”; hand-set counts still to check.
 - v1.23, 2026-10-17: item 27 added (stale “$4.99” share images on Volumes 1–5; hand-set counts).
 - v1.25, 2026-10-28: item 28 added (phone-width check of the home and a study page after the speed pass; remaining web images over 500 KB; confirm the one-hour `assets/` cache header suits cover and PDF swaps).
+- v1.26, 2026-12-11: item 29 added (monograph page phone-width check; Fit Check passage tables and PDF grading not re-run for the two monographs).
