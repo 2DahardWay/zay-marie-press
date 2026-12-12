@@ -1,6 +1,6 @@
-# Fit Check Map v1.38
+# Fit Check Map v1.39
 
-Version 1.38. Internal editorial record, approved by the publisher 2026-10-17. Replaces the Digital Studies Relationship Map (v1.54, carried forward whole in the Appendix). Standing rule: this map is consulted first, as the opening step of every topic check (Approval Checkpoint 1), before any study, commentary volume, parable, reader question, companion, resource, map or book is proposed, outlined or drafted: check the passage, the one narrower question, the series arc and the neighbours, and state the verdict. A new product is added to the map in the same pass as its website package.
+Version 1.39. Internal editorial record, approved by the publisher 2026-10-17. Replaces the Digital Studies Relationship Map (v1.54, carried forward whole in the Appendix). Standing rule: this map is consulted first, as the opening step of every topic check (Approval Checkpoint 1), before any study, commentary volume, parable, reader question, companion, resource, map or book is proposed, outlined or drafted: check the passage, the one narrower question, the series arc and the neighbours, and state the verdict. A new product is added to the map in the same pass as its website package.
 ## 1. How to use it
 
 1. Name the passage(s) and the one narrower question. 2. Run `python3 -I build-tools/fit-check/fitcheck.py "<passage>"` and read Sections 5 and 6 below. 3. Read the neighbours' own question in Section 4 (and the PDF when the grade is argued). 4. State the verdict: clear, fit by mode, fit by narrower question, overlap (needs a different question), or duplicate. 5. Check the series arc (Section 3) if a volume is proposed.
@@ -16,13 +16,13 @@ Depth grades come from counts in the publisher's PDFs (argued = named 4+ times, 
 | Digital Study | 88 | PDF |
 | Bible Book Companion | 66 | PDF |
 | Bible Book Summary (free) | 66 | page |
-| Reader Question | 60 | page |
+| Reader Question | 100 | page |
 | Commentary Volume | 49 | PDF |
 | Parable Study | 35 | Word file |
 | Bible Character Study (free) | 42 | PDF |
 | Free Resource (library) | 21 | library entry |
 | Free Resource | 11 | page |
-| Reader Questions Volume | 6 | PDF |
+| Reader Questions Volume | 10 | PDF |
 | Interactive Map | 5 | page |
 | Course | 1 | page |
 | Book | 1 | print proof (eProof) |
@@ -380,6 +380,10 @@ A 90-Study guided journal (248 pages, 8 × 10 in, paperback, ISBN 979-8-9978856-
 | QV4 | Reader Questions Volume | Reader Questions | 30 | 9 |
 | QV5 | Reader Questions Volume | Reader Questions | 25 | 6 |
 | QV6 | Reader Questions Volume | Reader Questions | 26 | 9 |
+| QV7 | Reader Questions Volume | Reader Questions | 34 | 5 |
+| QV8 | Reader Questions Volume | Reader Questions | 35 | 7 |
+| QV9 | Reader Questions Volume | Reader Questions | 34 | 5 |
+| QV10 | Reader Questions Volume | Reader Questions | 33 | 7 |
 | R-second-coming-map | Interactive Map | The Second Coming Map |  | 0 |
 | R-jesus-ministry-map | Interactive Map | The Lord’s Ministry Route Map |  | 0 |
 | R-paul-missionary-journeys | Interactive Map | Paul's Missionary Journeys |  | 0 |
@@ -847,6 +851,7 @@ Related Reading links by product family (rows link to columns):
 | 1.36 | 2026-12-06 | Records the Digital Studies question finder (“Ask a Question, Find the Study”; Master Standard v1.191, a version-log row only). It is a site feature on `digital-studies.html` (`study-finder.js`, generated `study-finder-data.js`, `build-tools/study-finder/gen.py` and `phrasings.md`), not a product, so no registry row, passage table or arc changes. Standing practice: each new study adds its phrasings line and a `gen.py` rebuild in the same pass as its website package. |
 | 1.37 | 2026-12-07 | Adds the guided journal Rightly Dividing the Word (Section 3c; website listing: detail page and Books-page block, paperback $24.99, available February 2027). Verdict clear. No other registry row, passage table or arc changes. |
 | 1.38 | 2026-12-11 | Adds the free monograph Cornelius at the Crossroads (Section 3 registry row R-cornelius-at-the-crossroads; website listing: page, 23-page PDF, Resource Library card 37, Resources page count 37). Verdict: fit by narrower question (the Cornelius material is treated in Acts Commentary Volume 4, Studies 14, 18, 19, 20 and 42 and the Cornelius character study; this monograph asks what a Gentile’s salvation proves about Body membership). No passage-table or arc changes. |
+| 1.39 | 2026-12-11 | Adds Readers Question Series Volumes 7, 8, 9 and 10, each Questions on Difficult Bible Verses (34, 35, 34 and 33 pages with the cover; free PDFs) and their forty question pages to the registry (100 questions in 10 volumes; Related Reading links out 5, 7, 5 and 7, counted from the pages). Fit Check run before each volume was drafted, against the neighbouring products’ stated questions: 46 of 79 candidate passages were dropped because a Digital Study, Commentary volume, Parable Study or Bible Book Companion already argues them (examples: Hebrews 10:26, Acts 2:38, Acts 28:25–28, Mark 16:16–18, Galatians 2:7–9, 1 Corinthians 11 and 14, the Revelation passages) and 21 were already in Volumes 1–7. Volume 7 (Old Testament narrative and wisdom: the witch of Endor, Jephthah’s vow, the evil spirit from the LORD, the census, Balaam, the sun standing still, Psalm 137:9, Ecclesiastes 3:19–21, 7:16, Proverbs 26:4–5); Volume 8 (patriarchs, the Law and the wilderness: the mark of Cain, Noah’s curse on Canaan, Jacob’s rods, the wrestler, Exodus 4:24, the kid in its mother’s milk, God’s back parts, the bitter water, the brass serpent, Balaam’s donkey); Volume 9 (Samuel, Kings, Job and the prophets: Uzzah, the man of God of 1 Kings 13, Elisha and the bears, Moab’s retreat, Satan and Job, Psalm 51:5, Isaiah 45:7, Jeremiah 20:7, Ezekiel 1 and 4); Volume 10 (the Gospels, Acts, the letters and Revelation: the camel and the needle’s eye, the fig tree, buying a sword, eating His flesh, Romans 7, the third heaven, 1 Timothy 4:10, 1 Peter 4:6, Jude 9, Revelation 4). Kept apart on purpose: Job 1:6 agrees with Volume 2 entry 9; Psalm 51:5 leaves Romans 5 to Pauline Doctrine Series Volume 1; Ezekiel 1 is not merged with Revelation 4 (Volumes 9 and 10 link, entries stay separate); 2 Corinthians 12 is narrowed to the third-heaven report (the thorn and 12:12 stay with Volume 1 and the Sign Gifts Series); 1 Peter 3:19 stays with Volume 3 entry 6. Verdict for each: fit by mode and by narrower question. Not re-run in this version: the passage tables (Sections 5 and 6, which do not count reader questions), the Section 7 link counts and the PDF grading of the four new PDFs; the next full harvest should pick them up (its volume-page pattern reads one digit and must be widened for Volume 10).
 | 1.18 | 2026-10-18 | Search the New Testament's Use of the Old Testament grows from 257 to 276 uses: adds Colossians (3), 1 Thessalonians (4), 2 Thessalonians (4), Titus (1), 1 John (1) and Jude (6) under the same eight-kind classification; Philemon, 2 John and 3 John have no use that meets the criteria. Also adds search by misspelling and loose input, a no-result helper, same-passage links between uses, collapsible cards, a pinned book-chip bar, shareable addresses, and two dedicated share images. Related Reading links on each use go to the top of the linked page. Registry row updated to 276 uses. |
 | 1.17 | 2026-10-18 | Adds the free resource Search the New Testament's Use of the Old Testament (page `ot-in-nt-quotations.html`, data `assets/ot-in-nt-quotations.json`, 276 uses across the New Testament (see v1.18)) to the registry; library count 31. Verdict: overlap at the passage level (many studies, volumes and companions argue the same passages), accepted because it is a lookup of where a New Testament verse quotes or points to an Old Testament text and how the text marks the link, and argues no position; neighbours cited, not argued. One eight-kind classification (Quotation direct and composite; Allusion lexical, thematic, narrative, typological; Echo; Parallel) plus Interpretive Device (Pauline) for Galatians 4:21–31, applied to the database and to the survey guide, which was re-labelled in the same pass; tag "Not signalled by the text" for parallels; Matthew 27:9–10 listed as Matthew names the source, no note. Build files in `build-tools/nt-use-of-ot/`. Passage tables not regraded. |
 
