@@ -123,3 +123,21 @@ ul.silent{margin:0;padding-left:20px}ul.silent li{margin:6px 0}
 .regional .racc>.lnk{margin:2px 0 0 6px}
 .regional .racc .seq{margin-top:4px}.regional .racc .seq[hidden]{display:none}
 @media print{.regional .racc .seq[hidden]{display:block!important}.regional .acc .chev{display:none}}
+/* Distance Between Places (Land of Israel only; .dist is hidden on every other map) */
+.dist{max-width:760px;margin:0 auto 12px;text-align:center}
+.dist[hidden]{display:none}
+.dist .dtog{margin:0 auto}
+.dist .dtog .chev{color:var(--gold);font:700 15px Arial,sans-serif}
+.dist .dbody{margin:8px auto 0;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-align:left}
+.dist .dbody[hidden]{display:none}
+.dist .drow{display:flex;gap:10px;align-items:flex-end;justify-content:center}
+.dist .dfld{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.dist label{font:700 13px Arial,sans-serif;color:var(--dim);letter-spacing:.04em}
+.dist select{width:100%;min-height:44px;background:#0b1628;color:var(--white);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:15px Arial,sans-serif}
+.dist select:focus-visible,.dist .dtog:focus-visible,.dist .dswap:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dist .dswap{flex:none;min-width:44px;min-height:44px;justify-content:center;padding:0;font-size:20px}
+.dist .dres{margin:12px 0 2px;font:700 18px Georgia,serif;color:var(--muted);min-height:1.4em}
+.dist .dres.has{color:var(--gold)}
+.dist .dnote{margin:2px 0 0;font:13px/1.45 Arial,sans-serif;color:var(--dim)}
+@media(max-width:520px){.dist .drow{flex-direction:column;align-items:stretch}.dist .dswap{align-self:center}}
+@media print{.dist{display:none!important}}

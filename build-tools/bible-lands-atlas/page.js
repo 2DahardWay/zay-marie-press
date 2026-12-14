@@ -1,5 +1,5 @@
 (function(){
-var D=__DATA__,NS='http://www.w3.org/2000/svg',MP={},ST=[],PH={},cur=null,M=null,PR=null,view='whole',hidden={},nowOn=false,PL={},PLK=[],reg=null,accOpen={};
+var D=__DATA__,NS='http://www.w3.org/2000/svg',MP={},ST=[],PH={},cur=null,M=null,PR=null,view='whole',hidden={},nowOn=false,PL={},PLK=[],reg=null,accOpen={},dOpen=false,dFrom=null,dTo=null,dAuto=false;
 var LOC={S:['Named','Place named in the text'],C:['Shown by the context','Region named; the marker is a placement'],I:['Inferred','Site uncertain; the marker is a placement']};
 D.maps.forEach(function(m){MP[m.id]=m});
 function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -140,6 +140,26 @@ function labels(svg,gs,s){
   for(var i=0;i<pos.length;i++){var dy=pos[i][1],r=[pos[i][0],p.py+dy-h/2,pos[i][0]+w,p.py+dy+h/2];if(free(r)){placed.push(r);g.appendChild(svgEl('text',{x:pos[i][0],y:p.py+dy+4*s,'font-size':fs,'font-weight':700,fill:'#f7f7f2','font-family':'Arial,sans-serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3.4*s,'stroke-linejoin':'round','pointer-events':'none'},g._lab));ok=true;
     if(nowOn){var fs2=10.5*s,w2=g._now.length*fs2*.56+4*s,r2=[pos[i][0],p.py+dy+h/2+0.5*s,pos[i][0]+w2,p.py+dy+h/2+fs2*1.25];if(free(r2)){placed.push(r2);g.appendChild(svgEl('text',{x:pos[i][0],y:p.py+dy+h/2+fs2*.95,'font-size':fs2,fill:'#8fe0e0','font-style':'italic','font-family':'Georgia,serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3*s,'stroke-linejoin':'round','pointer-events':'none'},g._now))}}
     break}}})}
+
+function miles(a,b){var R=3958.8,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(h))}
+function dround(m){if(m<0.5)return 'Less than 1 mi';var v=m<10?Math.max(1,Math.round(m)):Math.round(m/5)*5;return 'Approx. '+v+' mi'}
+function stopById(id){for(var i=0;i<ST.length;i++)if(ST[i].id===id)return ST[i];return null}
+function distOpts(sel){var h='<option value="">Choose a place…</option>';M.phases.forEach(function(p){h+='<optgroup label="'+e(p.name)+'">';regStops(p.id).forEach(function(s){h+='<option value="'+s.id+'"'+(sel===s.id?' selected':'')+'>'+e(s.label)+'</option>'});h+='</optgroup>'});return h}
+function distMsg(){var a=stopById(dFrom),b=stopById(dTo);
+ if(!a&&!b)return {t:'Choose two places to compare.',r:false};
+ if(a&&!b)return {t:'Choose a second place (To) to see the distance.',r:false};
+ if(!a&&b)return {t:'Choose a starting place (From) to see the distance.',r:false};
+ if(a===b)return {t:'Choose two different places.',r:false};
+ return {t:dround(miles(a,b))+' apart',r:true}}
+function distUI(){var c=document.getElementById('distctl');if(!M.regional){c.hidden=true;c.innerHTML='';return}
+ c.hidden=false;
+ var h='<button class="chip dtog" data-dist="toggle" aria-expanded="'+dOpen+'" aria-controls="dist-body"><span class="chev" aria-hidden="true">'+(dOpen?'▾':'▸')+'</span>Distance Between Places</button>';
+ h+='<div class="dbody" id="dist-body" role="group" aria-label="Distance Between Places"'+(dOpen?'':' hidden')+'><div class="drow"><div class="dfld"><label for="dist-from">From</label><select id="dist-from" data-dsel="from">'+distOpts(dFrom)+'</select></div><button class="chip dswap" data-dist="swap" aria-label="Swap places" title="Swap places"><span aria-hidden="true">⇄</span></button><div class="dfld"><label for="dist-to">To</label><select id="dist-to" data-dsel="to">'+distOpts(dTo)+'</select></div></div><p class="dres" id="dist-res" role="status" aria-live="polite"></p><p class="dnote">Straight-line distance between the locations as placed on this map. This is not an ancient road or travel route.</p></div>';
+ c.innerHTML=h;distRes()}
+function distRes(){var r=document.getElementById('dist-res');if(!r)return;var m=distMsg();r.textContent=m.t;r.classList.toggle('has',m.r)}
+function distSet(){var f=document.getElementById('dist-from'),t=document.getElementById('dist-to');if(f)f.value=dFrom||'';if(t)t.value=dTo||''}
+function distToggle(){dOpen=!dOpen;if(dOpen&&cur&&(!dFrom||dAuto)){dFrom=cur.id;dAuto=true;if(dTo===dFrom)dTo=null}distUI();if(dOpen){var s=document.getElementById(dFrom?'dist-to':'dist-from');if(s&&window.innerWidth>900)s.focus({preventScroll:true})}else{var b=document.querySelector('.dtog');if(b)b.focus({preventScroll:true})}}
+function distSwap(){var x=dFrom;dFrom=dTo;dTo=x;dAuto=false;distSet();distRes()}
 function chips(){
  if(M.regional){var rg='<span class="lab">Explore by Region</span>';M.phases.forEach(function(p){rg+='<button class="chip" data-region="'+p.id+'" aria-pressed="'+(reg===p.id)+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});rg+='<button class="chip" data-reset="1">Show All Places</button>';document.getElementById('phases').innerHTML=rg;
   document.getElementById('nowctl').innerHTML='<button class="chip'+(nowOn?' on':'')+'" data-now="1">'+(nowOn?'Hide Modern Locations':'Show Modern Locations')+'</button>';
@@ -158,7 +178,7 @@ function maps(){var h='',gs=[],by={};D.maps.forEach(function(m){if(!by[m.group])
  var SUB={'Lands and Empires':'The land and the powers around it','Routes into the Promised Land':'Egypt, Sinai and Canaan','Bible Story Maps':'Four stories on the land','The Book of Acts':'Antioch, Cyprus and the coast','The Seven Churches':'Patmos and Asia'};
  gs.forEach(function(g){h+='<div class="mgrp"><h3>'+e(g)+'</h3><small>'+e(SUB[g]||'')+'</small>';by[g].forEach(function(m){h+='<button class="chip" data-map="'+m.id+'" aria-pressed="'+(M&&M.id===m.id)+'">'+e(m.tab)+'</button>'});h+='</div>'});
  document.getElementById('maps').innerHTML=h}
-function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEach(function(p){PH[p.id]=p});hidden={};accOpen={};cur=null;reg=null;view=M.start;PL={};PLK=[];
+function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEach(function(p){PH[p.id]=p});hidden={};accOpen={};dOpen=false;dFrom=null;dTo=null;dAuto=false;cur=null;reg=null;view=M.start;PL={};PLK=[];
  ST.forEach(function(s){s.x=X(s.lon);s.y=Y(s.lat);var k=s.lat+','+s.lon;if(!PL[k]){PL[k]={k:k,x:s.x,y:s.y,name:s.label.split(/[:,]/)[0],stops:[]};PLK.push(k)}PL[k].stops.push(s);s.pk=k});
  document.getElementById('mtitle').textContent=M.title;document.getElementById('msub').textContent=M.sub;
  var mi=document.getElementById('mintro');mi.hidden=!(M.guided||M.regional);mi.textContent=(M.guided||M.regional)?M.intro:'';document.getElementById('map').classList.toggle('guided',!!M.guided);document.getElementById('map').classList.toggle('regional',!!M.regional);document.getElementById('route').classList.toggle('regional',!!M.regional);
@@ -168,7 +188,7 @@ function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEac
  document.getElementById('rsub').textContent=M.regional?ST.length+' places in '+M.phases.length+' regions. Numbers identify map markers; they do not indicate a route, order, or date.':ST.length+' stops in '+M.phases.length+' parts. Dates on the timeline are approximate; the text gives order and lengths of time, not calendar dates.';
  var nc='';M.silent.concat(D.glob.filter(function(x){return !((M.guided||M.regional)&&x.indexOf('Then and Now')>=0)})).forEach(function(x){nc+='<li>'+e(x)+'</li>'});document.getElementById('nc').innerHTML=nc;
  var pa='<h2 class="section-title" style="margin-top:20px">'+e(M.title)+'</h2>';ST.forEach(function(s){pa+=(M.regional?rcard(s,true):M.guided?card(s,true):visit(s,true))});document.getElementById('printall').innerHTML=pa;
- maps();chips();seq();panel();draw();if(!keep)try{history.replaceState(null,'','#'+id)}catch(x){}}
+ maps();chips();distUI();seq();panel();draw();if(!keep)try{history.replaceState(null,'','#'+id)}catch(x){}}
 function setView(v){view=v;chips();draw()}
 function select(id,scroll){var s=null;ST.forEach(function(x){if(x.id===id)s=x});if(!s)return;cur=s;
  if(hidden[s.ph]){hidden[s.ph]=false;chips()}
@@ -181,7 +201,8 @@ function init(){
  D.maps.forEach(function(m){if(m.id===h)first=m.id;m.stops.forEach(function(s){if(s.id===h){first=m.id;go=s.id}})});
  setMap(first,true);if(go)select(go,false);
  document.addEventListener('click',function(ev){
-  var t=ev.target.closest('[data-map],[data-reset],[data-all],[data-pk],[data-ph],[data-now],[data-view],[data-go],[data-nav],[data-region],[data-gop],[data-acc]');if(!t)return;
+  var t=ev.target.closest('[data-map],[data-reset],[data-all],[data-pk],[data-ph],[data-now],[data-view],[data-go],[data-nav],[data-region],[data-gop],[data-acc],[data-dist]');if(!t)return;
+  if(t.dataset.dist){if(t.dataset.dist==='swap')distSwap();else distToggle();return}
   if(t.dataset.acc){var id=t.dataset.acc,o=!accOpen[id];accOpen[id]=o;t.setAttribute('aria-expanded',o);t.querySelector('.chev').textContent=o?'▾':'▸';var ul=document.getElementById('rg-'+id);if(ul)ul.hidden=!o;return}
   if(t.dataset.map){setMap(t.dataset.map);document.getElementById('map').scrollIntoView();return}
   if(t.dataset.region){regionSel(t.dataset.region,!!t.dataset.from);return}
@@ -194,6 +215,7 @@ function init(){
   if(t.dataset.nav){var i=cur.n-1+parseInt(t.dataset.nav,10);if(i>=0&&i<ST.length)select(ST[i].id,true);return}
   if(t.dataset.ph){hidden[t.dataset.ph]=!hidden[t.dataset.ph];chips();draw();return}
   if(t.dataset.view){setView(t.dataset.view)}});
+ document.addEventListener('change',function(ev){var t=ev.target;if(!t.dataset||!t.dataset.dsel)return;if(t.dataset.dsel==='from'){dFrom=t.value||null;dAuto=false}else dTo=t.value||null;distRes()});
  document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('mk')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(draw,150)})}
 init()})();
