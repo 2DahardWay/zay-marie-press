@@ -35,7 +35,24 @@ for k,cd in getattr(S,'CARDS',{}).items():
         if norm(p) not in corp: print('PERSON NOT IN PASSAGES',k,p); errs+=1
     for p in cd.get('places',[])+cd.get('events',[]):
         if norm(p) not in corp and not re.search('“',p): print('  note (place/event label, review by hand):',k,p)
-    for f in ('where','when','why','events','david','narr'):
-        for q in re.findall(r'“([^”]+)”',' '.join(cd.get(f,[])) if f=='events' else cd.get(f,'')):
+    for f in ('where','when','why','events','david','narr','role','says','ctx'):
+        v=cd.get(f,'')
+        if f=='says' and isinstance(v,list): v=' '.join(x[1] for x in v)
+        for q in re.findall(r'“([^”]+)”',' '.join(v) if f=='events' else v):
             if norm(q) not in corp: print('QUOTE?',k,f,q); errs+=1
+# Passage Geography movements: quotes in change/strip must be in the movement's own passage; roles name only places that exist
+for m in S.MAPS:
+    for v in m.get('moves',[]):
+        corp=norm(' '.join(t for _,_,t in text(v['ref'])))
+        if not text(v['ref']): print('MISSING move',v['ref']); errs+=1
+        for f in ('change','strip','title'):
+            for q in re.findall(r'“([^”]+)”',v[f]):
+                if norm(q) not in corp: print('QUOTE?',v['id'],f,q); errs+=1
+        for sid,role in v['places']:
+            if sid not in ids: print('UNKNOWN place in move',v['id'],sid); errs+=1
+            else:
+                refs=ids[sid][7]; pc=norm(' '.join(t for r in refs for _,_,t in text(r)))
+                # the stop's own passages must include the movement's verses
+                mv=set(vn for _,vn,_ in text(v['ref'])); sv=set(vn for r in refs for _,vn,_ in text(r))
+                if not (mv & sv): print('MOVE/PLACE passages do not meet',v['id'],sid); errs+=1
 print('stops',len(S.S),'errs',errs)

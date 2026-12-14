@@ -113,12 +113,28 @@ M(id='elijah',group='Bible Story Maps',tab='Elijah and Elisha',title='Elijah and
   intro="The map follows Elijah’s ministry in the north, the transition at the Jordan in which Elijah is taken up and Elisha takes up his mantle, and then Elisha’s ministry through Israel and into Syria. Each of the 18 scenes says whose ministry it belongs to.",
   silent=["Kings dates events by the reigns of kings, not by calendar years; the map keeps the order of the accounts, and the numbers are the atlas’s scene order.","The text calls Elijah “the Tishbite” and says he was “of the inhabitants of Gilead” (1 Kings 17:1); it names no town for his home. The brook Cherith, Abelmeholah and Horeb are named without a fixed site. The Tishbe, Cherith, Abel-meholah and Jordan markers are Inferred placements, and the Horeb marker follows the traditional Sinai site without claiming that the text locates the mount.","The text names the Jordan and says Elijah and Elisha “stood by Jordan” (2 Kings 2:7); it does not fix the point where they crossed or where Elijah was taken up. The Jordan marker is an atlas placement near Jericho.","1 Kings 21 follows the events of 1 Kings 19–20 in the text, but the atlas assigns no interval the text does not supply. The numbers give the textual order of the selected scenes and are not a dated chronology.","Jezreel, Bethel and Jericho each appear twice because different scenes occur there. Each has one marker with a scene count, and each scene has its own card.","A place tagged Named is named in the text. That does not mean its exact ancient site is fixed.","Lines connect the atlas’s ministry sequence. They do not claim to reconstruct every movement or an exact ancient road."])
 M(id='acts11',group='The Book of Acts',tab='Acts 11:19–26',title='Antioch, Cyprus and Phenice',sub='The places named in Acts 11:19–26',
-  bbox=(31.2,37.6,21.0,37.4),coarse=False,legs=False,start='region',vorder=['region','whole'],
+  bbox=(31.2,37.6,21.0,37.4),coarse=False,legs=False,start='region',vorder=['region','whole'],pg=True,
   views={'region':('Phenice, Cyprus and Antioch',(31.3,37.5,31.6,37.2)),'whole':('With Cyrene',(31.0,37.6,21.0,37.4))},
-  phases=[('J','Jerusalem','Acts 11:19, 22','#e8e8e0'),('P','Named in Acts 11:19–20','Phenice, Cyprus, Cyrene','#d4af37'),('A','Antioch','Acts 11:20–26','#4f9de8'),('T','Tarsus','Acts 11:25–26','#b07be0')],
-  when=[('The scattering','“The persecution that arose about Stephen” (Acts 11:19)'),('Antioch','The Grecians hear; a great number believe (Acts 11:20–21)'),('Barnabas sent','From the church in Jerusalem (Acts 11:22)'),('A whole year','Barnabas and Saul at Antioch (Acts 11:26)')],
-  intro="Acts 11:19–26 names six places: Jerusalem, Phenice, Cyprus, Antioch, Cyrene and Tarsus. This map sets them side by side, so a reader can see how near Phenice, Cyprus and Antioch lie to one another, and how far Cyrene is from all of them. The text names the places and not the roads, so the map draws no routes.",
-  silent=["The passage says the scattered believers travelled “as far as Phenice, and Cyprus, and Antioch.” It gives no route and no order of travel, so the map draws no lines between places.","Phenice and Cyprus are named as regions and no city is named in either, so their markers are placements.","Acts 11 gives no calendar date for the scattering or for the year at Antioch, and the map adds none."])
+  phases=[('R','Reached in verse 19','Phenice, Cyprus, Antioch','#d4af37'),('O','Home of some of the men','Cyprus, Cyrene (v. 20)','#e0884a'),('A','Where the developments gather','Antioch (vv. 19–26)','#4f9de8'),('J','The church that sent Barnabas','Jerusalem (v. 22)','#e8e8e0'),('T','Where Barnabas goes to seek Saul','Tarsus (v. 25)','#b07be0')],
+  moves=[
+   dict(id='m1',title='The scattering',strip='Believers scattered after “the persecution that arose about Stephen” (v. 19)',ref='Acts 11:19',vv='v. 19',
+    change='Persecution scatters believers, and they travel as far as Phenice, Cyprus and Antioch, speaking the word to none but Jews.',
+    places=[('a11-phenice','a place the scattered believers travelled as far as'),('a11-cyprus','a place the scattered believers travelled as far as'),('a11-antioch','a place the scattered believers travelled as far as')],
+    silent=['The verse names three places and gives no route or order among them.','It names no place for the persecution, so no marker shows where the scattering began.']),
+   dict(id='m2',title='Preaching at Antioch',strip='Men of Cyprus and Cyrene speak to the Grecians; a great number believe (vv. 20–21)',ref='Acts 11:20–21',vv='vv. 20–21',
+    change='Some of the scattered, “men of Cyprus and Cyrene,” come to Antioch and speak to the Grecians, preaching the Lord Jesus. Verse 19 says the word went to none but Jews; verse 20 says these men spoke to the Grecians. A great number believe.',
+    places=[('a11-antioch','where the men speak to the Grecians and a great number believe'),('a11-cyprus','named as where some of the men were from'),('a11-cyrene','named as where some of the men were from; no event is described there')],
+    silent=['The passage does not say where these men had preached before they came to Antioch, or when they left Cyprus or Cyrene.','It does not say more about who the Grecians were.']),
+   dict(id='m3',title='Barnabas sent',strip='The church in Jerusalem sends him as far as Antioch; he sees the grace of God (vv. 22–24)',ref='Acts 11:22–24',vv='vv. 22–24',
+    change='Tidings reach the church in Jerusalem, and the church sends Barnabas as far as Antioch. He sees the grace of God, is glad, exhorts them all, and much people is added to the Lord.',
+    places=[('a11-jerusalem','where the church hears the tidings and sends Barnabas'),('a11-antioch','where Barnabas is sent, sees the grace of God and exhorts them')],
+    silent=['The passage does not say how Barnabas travelled or how long it took.','It does not say how long the news took to reach the church.']),
+   dict(id='m4',title='Saul sought; a whole year',strip='Barnabas goes to Tarsus to seek Saul and brings him to Antioch; a year with the church (vv. 25–26)',ref='Acts 11:25–26',vv='vv. 25–26',
+    change='Barnabas goes to Tarsus to seek Saul, and when he has found him he brings him to Antioch. For a whole year they assemble with the church and teach much people, and the disciples are called Christians first in Antioch.',
+    places=[('a11-tarsus','where Barnabas goes to seek Saul'),('a11-antioch','where Barnabas brings Saul, and where the year and the name Christians are recorded')],
+    silent=['The passage does not say where Saul was found.','It gives no calendar date for the year, and no route between Antioch and Tarsus.'])],
+  intro="Acts 11:19–26 names six places. Each plays a different part in the passage: some are places the scattered believers reached, some are where men were from, one is where a church sent out Barnabas, and one is where Barnabas goes to seek Saul. This map shows what the passage says about each place. It draws no route among them, because the passage gives none.",
+  silent=["Acts 11:19–26 does not give a complete route among the places it names, so the map draws no route and no line between places.","The map does not infer the order in which the named places were reached. The believers “travelled as far as Phenice, and Cyprus, and Antioch,” and the verse gives no order among the three.","Distance on the map is orientation, not a travel claim. How far apart two places lie says nothing about whether, when or how anyone went between them.","A place a person came from is not automatically a place where something in the passage happens. Verse 20 names Cyprus and Cyrene as where some of the men were from, and the passage describes no event at Cyrene.","Phenice and Cyprus are named as regions, and no city is named in either. Their markers are the map’s placements and do not identify a city.","Where the text gives no precise site, the map’s placement adds no precision that Scripture does not give. A place tagged Named is named in the text; that does not mean its exact ancient site is fixed.","The passage gives no calendar date for the scattering, for the sending of Barnabas or for the whole year at Antioch, and the map adds none.","Modern names, where shown, are orientation aids and not claims about exact ancient sites. The map shows no modern borders, and it does not label the land of Israel or the West Bank by country."])
 M(id='churches',group='The Seven Churches',tab='The Seven Churches',title='The Seven Churches of Asia',sub='Patmos and the seven cities of Revelation 2–3',
   bbox=(36.95,39.55,25.85,29.85),start='whole',vorder=['north','whole'],
   views={'whole':('The seven cities',(36.95,39.55,25.85,29.85)),'north':('Pergamos, Thyatira, Sardis',(38.20,39.40,26.60,28.80))},
@@ -539,24 +555,24 @@ s('is-besor','F','The brook Besor','Wadi Gaza (proposed)',31.35,34.55,'I',["1 Sa
 
 
 # ---- ACTS 11 ----
-s('a11-jerusalem','J','Jerusalem','Jerusalem',31.78,35.22,'S',["Acts 11:19","Acts 11:22"],
- "The believers who were “scattered abroad upon the persecution that arose about Stephen” go out from here. When news of Antioch reaches “the church which was in Jerusalem,” the church sends Barnabas.",
- ["The verses do not say where the scattered believers started, or how long they travelled."])
-s('a11-phenice','P','Phenice','Coast of Lebanon, near Tyre and Sidon',33.45,35.40,'C',["Acts 11:19"],
- "The scattered believers travel “as far as Phenice, and Cyprus, and Antioch,” preaching the word “none but unto the Jews only.”",
- ["The text names the region Phenice and no city in it, so the marker is a placement on the coast.","The verse names the three places together and does not say the believers went to them in that order or by what road."])
-s('a11-cyprus','P','Cyprus','Cyprus',35.05,33.20,'C',["Acts 11:19","Acts 11:20"],
- "Cyprus is named twice. It is one of the places the scattered believers reach, and it is the home of some of them: “some of them were men of Cyprus and Cyrene.”",
- ["Acts 11 names the island and no city, so the marker is placed at the centre of the island."])
-s('a11-cyrene','P','Cyrene','Shahhat, Libya',32.82,21.86,'S',["Acts 11:20"],
- "Some of the men who come to Antioch are “men of Cyprus and Cyrene.” When they reach Antioch they speak “unto the Grecians, preaching the Lord Jesus.”",
- ["Cyrene lay on the coast of North Africa, far west of the other places on this map, so the whole-map view is needed to see it.","The verse names where these men came from. It does not say where they had preached before they reached Antioch."])
-s('a11-antioch','A','Antioch','Antakya, Turkey',36.20,36.16,'S',["Acts 11:20","Acts 11:21","Acts 11:26"],
- "In Antioch the men of Cyprus and Cyrene speak to the Grecians, and “the hand of the Lord was with them: and a great number believed, and turned unto the Lord.” Later “the disciples were called Christians first in Antioch.”",
- ["Acts 11 says only “Antioch.” The city on the Orontes in Syria is the one commonly identified with it, and Acts 13:14 names a second city, Antioch in Pisidia.","The text calls the hearers “the Grecians” and does not say more about who they were; this map does not decide that question."])
-s('a11-tarsus','T','Tarsus','Tarsus, Turkey',36.92,34.89,'S',["Acts 11:25","Acts 11:26"],
- "Barnabas departs “to Tarsus, for to seek Saul,” and when he has found him, “he brought him unto Antioch.” For a whole year they assemble with the church and teach “much people.”",
- ["Acts 11 gives no route between Antioch and Tarsus, and the map draws none."])
+s('a11-jerusalem','J','Jerusalem','Jerusalem',31.78,35.22,'S',["Acts 11:22"],
+ "Jerusalem is named once, in verse 22. “The church which was in Jerusalem” hears “tidings of these things,” and they “sent forth Barnabas, that he should go as far as Antioch.”",
+ ["Verse 19 gives the cause of the scattering as the persecution about Stephen and names no place for it, so the map does not make Jerusalem the starting point of the scattering.","The passage does not say how Barnabas travelled from Jerusalem to Antioch, or how long it took."])
+s('a11-phenice','R','Phenice','Coast of Lebanon, near Tyre and Sidon',33.45,35.40,'C',["Acts 11:19"],
+ "Phenice is one of the three places the scattered believers “travelled as far as,” preaching the word “to none but unto the Jews only.”",
+ ["The text names the region Phenice and no city in it, so the marker is a placement on the coast.","“As far as” gives the limit of the travel. The verse does not say the believers went to the three places in that order or by what road, and it describes no event in Phenice."])
+s('a11-cyprus','R','Cyprus','Cyprus',35.05,33.20,'C',["Acts 11:19","Acts 11:20"],
+ "Cyprus is named twice. It is one of the places the scattered believers “travelled as far as,” and it is named as where some of the men were from: “some of them were men of Cyprus and Cyrene.”",
+ ["Acts 11 names the island and no city, so the marker is placed at the centre of the island and the passage does not identify the point plotted.","The passage does not say what the believers did on the island, or that the men of Cyprus came to Antioch directly from it."])
+s('a11-cyrene','O','Cyrene','Shahhat, Libya',32.82,21.86,'S',["Acts 11:20"],
+ "Cyrene is named once, in verse 20, as where some of the men were from: “some of them were men of Cyprus and Cyrene.” These men, “when they were come to Antioch,” spoke “unto the Grecians, preaching the Lord Jesus.”",
+ ["The phrase “men of Cyprus and Cyrene” names where these men were from. It does not say when they left, or whether they were born there or lived there.","The passage gives no route between Cyrene and Antioch, and the map draws none. Cyrene lies far west of the other places, so the With Cyrene Map View is needed to see it; that distance is map orientation and not a travel claim."])
+s('a11-antioch','A','Antioch','Antakya, Turkey',36.20,36.16,'S',["Acts 11:19","Acts 11:20–24","Acts 11:25–26"],
+ "Antioch appears in every part of the passage: the scattered believers travel as far as it, men of Cyprus and Cyrene speak there, a great number believe, Barnabas is sent there, and Barnabas brings Saul there for a whole year.",
+ ["Acts 11 says only “Antioch.” The city on the Orontes in Syria is the one commonly identified with it, and the map follows that identification; another city of the same name is known.","The text calls the hearers “the Grecians” and does not say more about who they were; this map does not decide that question.","The passage gives no route to Antioch from any of the other places, and no calendar date for the year."])
+s('a11-tarsus','T','Tarsus','Tarsus, Turkey',36.92,34.89,'S',["Acts 11:25–26"],
+ "Barnabas goes “to Tarsus, for to seek Saul.” Verse 26 says that when he “had found him, he brought him unto Antioch.”",
+ ["The passage does not say where Barnabas found Saul, only that he went to Tarsus to seek him.","Verse 25 gives no route between Antioch and Tarsus, and the map draws none. The passage ends at Antioch, not at Tarsus."])
 
 GLOBAL_SILENT=["Placements are the map’s, not the text’s, wherever a stop is tagged Shown by the context or Inferred.","The “Then and Now” names are modern places near the ancient sites; they are an aid to finding the place, not a claim about the exact site.","The map shows no modern borders, and it does not label the land of Israel and the West Bank by country."]
 
@@ -859,4 +875,39 @@ CARDS.update({
 'e-samaria':dict(where="In the hill country of the north, south of Dothan. The text names Samaria.",persons=['Benhadad','the king of Israel']),
 'e-damascus':dict(where="North-east of Israel, beyond Galilee and the Jordan. The text names Damascus.",persons=['Hazael','Benhadad'],
  narr="Earlier context: see Horeb (scene 7), where the LORD speaks to Elijah about Hazael (1 Kings 19:15–17)."),
+})
+
+# Acts 11:19–26 passage cards (Passage Geography map). role = what the place does in the passage; rs = short role (aria); text = where the passage speaks of it;
+# says = what the passage says (a string, or a list of [verse, text]); ctx = optional; also = further layers the place belongs to. Quotes and persons are checked by chk.py.
+CARDS.update({
+'a11-jerusalem':dict(role='The place of the church that sends Barnabas (v. 22)',rs='the church that sent Barnabas',text='Acts 11:22',
+ where='In the hill country of Judah, inland from the Mediterranean coast.',
+ says='Jerusalem is named once. “The church which was in Jerusalem” hears “tidings of these things,” and they “sent forth Barnabas, that he should go as far as Antioch.” Verse 19 does not name Jerusalem: it gives the cause of the scattering as the persecution about Stephen and names no place for it.',
+ persons=['Barnabas']),
+'a11-phenice':dict(role='A region the scattered believers travelled as far as (v. 19)',rs='a region reached',text='Acts 11:19',
+ where='On the Mediterranean coast north of the Land of Israel. On this map, the marker represents the region and sits on the coast near Tyre and Sidon; Acts 11 names no city there.',
+ says='Verse 19 names Phenice with Cyprus and Antioch as the places the scattered believers “travelled as far as.” The verse says they preached the word “to none but unto the Jews only.” It does not say where in particular they preached, and it describes no event in Phenice.',
+ persons=[]),
+'a11-cyprus':dict(role='A region reached (v. 19), and named as where some of the men were from (v. 20)',rs='a region reached, and where some of the men were from',text='Acts 11:19–20',also=['O'],
+ where='An island in the eastern Mediterranean, off the coasts of Syria and Cilicia. On this map, the marker represents the island as a whole and sits at its centre; Acts 11 names no city on Cyprus.',
+ says='Verse 19 names Cyprus with Phenice and Antioch among the places the scattered believers “travelled as far as.” Verse 20 names it again: “some of them were men of Cyprus and Cyrene.” The passage names the island twice and describes no event on it.',
+ persons=[]),
+'a11-cyrene':dict(role='Named as where some of the men were from (v. 20); no event is described there',rs='where some of the men were from; no event described',text='Acts 11:20',
+ where='On the coast of North Africa, west of Egypt and far west of the other five places. Only the With Cyrene Map View shows it.',
+ says='Verse 20 says “some of them were men of Cyprus and Cyrene.” “Them” points back to the scattered believers of verse 19. The verse names Cyrene as where these men were from, and then says that “when they were come to Antioch” they spoke to the Grecians. Verse 19 does not list Cyrene among the places the believers travelled as far as, and the passage describes no event at Cyrene.',
+ persons=[]),
+'a11-antioch':dict(role='The central place of the passage: it appears in every one of its four movements',rs='the central place of the passage',text='Acts 11:19–26',also=['R'],
+ where='In Syria, near the north-east corner of the Mediterranean, inland from the coast.',
+ says=[['v. 19','Named with Phenice and Cyprus among the places the scattered believers “travelled as far as.”'],
+  ['v. 20','The men of Cyprus and Cyrene, “when they were come to Antioch,” speak “unto the Grecians, preaching the Lord Jesus.”'],
+  ['v. 21','“The hand of the Lord was with them: and a great number believed, and turned unto the Lord.”'],
+  ['v. 22','The church in Jerusalem sends Barnabas to go “as far as Antioch.”'],
+  ['vv. 23–24','Barnabas, when he came, saw “the grace of God,” was glad, and exhorted them “all, that with purpose of heart they would cleave unto the Lord”; “much people was added unto the Lord.”'],
+  ['v. 26','Barnabas brings Saul “unto Antioch.” “A whole year they assembled themselves with the church, and taught much people. And the disciples were called Christians first in Antioch.”']],
+ persons=['Barnabas','Saul'],
+ ctx='Antioch is the one place in the passage that appears in all four of its movements. The map keeps these developments on one card because the passage gathers them at one place.'),
+'a11-tarsus':dict(role='The place Barnabas goes to seek Saul (v. 25)',rs='where Barnabas goes to seek Saul',text='Acts 11:25–26',
+ where='In Cilicia, on the south coast of modern Turkey, north-west of Antioch.',
+ says='Verse 25 says, “Then departed Barnabas to Tarsus, for to seek Saul.” Verse 26 says that “when he had found him, he brought him unto Antioch.” The passage does not say where Saul was found, and it ends at Antioch.',
+ persons=['Barnabas','Saul']),
 })

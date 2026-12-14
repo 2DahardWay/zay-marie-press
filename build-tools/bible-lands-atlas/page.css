@@ -184,3 +184,23 @@ ul.silent{margin:0;padding-left:20px}ul.silent li{margin:6px 0}
 @media print{body.pmelijah #printall .scard.jp .facts{display:flex;flex-direction:column}body.pmelijah #printall .scard.jp .facts dt,body.pmelijah #printall .scard.jp .facts dd{margin-left:0}}
 @media print{body.pmelijah #printall .scard.jp .opn{break-inside:avoid;page-break-inside:avoid;display:flow-root;border-bottom:1px solid transparent}body.pmelijah #printall .scard.jp .opn .facts{margin-bottom:0}body.pmelijah #printall .scard.jp .opn .facts dt,body.pmelijah #printall .scard.jp .opn .facts dd{margin-left:0}}
 @media print{body.pmelijah #printall .sjp{break-after:auto;page-break-after:auto}body.pmelijah #printall .sjp>h3,body.pmelijah #printall .sjp>.sub{break-after:avoid}}
+
+/* Acts 11:19–26 passage geography (maps flagged pg; the map also carries .regional for the shared controls) */
+.pg .plist small.rl{display:block;font:13px/1.4 Arial,sans-serif;font-weight:400;color:var(--dim);margin-top:2px;text-align:left}
+.pg .plist .btn{align-items:flex-start}.pg .plist .btn>span:first-child{display:block;text-align:left}
+.pg .pgsay{list-style:none;margin:0;padding:0}.pg .pgsay li{margin:6px 0}.pg .pgsay b{color:var(--gold)}
+.pg .pgseq button{align-items:center;min-height:44px}
+.pg .pgseq .pgn{display:block}.pg .pgseq .pgn b{display:block;color:var(--white)}.pg .pgseq .pgn small{display:block;font-size:13px;color:var(--dim);font-weight:400;margin-top:2px}
+.pg .tl .tlb[aria-current=step] b:before{content:"● "}
+.pg .rlist{list-style:none;margin:0;padding:0}.pg .rlist li{margin:6px 0}.pg .rbtn small{color:var(--dim);font-weight:400}
+.relres{margin:14px 0 0;font-size:15px;color:#cfd6e4}.relres[hidden]{display:none}.relres b{color:var(--white)}.relres a{color:var(--gold)}
+@media print{.relres,.relres a,.relres b{color:#222!important}.relres a{text-decoration:underline}}
+
+@media print{body.pmacts .hero{padding-top:6px}body.pmacts .hero p{margin:4px 0;font-size:10pt;line-height:1.35}body.pmacts #limits{padding-top:2px}body.pmacts #limits li{font-size:9pt;line-height:1.3;margin:3px 0}body.pmacts #limits .section-title{margin-top:6px}body.pmacts .nc{padding:10px 16px}
+body.pmacts #printall .jp h4{break-after:avoid;page-break-after:avoid}body.pmacts #printall .jp dt{break-after:avoid;page-break-after:avoid}body.pmacts #printall .jp .orient{font-size:8.5pt;line-height:1.3}
+body.pmacts #printall .pgcard.jp,body.pmacts #printall .pgmove.jp{break-inside:avoid;page-break-inside:avoid}body.pmacts #printall .jpst.pgmvp{margin:0}
+body.pmacts #printall .jp .evl,body.pmacts #printall .jp .pgsay{color:#222}body.pmacts #printall .jp .pgsay b{color:#8a620f}body.pmacts #printall .jp .stepline{display:none}
+body.pmacts .relres{break-inside:avoid;margin:8px 0}}
+@media print{body.pmacts #printall .jp b,body.pmacts #printall .jp strong,body.pmacts #printall .jp .pgsay b{color:#111!important}body.pmacts #printall .jp .pgsay b{color:#8a620f!important}body.pmacts #mintro,body.pmacts .section-sub,body.pmacts .sub{color:#333!important}
+body.pmacts #printall .pgcard.jp,body.pmacts #printall .pgmove.jp{display:flow-root;border-bottom:1px solid #aaa}body.pmacts #printall .jp .facts{display:flex;flex-direction:column}body.pmacts #printall .jp .facts dt,body.pmacts #printall .jp .facts dd{margin-left:0}
+body.pmacts #printall .jp .rl{color:#444}}
