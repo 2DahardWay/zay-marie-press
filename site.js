@@ -437,5 +437,7 @@ if(document.body.classList.contains('digital-studies-page')){
     [].forEach.call(document.querySelectorAll('a.com-bundle-link, a.library-action, .collection-card a[href*="cart_links"]'), wireBundle);
     headerCart();
   }
+  function loadSH() { if (document.querySelector('.rq-tbl') && !document.querySelector('script[src^="scroll-hint.js"]')) { var sh = document.createElement('script'); sh.src = 'scroll-hint.js?v=20261213-sh1'; document.head.appendChild(sh); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadSH); else loadSH();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
