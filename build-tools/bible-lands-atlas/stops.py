@@ -76,10 +76,21 @@ M(id='samson',group='Bible Story Maps',tab='Samson',title='Samson',sub='Zorah to
 M(id='ruth',group='Bible Story Maps',tab='Ruth',title='Ruth',sub='Moab and Bethlehem',
   bbox=(31.25,31.95,35.05,36.05),start='whole',vorder=['bethlehem','whole'],
   views={'whole':('Moab and Bethlehem',(31.25,31.95,35.05,36.05)),'bethlehem':('Bethlehem',(31.65,31.76,35.15,35.26))},
+  story=True,hero='Ruth',unit='scene',pn=True,begin='Begin in Moab',
   phases=[('A','In Moab','Ruth 1:1–5','#aab4c4'),('B','The Road Back','Ruth 1:6–22','#d4af37'),('C','In Bethlehem','Ruth 2–4','#4f9de8')],
-  when=[('A famine','“In the days when the judges ruled” (Ruth 1:1)'),('Barley harvest','Ruth 1:22; 2:23'),('Obed born','Ruth 4:13–17')],
-  intro="Ruth is a short book about two journeys: Elimelech’s family goes east into Moab, and Naomi and Ruth come back to Bethlehem. The whole account fits on one small map.",
-  silent=["The book dates itself only to “the days when the judges ruled,” and the map adds no calendar date.","Where Ruth gleaned and where Boaz’s threshing floor lay are not named beyond Bethlehem; the markers are placements."])
+  stages={
+   'A':dict(where="The opening of Ruth’s story (Ruth 1:1–5): a famine sends a family from Bethlehemjudah into the country of Moab, where the sons marry women of Moab and the men die.",
+    geo="One scene, on the plateau east of the Dead Sea. The text names the country of Moab and no town in it, so the marker is a placement."),
+   'B':dict(where="The return (Ruth 1:6–22): Naomi hears in Moab that the LORD has visited his people and sets out, Orpah goes back, and Naomi and Ruth come to Bethlehem.",
+    geo="One scene, and the only large movement on the map. The marker is a placement between Moab and Bethlehem, near the Dead Sea. The text names no road and no stops on the way."),
+   'C':dict(where="The rest of the book (Ruth 2–4) stays at Bethlehem: Ruth gleans in the barley harvest, goes to Boaz at the threshing floor, and Boaz settles the matter of the nearer kinsman in the gate.",
+    geo="Three scenes in one setting. They share the Bethlehem marker, and each has its own card. The text names the town; it does not say where in or around it the field, the threshing floor or the gate lay, and the map does not place the three apart."),
+  },
+  when=[('A famine','“In the days when the judges ruled” (Ruth 1:1)',['ru-moab']),('Barley harvest','Ruth 1:22; 2:23',['ru-road','ru-fields']),('Obed born','Ruth 4:13–17',['ru-gate'])],
+  startp="Follow the story from Moab, along the return to Bethlehem, and through the Bethlehem scenes of harvest, the threshing floor, and the city gate.",
+  tlnote="Where? On the map. When in the story? Along this strip. The book dates itself only to “the days when the judges ruled” and gives no calendar dates. A part of the strip is marked when the scene’s own passage states it. Choose a part of the strip to go to its first scene.",
+  intro="The mapped story makes one large movement, from Moab back to Bethlehem. After that its scenes stay in the setting of Bethlehem: the barley harvest, the threshing floor and the gate.",
+  silent=["The book dates itself only to “the days when the judges ruled,” and the map adds no calendar date.","The text names the country of Moab and no town in it, and it names no stops on the way back. The markers for Moab and for the return are placements.","The text does not name the field where Ruth gleaned, and it does not fix the site of the threshing floor or the gate. Separate scenes around Bethlehem do not mean Scripture fixes a precise site for every scene. The last three scenes share one marker, and each has its own card.","Lines connect the atlas’s story sequence. They do not claim to reconstruct every movement or an exact ancient road."])
 M(id='elijah',group='Bible Story Maps',tab='Elijah and Elisha',title='Elijah and Elisha',sub='Gilead, Carmel, Horeb and the Jordan',
   bbox=(28.30,33.75,33.60,36.60),start='north',vorder=['jordan','north','whole'],
   views={'north':('Israel and Syria',(31.00,33.75,33.90,36.60)),'jordan':('The Jordan valley',(31.70,32.65,35.05,35.95)),'whole':('From Horeb to Damascus',(28.30,33.75,33.60,36.60))},
@@ -290,8 +301,8 @@ s('ru-floor','C','The threshing floor','Bethlehem, West Bank',31.70,35.20,'I',["
  "Naomi sends Ruth to Boaz while he “winnoweth barley to night in the threshingfloor.” Ruth asks him to spread his skirt over her, “for thou art a near kinsman.”",
  ["The threshing floor is not located beyond the town."])
 s('ru-gate','C','The gate of Bethlehem','Bethlehem, West Bank',31.70,35.20,'S',["Ruth 4:1–17"],
- "Boaz sits in the gate with ten elders. The nearer kinsman declines, and the people say, “We are witnesses.” Obed is born and is “the father of Jesse, the father of David.” Study 82 reads the kinsman-redeemer in full.",
- ["The text says nothing of what happens to the nearer kinsman afterward."])
+ "Boaz sits in the gate with ten elders. The nearer kinsman declines, and the people say, “We are witnesses.” Obed is born and is “the father of Jesse, the father of David.”",
+ ["The text says nothing of what happens to the nearer kinsman afterward. It does not place the birth of Obed or the women’s words to Naomi at the gate."])
 
 # ---- ELIJAH ----
 s('e-tishbe','A','Tishbe in Gilead','Gilead, Jordan (placement)',32.42,35.80,'I',["1 Kings 16:29–33","1 Kings 17:1"],
@@ -777,4 +788,18 @@ CARDS.update({
 # restated the In Scripture text above it; Mount Tabor orientation made less precise.
 for _k,_v in CARDS.items():
     if _k.startswith('is-'): _v.pop('events',None)
+# Ruth story cards (Bible Story Map). where = the map's orientation; persons are checked against the stop's own passages by chk.py;
+# narr = "In Ruth’s Story", written only where it adds text-grounded narrative orientation beyond What Happens Here (omitted otherwise).
+CARDS.update({
+'ru-moab':dict(where="On this map, the marker is on the plateau east of the Dead Sea. The text names the country of Moab and no town in it.",persons=['Elimelech','Naomi','Mahlon','Chilion','Orpah','Ruth'],
+ narr="Ruth is first named here, as one of two women of Moab whom Naomi’s sons marry (Ruth 1:4)."),
+'ru-road':dict(where="On this map, the marker stands for the return from Moab to Bethlehem and is placed near the Dead Sea, between the two. The text says they “went on the way” and gives no road and no stops.",persons=['Naomi','Ruth','Orpah'],
+ narr="Orpah goes back to her people while Ruth clings to Naomi (Ruth 1:14–15). The two arrive “in the beginning of barley harvest” (Ruth 1:22), the time of the next scene."),
+'ru-fields':dict(where="At Bethlehem. The text names the town and does not say where Ruth’s field lay; the map uses the one Bethlehem marker.",persons=['Ruth','Boaz','Naomi'],
+ narr="Boaz is introduced here as “of the family of Elimelech” (Ruth 2:1), and Naomi says he is “one of our next kinsmen” (Ruth 2:20)."),
+'ru-floor':dict(where="On this map, the marker is the Bethlehem marker. The text puts Boaz at “the threshingfloor” and gives no site, so this is a placement and not a located threshing floor.",persons=['Ruth','Boaz','Naomi'],
+ narr="Boaz tells Ruth that “there is a kinsman nearer than I” (Ruth 3:12), the matter he takes up in the next scene."),
+'ru-gate':dict(where="At Bethlehem. The text names “the gate” and does not fix its site; the map uses the one Bethlehem marker.",persons=['Boaz','Ruth','Naomi','the elders'])
+})
+
 CARDS['is-tabor']['where']='In the north of the Land, between the Jezreel plain and the sea of Chinnereth.'

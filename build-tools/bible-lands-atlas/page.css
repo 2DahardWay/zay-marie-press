@@ -169,3 +169,4 @@ ul.silent{margin:0;padding-left:20px}ul.silent li{margin:6px 0}
 @media print{#printall .sjp{break-inside:avoid;break-after:avoid}#printall .scard.jp .chead,#printall .scard.jp h3,#printall .scard.jp .sub,#printall .scard.jp .facts dt{break-after:avoid}#printall .scard.jp .chead{break-inside:avoid}}
 @media print{body.sprint .footer{padding:8px 0 0;font-size:9pt;break-inside:avoid}body.sprint #printall{padding-bottom:0}}
 @media print{body.pmsamson .hero{padding-top:28px}body.pmsamson #limits{padding-top:14px}}
+@media print{body.pmruth .hero{padding-top:6px}body.pmruth #limits{padding-top:2px}body.pmruth #printall .scard.jp summary{break-after:avoid;page-break-after:avoid}body.pmruth #printall .scard.jp .orient{font-size:8pt;line-height:1.3;margin:6px 0}body.pmruth #printall .scard.jp h4{break-after:avoid;page-break-after:avoid}}
