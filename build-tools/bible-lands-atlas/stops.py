@@ -59,11 +59,20 @@ M(id='david',group='Bible Story Maps',tab='David',title='David',sub='From Bethle
   silent=["The text gives lengths of reigns but not dates; the map keeps the order of events and nothing more.","Several sites (Adullam, Ziklag, Nob) have proposed locations, each marked on the map as a placement.","Lines connect the atlas’s story sequence. They do not claim that Scripture describes a direct journey between every pair of displayed places or that the line follows an ancient road."])
 M(id='samson',group='Bible Story Maps',tab='Samson',title='Samson',sub='Zorah to Gaza',
   bbox=(31.35,31.95,34.30,35.30),start='whole',vorder=['coast','whole'],
-  views={'whole':('The whole story',(31.35,31.95,34.30,35.30)),'coast':('Gaza and Ashkelon',(31.35,31.80,34.30,34.80))},
+  views={'whole':('The whole map',(31.35,31.95,34.30,35.30)),'coast':('Gaza and Ashkelon',(31.35,31.80,34.30,34.80))},
+  story=True,hero='Samson',unit='scene',
   phases=[('A','The Call and the Feats','Zorah to Etam','#d4af37'),('B','The Betrayal and the End','Sorek and Gaza','#e5534b')],
-  when=[('Under the Philistines','Forty years (Judges 13:1)'),('Samson judged Israel','Twenty years (Judges 15:20; 16:31)')],
-  intro="Samson’s life runs along one border: Israel’s hill country on one side, the Philistine plain on the other. The map follows him from Zorah on the edge of Dan to Gaza on the coast.",
-  silent=["The Book of Judges gives no calendar dates; the map shows the order of the accounts.","Etam, Lehi and the valley of Sorek are named but not fixed, and each is marked as a placement."])
+  stages={
+   'A':dict(where="The first half of Samson’s story on this map (Judges 13–15): the announcement of his birth and the Spirit’s first moving at Zorah, his dealings with the Philistines at Timnath and Ashkelon, and the binding at Etam and the jawbone at Lehi.",
+    geo="The four scenes lie between the hill country and the coast: Zorah in the foothills west of Jerusalem, Timnath a little west of it, Ashkelon on the coast, and Etam and Lehi in the hills of Judah, where the marker is a placement."),
+   'B':dict(where="The last part of Samson’s story on this map (Judges 16): Gaza at night, Delilah in the valley of Sorek, and the return to Gaza as a prisoner.",
+    geo="The three scenes lie at the two ends of the map: Gaza on the coast, and the valley of Sorek near Zorah, where the marker is a placement. Gaza is the setting of two of the three scenes."),
+  },
+  when=[('Under the Philistines','Forty years (Judges 13:1)',['sm-zorah']),('Samson judged Israel','Twenty years (Judges 15:20; 16:31)',['sm-etam','sm-gaza2'])],
+  startp="Follow Samson from Zorah through the places connected with his conflicts with the Philistines, to Gaza and the valley of Sorek, and to Gaza again.",
+  tlnote="Where? On the map. When in the story? Along this strip. The text gives the lengths of the two periods, not calendar dates, and does not say how the twenty years fall within the forty. A part of the strip is marked when the scene’s own passage states it. Choose a part of the strip to go to its first scene.",
+  intro="The mapped story moves between places in Israel’s hill country and places connected with the Philistines on the coastal plain, from Zorah to Gaza.",
+  silent=["The Book of Judges gives no calendar dates; the map shows the order of the accounts.","Etam, Lehi and the valley of Sorek are named but not fixed, and each is marked as a placement.","Lines connect the atlas’s story sequence. They do not claim that Scripture describes a direct journey between every pair of displayed scenes or that the line follows an ancient road.","A place may appear more than once in the atlas’s story sequence when Scripture records different scenes there. Gaza is the setting of two scenes on this map, and each has its own card."])
 M(id='ruth',group='Bible Story Maps',tab='Ruth',title='Ruth',sub='Moab and Bethlehem',
   bbox=(31.25,31.95,35.05,36.05),start='whole',vorder=['bethlehem','whole'],
   views={'whole':('Moab and Bethlehem',(31.25,31.95,35.05,36.05)),'bethlehem':('Bethlehem',(31.65,31.76,35.15,35.26))},
@@ -249,7 +258,7 @@ s('sm-zorah','A','Zorah','Tzora, Israel',31.76,34.97,'S',["Judges 13:1–5","Jud
  "The children of Israel are delivered into the hand of the Philistines forty years. The angel tells Manoah’s wife “thou shalt conceive, and bear a son,” and the child “shall be a Nazarite unto God from the womb.” “The Spirit of the LORD began to move him at times in the camp of Dan between Zorah and Eshtaol.”",
  ["The map marks Zorah only; Eshtaol lies close by and is not marked separately."])
 s('sm-timnath','A','Timnath','Tel Batash, Israel',31.78,34.91,'S',["Judges 14:1–9","Judges 14:10–20"],
- "Samson sees a Philistine woman at Timnath. A lion comes against him, and “the Spirit of the LORD came mightily upon him.” At the wedding he puts a riddle, and he goes down to Ashkelon to pay the debt.",
+ "Samson sees a woman of the Philistines at Timnath and asks his father and mother to get her for him. A young lion roars against him, and “the Spirit of the LORD came mightily upon him.” At the feast he puts a riddle to the thirty companions.",
  ["The text names the town Timnath; the modern site is the usual identification."])
 s('sm-ashkelon','A','Ashkelon','Ashkelon, Israel',31.66,34.56,'S',["Judges 14:19"],
  "“He went down to Ashkelon, and slew thirty men of them,” and took their spoil.",
@@ -258,14 +267,14 @@ s('sm-etam','A','Etam and Lehi','Judean foothills, West Bank (placement)',31.70,
  "He burns the Philistines’ corn with foxes and firebrands. Men of Judah bind him at “the top of the rock Etam.” At Lehi “a new jawbone of an ass” is in his hand, and he slays a thousand men. God clave a hollow place, and water came out.",
  ["Neither Etam nor Lehi has a fixed site; the marker is a placement in Judah’s foothills."])
 s('sm-gaza1','B','Gaza: the gates','Gaza, Gaza Strip',31.50,34.46,'S',["Judges 16:1–3"],
- "He goes to Gaza and, at midnight, takes “the doors of the gate of the city,” and carries them “up to the top of an hill that is before Hebron.”",
+ "He goes to Gaza, where the Gazites wait for him “all night in the gate of the city.” At midnight he takes “the doors of the gate of the city,” and carries them “up to the top of an hill that is before Hebron.”",
  ["The hill is described only as before Hebron."])
 s('sm-sorek','B','The valley of Sorek','Nahal Sorek, Israel',31.76,34.95,'I',["Judges 16:4–20"],
- "He loves Delilah “in the valley of Sorek,” and the lords of the Philistines offer her “eleven hundred pieces of silver.” After her third question he tells her, and “the LORD was departed from him.”",
+ "He loves Delilah “in the valley of Sorek,” and the lords of the Philistines promise her “eleven hundred pieces of silver” each. Three times his answer fails. Pressed daily, he “told her all his heart,” and “the LORD was departed from him.”",
  ["The valley of Sorek is named; the map’s marker is a placement along it."])
 s('sm-gaza2','B','Gaza: the temple of Dagon','Gaza, Gaza Strip',31.50,34.46,'S',["Judges 16:21–31"],
  "The Philistines put out his eyes and bring him down to Gaza. In Dagon’s house he prays, bows the pillars, and “the dead which he slew at his death were more than they which he slew in his life.” He had judged Israel twenty years.",
- ["The account names the house of Dagon at Gaza without giving its site."])
+ ["Judges 16 speaks of a great sacrifice to Dagon and of “the house” where the lords were gathered. It does not give the building’s site."])
 
 # ---- RUTH ----
 s('ru-moab','A','The country of Moab','Plateau east of the Dead Sea, Jordan',31.50,35.78,'C',["Ruth 1:1–5"],
@@ -549,6 +558,26 @@ CARDS.update({
 'd-hebron':dict(where="In the hill country of Judah, south of Bethlehem.",persons=['David']),
 'd-jerusalem':dict(where="In the hill country of Judah, north of Bethlehem and Hebron.",persons=['David'],
  david="The text sets the two reigns side by side: in Hebron David reigned over Judah seven years and six months, and in Jerusalem “thirty and three years over all Israel and Judah.”"),
+})
+
+
+# Samson story cards (Bible Story Map). where = the map's orientation; persons are checked against the stop's own passages by chk.py;
+# narr = "In Samson’s Story", written only where it adds text-grounded narrative orientation beyond What Happens Here (omitted otherwise).
+CARDS.update({
+'sm-zorah':dict(where="In the foothills on the western edge of the hill country, west of Jerusalem.",persons=['Samson','Manoah','the angel of the LORD'],
+ narr="Before Samson is born the angel says what the child will do: he “shall begin to deliver Israel out of the hand of the Philistines” (Judges 13:5)."),
+'sm-timnath':dict(where="In the foothills a little west of Zorah, where the hill country gives way to the plain.",persons=['Samson'],
+ narr="The text gives a reason for the match that Samson’s parents did not know: “it was of the LORD, that he sought an occasion against the Philistines: for at that time the Philistines had dominion over Israel” (Judges 14:4)."),
+'sm-ashkelon':dict(where="On the Mediterranean coast, north of Gaza.",persons=[],
+ narr="The spoil goes to the men who “expounded the riddle,” so this scene belongs to the account that begins at Timnath (Judges 14:19)."),
+'sm-etam':dict(where="On this map, the marker is in the hills of Judah, east of Timnath. The sites of the rock Etam and of Lehi are not fixed.",persons=['Samson','the men of Judah'],
+ narr="Three thousand men of Judah ask, “Knowest thou not that the Philistines are rulers over us?” and say they have come “to bind thee, that we may deliver thee into the hand of the Philistines” (Judges 15:11–12)."),
+'sm-gaza1':dict(where="On the Mediterranean coast, in the south of the Philistine plain.",persons=['Samson','the Gazites'],
+ narr="Samson goes to Gaza of his own accord: “Then went Samson to Gaza” (Judges 16:1). In the later scene at Gaza (scene 7) the Philistines bring him down to it (Judges 16:21)."),
+'sm-sorek':dict(where="On this map, the marker is placed along the valley of Sorek, west of Jerusalem and close to Zorah. The text names the valley, not a town in it.",persons=['Samson','Delilah','the lords of the Philistines'],
+ narr="Samson’s answer ties this scene to the first: “I have been a Nazarite unto God from my mother’s womb” (Judges 16:17), the word the angel used at Zorah (Judges 13:5)."),
+'sm-gaza2':dict(where="On the Mediterranean coast, at the same marker as scene 5.",persons=['Samson','the lords of the Philistines'],
+ narr="The account ends where it began. Samson is buried “between Zorah and Eshtaol in the buryingplace of Manoah his father” (Judges 16:31), the same ground where the Spirit first began to move him (Judges 13:25)."),
 })
 
 # The Land of Israel place cards (regional map). Fields: where (map orientation), events, persons, why.
