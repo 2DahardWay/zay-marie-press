@@ -33,9 +33,9 @@ for k,cd in getattr(S,'CARDS',{}).items():
     refs=ids[k][7]; corp=norm(' '.join(t for r in refs for _,_,t in text(r)))
     for p in cd['persons']:
         if norm(p) not in corp: print('PERSON NOT IN PASSAGES',k,p); errs+=1
-    for p in cd['places']:
-        if norm(p) not in corp: print('  note (place/event label, review by hand):',k,p)
-    for f in ('where','when','why'):
-        for q in re.findall(r'“([^”]+)”',cd[f]):
+    for p in cd.get('places',[])+cd.get('events',[]):
+        if norm(p) not in corp and not re.search('“',p): print('  note (place/event label, review by hand):',k,p)
+    for f in ('where','when','why','events'):
+        for q in re.findall(r'“([^”]+)”',' '.join(cd.get(f,[])) if f=='events' else cd.get(f,'')):
             if norm(q) not in corp: print('QUOTE?',k,f,q); errs+=1
 print('stops',len(S.S),'errs',errs)

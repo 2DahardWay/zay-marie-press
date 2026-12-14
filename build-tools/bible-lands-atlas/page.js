@@ -1,5 +1,5 @@
 (function(){
-var D=__DATA__,NS='http://www.w3.org/2000/svg',MP={},ST=[],PH={},cur=null,M=null,PR=null,view='whole',hidden={},nowOn=false,PL={},PLK=[];
+var D=__DATA__,NS='http://www.w3.org/2000/svg',MP={},ST=[],PH={},cur=null,M=null,PR=null,view='whole',hidden={},nowOn=false,PL={},PLK=[],reg=null;
 var LOC={S:['Named','Place named in the text'],C:['Shown by the context','Region named; the marker is a placement'],I:['Inferred','Site uncertain; the marker is a placement']};
 D.maps.forEach(function(m){MP[m.id]=m});
 function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -35,9 +35,47 @@ function timeline(){var h='';
  if(!M.guided){M.when.forEach(function(w){h+='<div><b>'+e(w[0])+'</b><span>'+e(w[1])+'</span></div>'});h+=''}
  else M.when.forEach(function(w,i){var s=ST[i];h+='<button class="tlb" data-go="'+s.id+'"'+(cur===s?' aria-current="step"':'')+'><b>'+e(w[0])+'</b><span>'+e(w[1])+'</span></button>'});
  document.getElementById('tl').innerHTML=h;
- var tn=document.getElementById('tlnote');tn.hidden=!M.guided;tn.textContent=M.guided?'Where? On the map. When in the story? Along this strip, in the order the powers enter the biblical record. Dates are approximate, the powers overlap, and the strip is not a succession in which each power replaced the one before. Choose a stop to move through the story.':''}
-function focusCard(){if(!M.guided)return;var h=document.querySelector('#panel h3');if(h)h.focus({preventScroll:true})}
-function panel(){var el=document.getElementById('panel');
+ var tn=document.getElementById('tlnote');tn.hidden=!(M.guided||M.regional);tn.textContent=M.regional?'These periods are secondary orientation. The Land is learned by region and place, and a place can matter in more than one period.':M.guided?'Where? On the map. When in the story? Along this strip, in the order the powers enter the biblical record. Dates are approximate, the powers overlap, and the strip is not a succession in which each power replaced the one before. Choose a stop to move through the story.':''}
+function focusCard(){if(!(M.guided||M.regional))return;var h=document.querySelector('#panel h3');if(h)h.focus({preventScroll:true})}
+
+function RGC(){return M.regional}
+function dirw(dx,dy){var a=Math.atan2(dy,dx)*180/Math.PI,n=['east','north-east','north','north-west','west','south-west','south','south-east'];return n[((Math.round(a/45)%8)+8)%8]}
+function nearby(s){var c=[];ST.forEach(function(o){if(o===s)return;var dy=(o.lat-s.lat)*111.2,dx=(o.lon-s.lon)*111.2*Math.cos(s.lat*Math.PI/180),d=Math.sqrt(dx*dx+dy*dy);if(d<=40)c.push({s:o,d:d,w:d<3?'close by':dirw(dx,dy)})});c.sort(function(a,b){return (a.d-(a.s.id==='is-jerusalem'?3:0))-(b.d-(b.s.id==='is-jerusalem'?3:0))});
+ var out=[];c.forEach(function(n){if(out.length>=4)return;if(n.d>=3&&out.some(function(m){if(m.d<3)return false;var dy=(m.s.lat-n.s.lat)*111.2,dx=(m.s.lon-n.s.lon)*111.2*Math.cos(n.s.lat*Math.PI/180);return Math.sqrt(dx*dx+dy*dy)<3}))return;out.push(n)});return out}
+function regPhase(id){return PH[id]}
+function regStops(id){return ST.filter(function(s){return s.ph===id})}
+function regView(id){var rs=regStops(id),ks=M.vkeys.slice().sort(function(a,b){var A=VW(a),B=VW(b);return A[2]*A[3]-B[2]*B[3]});
+ for(var i=0;i<ks.length;i++){var ok=rs.every(function(s){return inView(ks[i],X(s.lon),Y(s.lat))});if(ok)return ks[i]}return 'whole'}
+function rtag(s){return '<span class="tag t-'+s.loc+'">'+LOC[s.loc][0]+'</span>'}
+function rcard(s,print){var c=s.card,p=PH[s.ph],nb=nearby(s);
+ var h='<div class="gcard rcard" id="v-'+s.id+'"><div class="chead"><span class="pill" style="background:'+p.color+'">'+e(p.name)+'</span>'+rtag(s)+'</div>';
+ h+='<h3 tabindex="-1" id="ct-'+s.id+'">'+e(s.label)+'</h3><p class="sub">'+e(LOC[s.loc][1])+'</p><dl class="facts">';
+ h+=fact('Region',e(p.name)+(print?'':' <button class="lnk" data-region="'+s.ph+'">See all places in this region</button>'));
+ h+=fact('Where',e(c.where));
+ if(nb.length){h+='<dt>Nearby</dt><dd>';nb.forEach(function(n,i){h+=(print?(i?'; ':''):'')+(print?e(n.s.label):'<button class="lnk" data-gop="'+n.s.id+'">'+e(n.s.label)+'</button>')+' <span class="muted">('+n.w+')</span>'+(print?'':' ')});h+='</dd>'}
+ h+=fact('In Scripture',e(s.happens));
+ if(c.events&&c.events.length){h+='<dt>Key Events</dt><dd><ul class="evl">';c.events.forEach(function(x){h+='<li>'+e(x)+'</li>'});h+='</ul></dd>'}
+ if(c.persons&&c.persons.length)h+=fact('People',c.persons.map(e).join(', '));
+ h+=fact('Key Passages',s.passages.map(function(q){return e(q.ref)}).join(' · '));
+ h+=fact('Why This Place Matters',e(c.why));
+ if(nowOn||print)h+='<dt>Modern Location</dt><dd>'+e(s.now)+' <span class="muted">(an orientation aid, not an exact identification)</span></dd>';
+ h+='</dl><p class="orient">Region, Where and Nearby are the map’s orientation. In Scripture, People and the passages come from the text.</p><h4>Read the Passage</h4>';
+ s.passages.forEach(function(q){h+=pass(q,s.passages.length===1||print)});
+ if(s.silent.length){h+='<h4>What Scripture does not say</h4><ul class="silent">';s.silent.forEach(function(t){h+='<li>'+e(t)+'</li>'});h+='</ul>'}
+ return h+'</div>'}
+function rnav(s){return '<div class="nav2 gnav"><button class="btn alt" data-region="'+s.ph+'">← '+e(PH[s.ph].name)+'</button><button class="btn alt" data-reset="1">Back to the whole Land</button></div>'}
+function regionList(){var h='<ul class="rlist">';M.phases.forEach(function(p){var n=regStops(p.id).length;h+='<li><button class="btn alt rbtn" data-region="'+p.id+'" aria-pressed="'+(reg===p.id)+'"><i style="background:'+p.color+'"></i><span><b>'+e(p.name)+'</b> <small>'+e(p.sub)+' · '+n+' places</small></span></button></li>'});return h+'</ul>'}
+function rpanel(){var el=document.getElementById('panel');
+ if(cur){el.innerHTML=rcard(cur)+rnav(cur);return}
+ if(reg){var p=PH[reg],R=M.regions[reg],rs=regStops(reg),ix=M.phases.map(function(q){return q.id}).indexOf(reg),pv=M.phases[ix-1],nx=M.phases[ix+1];
+  var h='<div class="chead"><span class="pill" style="background:'+p.color+'">'+e(p.name)+'</span></div><h3 tabindex="-1">'+e(p.name)+'</h3><p class="sub">'+e(p.sub)+' · '+rs.length+' places</p><dl class="facts">'+fact('Where',e(R.where))+'<dt>Places on This Map</dt><dd><ul class="plist">';
+  rs.forEach(function(s){h+='<li><button class="btn alt" data-gop="'+s.id+'"><span>'+e(s.label)+'</span>'+rtag(s)+'</button></li>'});
+  h+='</ul></dd>'+fact('Why This Region Helps',e(R.why))+'</dl><p class="orient">Select any place to read about it. The regions are a grouping this map uses; the text does not draw them.</p>';
+  h+='<div class="nav2 gnav">'+(pv?'<button class="btn alt" data-region="'+pv.id+'">← '+e(pv.name)+'</button>':'')+'<button class="btn alt" data-reset="1">Back to the whole Land</button>'+(nx?'<button class="btn" data-region="'+nx.id+'">'+e(nx.name)+' →</button>':'')+'</div>';
+  el.innerHTML=h;return}
+ el.innerHTML='<h3 tabindex="-1">Explore the Land</h3><p class="sub">'+ST.length+' places · '+M.phases.length+' regions</p><p>Find the places the text names within their setting in the Land, and see how they lie beside one another.</p><p><button class="btn" data-region="'+M.phases[0].id+'">Explore by Region</button></p><p>Or choose any region below. You can also tap any marker, or any place in the list under the map, to go straight to it.</p>'+regionList()}
+function regionSel(id){reg=id;cur=null;view=regView(id);chips();timeline();draw();rpanel();seq();try{history.replaceState(null,'','#'+M.id)}catch(x){}focusCard();if(window.innerWidth<=900)document.querySelector('.mapbox').scrollIntoView({block:'start'})}
+function panel(){var el=document.getElementById('panel');if(M.regional){rpanel();return}
  if(M.guided){if(!cur){el.innerHTML='<h3 tabindex="-1">Follow the Biblical Story</h3><p class="sub">'+ST.length+' stops · '+e(M.span)+'</p><p>See how the Land sits among the major powers encountered throughout the biblical record.</p>'+stepline()+'<p><button class="btn" data-go="'+ST[0].id+'">Start with the Land</button></p><p class="orient">You can also tap any marker or any power above to go straight to it.</p>'}else el.innerHTML=card(cur)+gnav(cur);return}
  if(!cur){var f=ST[0],l=ST[ST.length-1];el.innerHTML='<h3>Start Anywhere</h3><p class="sub">'+ST.length+' stops on this map.</p><p>'+e(M.intro)+'</p><p>Tap a marker on the map, or choose a stop from the list below it. Each stop shows what happens there, the passage in the KJV, and what Scripture does not say about it.</p><p><button class="btn" data-go="'+f.id+'">Begin at '+e(f.label)+'</button> <button class="btn alt" data-go="'+l.id+'">Go to '+e(l.label)+'</button></p>';return}
  var pl=PL[cur.pk],i=cur.n-1,h='<h3>'+e(pl.name)+'</h3><p class="sub">'+(pl.stops.length>1?pl.stops.length+' stops here; the one you chose is open.':'Stop '+cur.n+' of '+ST.length)+'</p>';
@@ -80,7 +118,11 @@ function draw(){placed=[];VB=VW(view);var G=M.geo;
  PLK.forEach(function(k){var pl=PL[k],vs=pl.stops.filter(visible);if(!vs.length)return;if(!inView(view,pl.x,pl.y))return;
   var first=vs[0];
   var g=svgEl('g',{class:'mk',tabindex:0,role:'button','aria-label':pl.name+', stop'+(vs.length>1?'s ':' ')+vs.map(function(x){return x.n}).join(', '),'data-pk':k});
-  var sel=cur&&cur.pk===k;if(M.guided){g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:21*s,fill:'transparent'}));if(first.ph==='L')g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:16*s,fill:'none',stroke:'#d4af37','stroke-width':2.2*s,'stroke-dasharray':(4*s)+' '+(3*s)}));if(cur&&first.ph!==cur.ph&&first.ph!=='L')g.setAttribute('opacity',.42)}
+  var sel=cur&&cur.pk===k;if(M.regional){var nbm=cur?nearby(cur):[],isN=nbm.some(function(n){return n.s===first}),dm=1;if(cur){if(!(sel||isN))dm=(reg&&first.ph===reg)?.65:.35}else if(reg&&first.ph!==reg)dm=.35;
+  g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:21*s,fill:'transparent'}));if(dm<1)g.setAttribute('opacity',dm);
+  if(reg&&!cur&&first.ph===reg)g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:16.5*s,fill:'none',stroke:'#d4af37','stroke-width':2.2*s,'stroke-dasharray':(4*s)+' '+(3*s)}));
+  if(isN)g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:16*s,fill:'none',stroke:'#f7f7f2','stroke-width':1.6*s,'stroke-dasharray':(2.5*s)+' '+(3*s)}))}
+  if(M.guided){g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:21*s,fill:'transparent'}));if(first.ph==='L')g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:16*s,fill:'none',stroke:'#d4af37','stroke-width':2.2*s,'stroke-dasharray':(4*s)+' '+(3*s)}));if(cur&&first.ph!==cur.ph&&first.ph!=='L')g.setAttribute('opacity',.42)}
   if(Math.hypot(pl.px-pl.x,pl.py-pl.y)>4*s){g.appendChild(svgEl('line',{x1:pl.x,y1:pl.y,x2:pl.px,y2:pl.py,stroke:'#f7f7f2','stroke-width':1.2*s,opacity:.8}));g.appendChild(svgEl('circle',{cx:pl.x,cy:pl.y,r:2.6*s,fill:'#f7f7f2'}))}
   if(sel)g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:17*s,fill:'none',stroke:'#fff','stroke-width':2.2*s}));
   g.appendChild(svgEl('circle',{class:'body',cx:pl.px,cy:pl.py,r:11*s,fill:PH[first.ph].color,stroke:'#0b1628','stroke-width':2*s}));
@@ -99,33 +141,38 @@ function labels(svg,gs,s){
     if(nowOn){var fs2=10.5*s,w2=g._now.length*fs2*.56+4*s,r2=[pos[i][0],p.py+dy+h/2+0.5*s,pos[i][0]+w2,p.py+dy+h/2+fs2*1.25];if(free(r2)){placed.push(r2);g.appendChild(svgEl('text',{x:pos[i][0],y:p.py+dy+h/2+fs2*.95,'font-size':fs2,fill:'#8fe0e0','font-style':'italic','font-family':'Georgia,serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3*s,'stroke-linejoin':'round','pointer-events':'none'},g._now))}}
     break}}})}
 function chips(){
+ if(M.regional){var rg='<span class="lab">Explore by Region</span>';M.phases.forEach(function(p){rg+='<button class="chip" data-region="'+p.id+'" aria-pressed="'+(reg===p.id)+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});rg+='<button class="chip" data-reset="1">Show All Places</button>';document.getElementById('phases').innerHTML=rg;
+  document.getElementById('nowctl').innerHTML='<button class="chip'+(nowOn?' on':'')+'" data-now="1">'+(nowOn?'Hide Modern Locations':'Show Modern Locations')+'</button>';
+  var vr='';M.vkeys.forEach(function(v){vr+='<button class="chip" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+e(M.views[v][0])+'</button>'});document.getElementById('views').innerHTML=vr;return}
  if(M.guided){var g='<span class="lab">Explore the Powers</span>';M.phases.forEach(function(p,i){g+='<button class="chip" data-go="'+ST[i].id+'" aria-pressed="'+(!!cur&&cur.ph===p.id)+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});g+='<button class="chip" data-reset="1">Show All Powers</button>';document.getElementById('phases').innerHTML=g;
   document.getElementById('nowctl').innerHTML='<button class="chip'+(nowOn?' on':'')+'" data-now="1">'+(nowOn?'Hide Modern Locations':'Show Modern Locations')+'</button>';
   var vh='';M.vkeys.forEach(function(v){vh+='<button class="chip" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+e(M.views[v][0])+'</button>'});document.getElementById('views').innerHTML=vh;return}
  var h='<span class="lab">Parts of the story (tap to hide or show)</span>';M.phases.forEach(function(p){h+='<button class="chip" data-ph="'+p.id+'" aria-pressed="'+!hidden[p.id]+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});h+='<button class="chip" data-all="1">Show all</button><button class="chip" data-all="0">Hide all</button>';document.getElementById('phases').innerHTML=h;
  document.getElementById('nowctl').innerHTML='<button class="chip" data-now="1" aria-pressed="'+nowOn+'">Then and Now: show today’s names</button>';
  h='';M.vkeys.forEach(function(v){h+='<button class="chip" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+e(M.views[v][0])+'</button>'});document.getElementById('views').innerHTML=h}
-function seq(){var h='',last='';ST.forEach(function(s){if(s.ph!==last){last=s.ph;var p=PH[s.ph];h+='<div class="seqph">'+e(p.name)+'<small>'+e(p.sub)+'</small></div><ul class="seq">'}
+function seq(){if(M.regional){var rh='';M.phases.forEach(function(p){var rs=regStops(p.id);rh+='<div class="seqph">'+e(p.name)+'<small>'+e(p.sub)+' · '+rs.length+' places</small> <button class="lnk" data-region="'+p.id+'">Show this region on the map</button></div><ul class="seq">';rs.forEach(function(s){rh+='<li><button style="--c:'+p.color+'" data-go="'+s.id+'" aria-pressed="'+(cur===s)+'"><span class="n">'+s.n+'</span><span>'+e(s.label)+'</span><span class="q">'+LOC[s.loc][0]+'</span></button></li>'});rh+='</ul>'});document.getElementById('seq').innerHTML=rh;return}
+ var h='',last='';ST.forEach(function(s){if(s.ph!==last){last=s.ph;var p=PH[s.ph];h+='<div class="seqph">'+e(p.name)+'<small>'+e(p.sub)+'</small></div><ul class="seq">'}
  h+='<li><button style="--c:'+PH[s.ph].color+'" data-go="'+s.id+'" aria-pressed="'+(cur===s)+'"><span class="n">'+s.n+'</span><span>'+e(s.label)+'</span><span class="q">'+LOC[s.loc][0]+'</span></button></li>';
  var nx=ST[s.n];if(!nx||nx.ph!==s.ph)h+='</ul>'});document.getElementById('seq').innerHTML=h}
 function maps(){var h='',gs=[],by={};D.maps.forEach(function(m){if(!by[m.group]){by[m.group]=[];gs.push(m.group)}by[m.group].push(m)});
  var SUB={'Lands and Empires':'The land and the powers around it','Routes into the Promised Land':'Egypt, Sinai and Canaan','Bible Story Maps':'Four stories on the land','The Book of Acts':'Antioch, Cyprus and the coast','The Seven Churches':'Patmos and Asia'};
  gs.forEach(function(g){h+='<div class="mgrp"><h3>'+e(g)+'</h3><small>'+e(SUB[g]||'')+'</small>';by[g].forEach(function(m){h+='<button class="chip" data-map="'+m.id+'" aria-pressed="'+(M&&M.id===m.id)+'">'+e(m.tab)+'</button>'});h+='</div>'});
  document.getElementById('maps').innerHTML=h}
-function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEach(function(p){PH[p.id]=p});hidden={};cur=null;view=M.start;PL={};PLK=[];
+function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEach(function(p){PH[p.id]=p});hidden={};cur=null;reg=null;view=M.start;PL={};PLK=[];
  ST.forEach(function(s){s.x=X(s.lon);s.y=Y(s.lat);var k=s.lat+','+s.lon;if(!PL[k]){PL[k]={k:k,x:s.x,y:s.y,name:s.label.split(/[:,]/)[0],stops:[]};PLK.push(k)}PL[k].stops.push(s);s.pk=k});
  document.getElementById('mtitle').textContent=M.title;document.getElementById('msub').textContent=M.sub;
- var mi=document.getElementById('mintro');mi.hidden=!M.guided;mi.textContent=M.guided?M.intro:'';document.getElementById('map').classList.toggle('guided',!!M.guided);
- var ml=document.querySelector('.maplegend');if(!ml._o)ml._o=ml.innerHTML;ml.innerHTML=M.guided?'<b>Numbers</b> are the order the powers enter the biblical story. The dashed gold ring marks the Land, which stays in view. When you choose a power, a dotted line shows its direction from the Land; it is not a road or a border. Where places lie close together, a marker is moved aside and a small dot with a thin line shows the true spot.':ml._o;
+ var mi=document.getElementById('mintro');mi.hidden=!(M.guided||M.regional);mi.textContent=(M.guided||M.regional)?M.intro:'';document.getElementById('map').classList.toggle('guided',!!M.guided);document.getElementById('map').classList.toggle('regional',!!M.regional);document.getElementById('route').classList.toggle('regional',!!M.regional);
+ document.getElementById('rtitle').textContent=M.regional?'Places by Region':'The Stops in Order';document.getElementById('navroute').textContent=M.regional?'Places by Region':'Stops in Order';
+ var ml=document.querySelector('.maplegend');if(!ml._o)ml._o=ml.innerHTML;ml.innerHTML=M.regional?'<b>Numbers</b> identify the markers on the map. They are not a route, an order or a date. Choose a region to see its places together; the other markers stay in place, dimmed. The selected place has a white ring and the places near it a dashed ring. Where places lie close together, a marker is moved aside and a small dot with a thin line shows the true spot.':M.guided?'<b>Numbers</b> are the order the powers enter the biblical story. The dashed gold ring marks the Land, which stays in view. When you choose a power, a dotted line shows its direction from the Land; it is not a road or a border. Where places lie close together, a marker is moved aside and a small dot with a thin line shows the true spot.':ml._o;
  timeline();
- document.getElementById('rsub').textContent=ST.length+' stops in '+M.phases.length+' parts. Dates on the timeline are approximate; the text gives order and lengths of time, not calendar dates.';
- var nc='';M.silent.concat(D.glob.filter(function(x){return !(M.guided&&x.indexOf('Then and Now')>=0)})).forEach(function(x){nc+='<li>'+e(x)+'</li>'});document.getElementById('nc').innerHTML=nc;
- var pa='<h2 class="section-title" style="margin-top:20px">'+e(M.title)+'</h2>';ST.forEach(function(s){pa+=(M.guided?card(s,true):visit(s,true))});document.getElementById('printall').innerHTML=pa;
+ document.getElementById('rsub').textContent=M.regional?ST.length+' places in '+M.phases.length+' regions. The numbers only identify the markers on the map; they do not give a biblical order, a journey or a date.':ST.length+' stops in '+M.phases.length+' parts. Dates on the timeline are approximate; the text gives order and lengths of time, not calendar dates.';
+ var nc='';M.silent.concat(D.glob.filter(function(x){return !((M.guided||M.regional)&&x.indexOf('Then and Now')>=0)})).forEach(function(x){nc+='<li>'+e(x)+'</li>'});document.getElementById('nc').innerHTML=nc;
+ var pa='<h2 class="section-title" style="margin-top:20px">'+e(M.title)+'</h2>';ST.forEach(function(s){pa+=(M.regional?rcard(s,true):M.guided?card(s,true):visit(s,true))});document.getElementById('printall').innerHTML=pa;
  maps();chips();seq();panel();draw();if(!keep)try{history.replaceState(null,'','#'+id)}catch(x){}}
 function setView(v){view=v;chips();draw()}
 function select(id,scroll){var s=null;ST.forEach(function(x){if(x.id===id)s=x});if(!s)return;cur=s;
  if(hidden[s.ph]){hidden[s.ph]=false;chips()}
- var pl=PL[s.pk];if(M.zoom&&M.zoom[1].indexOf(s.id)>=0&&view!==M.zoom[0]){view=M.zoom[0];chips()}else if(!inView(view,pl.x,pl.y)){for(var i=0;i<M.vorder.length;i++)if(inView(M.vorder[i],pl.x,pl.y)){view=M.vorder[i];break}chips()}
+ var pl=PL[s.pk];if(M.regional){if(reg&&s.ph!==reg)reg=null;if(!inView(view,pl.x,pl.y)){var vo=['north','centre','south','whole'];for(var i=0;i<vo.length;i++)if(inView(vo[i],pl.x,pl.y)){view=vo[i];break}}chips()}else if(M.zoom&&M.zoom[1].indexOf(s.id)>=0&&view!==M.zoom[0]){view=M.zoom[0];chips()}else if(!inView(view,pl.x,pl.y)){for(var i=0;i<M.vorder.length;i++)if(inView(M.vorder[i],pl.x,pl.y)){view=M.vorder[i];break}chips()}
  if(M.guided){var lp=PL[ST[0].pk];if(!inView(view,lp.x,lp.y)||!inView(view,pl.x,pl.y)){view='whole'}chips();timeline()}
  draw();panel();seq();try{history.replaceState(null,'','#'+id)}catch(x){}
  focusCard();var p=document.getElementById('panel');if(scroll==='map')document.getElementById('map').scrollIntoView();else if(scroll&&window.innerWidth<=900){p.scrollIntoView({block:'start'})}}
@@ -134,11 +181,13 @@ function init(){
  D.maps.forEach(function(m){if(m.id===h)first=m.id;m.stops.forEach(function(s){if(s.id===h){first=m.id;go=s.id}})});
  setMap(first,true);if(go)select(go,false);
  document.addEventListener('click',function(ev){
-  var t=ev.target.closest('[data-map],[data-reset],[data-all],[data-pk],[data-ph],[data-now],[data-view],[data-go],[data-nav]');if(!t)return;
+  var t=ev.target.closest('[data-map],[data-reset],[data-all],[data-pk],[data-ph],[data-now],[data-view],[data-go],[data-nav],[data-region],[data-gop]');if(!t)return;
   if(t.dataset.map){setMap(t.dataset.map);document.getElementById('map').scrollIntoView();return}
-  if(t.dataset.reset){cur=null;view=M.start;chips();timeline();draw();panel();seq();try{history.replaceState(null,'','#'+M.id)}catch(x){}focusCard();return}
+  if(t.dataset.region){regionSel(t.dataset.region);return}
+  if(t.dataset.gop){select(t.dataset.gop,true);return}
+  if(t.dataset.reset){cur=null;reg=null;view=M.start;chips();timeline();draw();panel();seq();try{history.replaceState(null,'','#'+M.id)}catch(x){}focusCard();return}
   if(t.dataset.all!==undefined){M.phases.forEach(function(p){hidden[p.id]=t.dataset.all==='0'});chips();draw();return}
-  if(t.dataset.now){nowOn=!nowOn;chips();draw();if(M.guided&&cur)panel();return}
+  if(t.dataset.now){nowOn=!nowOn;chips();draw();if((M.guided||M.regional)&&(cur||reg))panel();return}
   if(t.dataset.pk){var pl=PL[t.dataset.pk],vs=pl.stops.filter(visible);var pick=(cur&&cur.pk===pl.k)?cur:vs[0];select(pick.id,true);return}
   if(t.dataset.go){select(t.dataset.go,'map');return}
   if(t.dataset.nav){var i=cur.n-1+parseInt(t.dataset.nav,10);if(i>=0&&i<ST.length)select(ST[i].id,true);return}
