@@ -112,3 +112,14 @@ ul.silent{margin:0;padding-left:20px}ul.silent li{margin:6px 0}
 .regional .mk:focus{outline:none}.regional .mk:focus-visible .body{stroke:#fff;stroke-width:4}
 @media(max-width:520px){.regional .gnav{flex-direction:column}.regional .gnav .btn{width:100%}}
 .regional .seq button{min-height:44px}
+
+/* Places by Region accordions (regional maps only) */
+.regional .racc{margin:6px 0 10px}.regional .racc .seqph{margin:10px 0 0;font:inherit}
+.regional .acc{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--white);font:700 17px Georgia,serif;padding:8px 12px;min-height:44px;cursor:pointer}
+.regional .acc:hover,.regional .acc[aria-expanded=true]{border-color:var(--gold)}
+.regional .acc .chev{color:var(--gold);font:700 20px Arial,sans-serif;width:20px;flex:none;text-align:center}
+.regional .acc .ahead small{display:block;margin:2px 0 0;font:13px Arial,sans-serif;color:var(--dim)}
+.regional .acc:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.regional .racc>.lnk{margin:2px 0 0 6px}
+.regional .racc .seq{margin-top:4px}.regional .racc .seq[hidden]{display:none}
+@media print{.regional .racc .seq[hidden]{display:block!important}.regional .acc .chev{display:none}}
