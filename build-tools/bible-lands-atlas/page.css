@@ -141,3 +141,20 @@ ul.silent{margin:0;padding-left:20px}ul.silent li{margin:6px 0}
 .dist .dnote{margin:2px 0 0;font:13px/1.45 Arial,sans-serif;color:var(--dim)}
 @media(max-width:520px){.dist .drow{flex-direction:column;align-items:stretch}.dist .dswap{align-self:center}}
 @media print{.dist{display:none!important}}
+
+/* From Egypt to the Land (journey maps only; the journey map also carries the .regional class for shared controls) */
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.trl{margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--gold);background:#1a2c4a;border-radius:6px;font-size:14px;color:var(--white)}
+.maplegend .rr{margin:6px 0 0;padding-left:18px}.maplegend .rr li{margin:3px 0}
+.journey .chip[aria-pressed=true]:after{content:"✓"}
+.journey .regional .acc,.journey .acc{min-height:44px}
+#printmap{display:none}
+@media print{#printmap{display:block;margin:0 0 14px}#printmap svg{width:100%;height:auto;max-height:none;break-inside:avoid}
+#printall .jpst{break-after:avoid;margin:16px 0 4px}#printall .jpst h3{font:700 16pt Georgia,serif;color:#111}#printall .jpst p{margin:3px 0}
+#printall .jp{border:1px solid #aaa;border-radius:6px;padding:10px;margin:10px 0;background:#fff}#printall .jp .facts dt{break-after:avoid}#printall .jp details.pass{background:#fff;border-color:#aaa}#printall .jp .kjv{color:#222!important}#printall .jp .kjv sup,#printall .jp .ref{color:#8a620f}#printall .jp .silent li{color:#222}
+#printall .jp h3{color:#111;font:700 13pt Georgia,serif;margin:6px 0 2px}#printall .jp .sub,#printall .jp .orient,#printall .jp .muted{color:#444}
+#printall .jp .facts dt{color:#8a620f}#printall .jp .facts dd{color:#222}#printall .jp .pill,#printall .jp .tag{border:1px solid #888}
+#printall .jp .step{margin-left:auto;color:#333}.sr{display:none}}
+@media print{body.jprint #pick,body.jprint .tl,body.jprint .tl-note,body.jprint #route{display:none!important}#printmap .jlegp{margin:10px 0 0;color:#222;font-size:10pt;break-inside:avoid}#printmap .jlegp b{color:#111}#printmap .jlegp .rr{margin:4px 0 0;padding-left:18px}#printmap .jlegp li{margin:2px 0;color:#222}}
+@media print{body.jprint #printall>.section-title{break-after:avoid;page-break-after:avoid}body.jprint #printall .section-title+#printmap{break-before:avoid}}
+@media print{body.jprint #printmap svg{max-height:185mm;width:100%}}

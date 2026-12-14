@@ -1,5 +1,5 @@
 (function(){
-var D=__DATA__,NS='http://www.w3.org/2000/svg',MP={},ST=[],PH={},cur=null,M=null,PR=null,view='whole',hidden={},nowOn=false,PL={},PLK=[],reg=null,accOpen={},dOpen=false,dFrom=null,dTo=null,dAuto=false;
+var D=__DATA__,NS='http://www.w3.org/2000/svg',MP={},ST=[],PH={},cur=null,M=null,PR=null,view='whole',hidden={},nowOn=false,PL={},PLK=[],reg=null,accOpen={},dOpen=false,dFrom=null,dTo=null,dAuto=false,stg=null,trace=false;
 var LOC={S:['Named','Place named in the text'],C:['Shown by the context','Region named; the marker is a placement'],I:['Inferred','Site uncertain; the marker is a placement']};
 D.maps.forEach(function(m){MP[m.id]=m});
 function e(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -36,7 +36,7 @@ function timeline(){var h='';
  else M.when.forEach(function(w,i){var s=ST[i];h+='<button class="tlb" data-go="'+s.id+'"'+(cur===s?' aria-current="step"':'')+'><b>'+e(w[0])+'</b><span>'+e(w[1])+'</span></button>'});
  document.getElementById('tl').innerHTML=h;
  var tn=document.getElementById('tlnote');tn.hidden=!(M.guided||M.regional);tn.textContent=M.regional?'These periods are secondary orientation. The Land is learned by region and place, and a place can matter in more than one period.':M.guided?'Where? On the map. When in the story? Along this strip, in the order the powers enter the biblical record. Dates are approximate, the powers overlap, and the strip is not a succession in which each power replaced the one before. Choose a stop to move through the story.':''}
-function focusCard(){if(!(M.guided||M.regional))return;var h=document.querySelector('#panel h3');if(h)h.focus({preventScroll:true})}
+function focusCard(){if(!(M.guided||M.regional||M.journey))return;var h=document.querySelector('#panel h3');if(h)h.focus({preventScroll:true})}
 
 function RGC(){return M.regional}
 function dirw(dx,dy){var a=Math.atan2(dy,dx)*180/Math.PI,n=['east','north-east','north','north-west','west','south-west','south','south-east'];return n[((Math.round(a/45)%8)+8)%8]}
@@ -75,7 +75,55 @@ function rpanel(){var el=document.getElementById('panel');
   el.innerHTML=h;return}
  el.innerHTML='<h3 tabindex="-1">Explore the Land</h3><p class="sub">'+ST.length+' places · '+M.phases.length+' regions</p><p>Find the places the text names within their setting in the Land, and see how they lie beside one another.</p><p><button class="btn" data-region="'+M.phases[0].id+'">Explore by Region</button></p><p>Or choose any region below. You can also tap any marker, or any place in the list under the map, to go straight to it.</p>'+regionList()}
 function regionSel(id,fromList){reg=id;cur=null;view=regView(id);chips();timeline();draw();rpanel();seq();try{history.replaceState(null,'','#'+M.id)}catch(x){}focusCard();if(window.innerWidth<=900)document.querySelector('.mapbox').scrollIntoView({block:'start'});else if(fromList)document.getElementById('map').scrollIntoView()}
-function panel(){var el=document.getElementById('panel');if(M.regional){rpanel();return}
+
+/* From Egypt to the Land: journey architecture (Stage > Stop > Movement > Event > Scripture). Used only by maps flagged journey. */
+var BK=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Galatians'];
+var JLEG='<b>How to Read the Route</b><ul class="rr"><li><b>Numbers</b> are the order of the stops in the atlas’s sequence. A place visited more than once shows the first number and a count.</li><li><b>Solid line</b>: a leg between two places the text names (both stops tagged Named).</li><li><b>Dashed line</b>: a leg that starts or ends at a place the map has placed (Shown by the context or Inferred).</li><li>A line takes the color of the stage it arrives in, and its arrow shows the direction of the sequence. Choosing a stage keeps the lines that arrive in it bright and fades the others.</li><li>The route lines show the atlas’s sequence of stops. They are not claims about exact ancient roads.</li><li>Where places lie close together, a marker is moved aside and a small dot with a thin line shows the true spot. With Show Modern Locations on, today’s names appear beside the markers as an aid to orientation only.</li></ul>';
+function recRange(refs){var by={};refs.forEach(function(r){var m=r.match(/^(\d?\s?[A-Za-z]+) (\d+):/);if(!m)return;var c=parseInt(m[2],10);by[m[1]]=by[m[1]]||[];if(by[m[1]].indexOf(c)<0)by[m[1]].push(c)});
+ return Object.keys(by).sort(function(a,b){return BK.indexOf(a)-BK.indexOf(b)}).map(function(b){var cs=by[b].sort(function(x,y){return x-y}),out=[],i=0;while(i<cs.length){var j=i;while(j+1<cs.length&&cs[j+1]===cs[j]+1)j++;out.push(j>i?cs[i]+'–'+cs[j]:''+cs[i]);i=j+1}return b+' '+out.join(', ')}).join(' · ')}
+function stIdx(id){for(var i=0;i<M.phases.length;i++)if(M.phases[i].id===id)return i;return -1}
+function stRefs(id){var r=[];regStops(id).forEach(function(s){s.passages.forEach(function(p){r.push(p.ref)})});return r}
+function curStage(){return cur?cur.ph:stg}
+function jsay(t){var l=document.getElementById('jlive');if(!l){l=document.createElement('div');l.id='jlive';l.className='sr';l.setAttribute('role','status');l.setAttribute('aria-live','polite');document.body.appendChild(l)}l.textContent=t}
+function jlink(s,print){return print?e(s.label):'<button class="lnk" data-gop="'+s.id+'">'+e(s.label)+'</button>'}
+function jcard(s,print){var c=s.card,p=PH[s.ph],si=stIdx(s.ph)+1,pv=ST[s.n-2],nx=ST[s.n],pl=PL[s.pk];
+ var h='<div class="gcard jcard'+(print?' jp':'')+'" id="v-'+s.id+(print?'-p':'')+'"><div class="chead"><span class="pill" style="background:'+p.color+'">'+e(p.name)+'</span>'+rtag(s)+'<span class="step">Stop '+s.n+' of '+ST.length+'</span></div>';
+ h+='<h3 tabindex="-1" id="ct-'+s.id+(print?'-p':'')+'">'+e(s.label)+'</h3><p class="sub">'+e(LOC[s.loc][1])+'</p>';
+ if(trace&&!print)h+='<p class="trl">Tracing the Journey: the route already followed is bright, and the route still ahead is faint.</p>';
+ h+='<dl class="facts">'+fact('Journey Stage','Stage '+si+' of '+M.phases.length+' · '+e(p.name)+(print?'':' <button class="lnk" data-stage="'+s.ph+'">See this stage</button>'));
+ h+=fact('Journey Progress','Stop '+s.n+' of '+ST.length);
+ h+=fact('Where',e(c.where));
+ if(pv)h+=fact('Arriving From',jlink(pv,print));
+ if(nx)h+=fact('Next Stop',jlink(nx,print));
+ if(pl&&pl.stops.length>1){var o=pl.stops.filter(function(x){return x!==s});h+=fact('Repeated Location','This place appears '+pl.stops.length+' times in the atlas sequence (stops '+pl.stops.map(function(x){return x.n}).join(', ')+'). This card is for stop '+s.n+'. Also: '+o.map(function(x){return print?'stop '+x.n:'<button class="lnk" data-gop="'+x.id+'">stop '+x.n+'</button>'}).join(', ')+'.')}
+ h+=fact('What Happens Here',e(s.happens));
+ if(c.persons&&c.persons.length)h+=fact('People',c.persons.map(e).join(', '));
+ h+=fact('In the Biblical Record',e(recRange(s.passages.map(function(q){return q.ref}))));
+ h+=fact('Key Passages',s.passages.map(function(q){return e(q.ref)}).join(' · '));
+ if(c.why)h+=fact('Why This Stop Matters',e(c.why));
+ if(nowOn||print)h+='<dt>Modern Location</dt><dd>'+e(s.now)+' <span class="muted">(an orientation aid, not an exact identification)</span></dd>';
+ h+='</dl><p class="orient">Journey Stage, Journey Progress, Where, Arriving From and Next Stop are the map’s orientation. What Happens Here, People, In the Biblical Record and the passages come from the text.</p><h4>Read the Passage</h4>';
+ s.passages.forEach(function(q){h+=pass(q,s.passages.length===1||print)});
+ if(s.silent.length){h+='<h4>What Scripture does not say</h4><ul class="silent">';s.silent.forEach(function(t){h+='<li>'+e(t)+'</li>'});h+='</ul>'}
+ return h+'</div>'}
+function jnav(s){var pv=ST[s.n-2],nx=ST[s.n];
+ return '<div class="nav2 gnav">'+(pv?'<button class="btn alt" data-nav="-1" aria-label="Previous stop: '+e(pv.label)+'">← Previous: '+e(pv.label)+'</button>':'')+(nx?'<button class="btn" data-nav="1" aria-label="Next stop: '+e(nx.label)+'">Next: '+e(nx.label)+' →</button>':'')+'</div><div class="nav2 gnav"><button class="btn alt" data-trace="toggle" aria-pressed="'+trace+'">'+(trace?'Stop Tracing':'Trace the Journey from Here')+'</button><button class="btn alt" data-reset="1">The Whole Journey</button></div>'}
+function stageList(){var h='<ul class="rlist">';M.phases.forEach(function(p,i){var n=regStops(p.id).length;h+='<li><button class="btn alt rbtn" data-stage="'+p.id+'" aria-pressed="'+(curStage()===p.id)+'"><i style="background:'+p.color+'"></i><span><b>'+(i+1)+'. '+e(p.name)+'</b> <small>'+e(p.sub)+' · '+n+' stops</small></span></button></li>'});return h+'</ul>'}
+function jpanel(){var el=document.getElementById('panel');
+ if(cur){el.innerHTML=jcard(cur)+jnav(cur);return}
+ if(stg){var p=PH[stg],i=stIdx(stg),rs=regStops(stg),pv=M.phases[i-1],nx=M.phases[i+1],h='<div class="chead"><span class="pill" style="background:'+p.color+'">'+e(p.name)+'</span></div><h3 tabindex="-1">'+e(p.name)+'</h3><p class="sub">'+e(p.sub)+' · '+rs.length+' stops</p><dl class="facts">';
+  h+=fact('Where in the Journey','Stage '+(i+1)+' of '+M.phases.length+' · Stops '+rs[0].n+'–'+rs[rs.length-1].n+' of '+ST.length)+'<dt>Stops in This Stage</dt><dd><ul class="plist">';
+  rs.forEach(function(s){h+='<li><button class="btn alt" data-gop="'+s.id+'"><span>'+s.n+'. '+e(s.label)+'</span>'+rtag(s)+'</button></li>'});
+  h+='</ul></dd>'+fact('What Changes in This Stage',e(M.stages[stg].change))+fact('Where in Scripture',e(recRange(stRefs(stg))))+'</dl><p class="orient">A stage is a way of grouping the journey. It is not a territory, and the map draws no border around it. Select any stop to read about it.</p>';
+  h+='<div class="nav2 gnav">'+(pv?'<button class="btn alt" data-stage="'+pv.id+'">← '+e(pv.name)+'</button>':'')+(nx?'<button class="btn" data-stage="'+nx.id+'">'+e(nx.name)+' →</button>':'')+'</div><div class="nav2 gnav"><button class="btn alt" data-gop="'+rs[0].id+'" data-trace="start">Trace the Journey from Stop '+rs[0].n+'</button><button class="btn alt" data-reset="1">The Whole Journey</button></div>';
+  el.innerHTML=h;return}
+ el.innerHTML='<h3 tabindex="-1">Follow the Journey</h3><p class="sub">'+ST.length+' stops · '+M.phases.length+' stages</p><p>Follow Israel from Egypt, through the wilderness, east of the Jordan, and into the Land.</p><p><button class="btn" data-trace="start">Begin in Egypt</button></p><p>Or find a particular stop: choose a stage below, tap any marker, or choose any stop from the list under the map.</p>'+stageList()}
+function stageSel(id,fromList){stg=id;cur=null;trace=false;view=regView(id);chips();timeline();draw();panel();seq();try{history.replaceState(null,'','#'+M.id)}catch(x){}focusCard();jsay('Stage '+(stIdx(id)+1)+' of '+M.phases.length+', '+PH[id].name+'.');if(window.innerWidth<=900)document.querySelector('.mapbox').scrollIntoView({block:'start'});else if(fromList)document.getElementById('map').scrollIntoView()}
+function traceBtn(m,id){if(m==='start'){trace=true;jsay('Tracing the Journey.');select(id||ST[0].id,'map');return}
+ if(trace){trace=false;chips();draw();panel();seq();focusCard();jsay('Tracing stopped.');return}
+ trace=true;jsay('Tracing the Journey.');if(cur)select(cur.id,false);else select(ST[0].id,'map')}
+function prepPrint(){if(!M||!M.journey)return;var pm=document.getElementById('printmap');if(!pm)return;var sv=[view,cur,stg,trace];view='whole';cur=null;stg=null;trace=false;draw();var c=document.getElementById('svg').cloneNode(true);c.removeAttribute('id');pm.innerHTML='';pm.appendChild(c);var lg=document.createElement('div');lg.className='jlegp';lg.innerHTML=JLEG;pm.appendChild(lg);view=sv[0];cur=sv[1];stg=sv[2];trace=sv[3];draw()}
+function panel(){var el=document.getElementById('panel');if(M.journey){jpanel();return}if(M.regional){rpanel();return}
  if(M.guided){if(!cur){el.innerHTML='<h3 tabindex="-1">Follow the Biblical Story</h3><p class="sub">'+ST.length+' stops · '+e(M.span)+'</p><p>See how the Land sits among the major powers encountered throughout the biblical record.</p>'+stepline()+'<p><button class="btn" data-go="'+ST[0].id+'">Start with the Land</button></p><p class="orient">You can also tap any marker or any power above to go straight to it.</p>'}else el.innerHTML=card(cur)+gnav(cur);return}
  if(!cur){var f=ST[0],l=ST[ST.length-1];el.innerHTML='<h3>Start Anywhere</h3><p class="sub">'+ST.length+' stops on this map.</p><p>'+e(M.intro)+'</p><p>Tap a marker on the map, or choose a stop from the list below it. Each stop shows what happens there, the passage in the KJV, and what Scripture does not say about it.</p><p><button class="btn" data-go="'+f.id+'">Begin at '+e(f.label)+'</button> <button class="btn alt" data-go="'+l.id+'">Go to '+e(l.label)+'</button></p>';return}
  var pl=PL[cur.pk],i=cur.n-1,h='<h3>'+e(pl.name)+'</h3><p class="sub">'+(pl.stops.length>1?pl.stops.length+' stops here; the one you chose is open.':'Stop '+cur.n+' of '+ST.length)+'</p>';
@@ -84,8 +132,8 @@ function panel(){var el=document.getElementById('panel');if(M.regional){rpanel()
  el.innerHTML=h}
 function svgEl(n,a,t){var x=document.createElementNS(NS,n);for(var k in a)x.setAttribute(k,a[k]);if(t!=null)x.textContent=t;return x}
 function visible(s){return !hidden[s.ph]}
-function dsp(t){var p=PL[t.pk];return {x:p.px,y:p.py,loc:t.loc,ph:t.ph,pk:t.pk}}
-function foc(c){return !cur||cur.ph===c.ph}
+function dsp(t){var p=PL[t.pk];return {x:p.px,y:p.py,loc:t.loc,ph:t.ph,pk:t.pk,n:t.n}}
+function foc(c){var q=cur?cur.ph:stg;return !q||q===c.ph}
 var placed,VB;
 function spread(s){var a=PLK.map(function(k){var p=PL[k];p.px=p.x;p.py=p.y;return p}).filter(function(p){return inView(view,p.x,p.y)&&PL[p.k].stops.some(visible)}),D0=33*s;
  for(var it=0;it<80;it++){var mv=false;for(var i=0;i<a.length;i++)for(var j=i+1;j<a.length;j++){var p=a[i],q=a[j],dx=q.px-p.px,dy=q.py-p.py,d=Math.sqrt(dx*dx+dy*dy);
@@ -110,9 +158,9 @@ function draw(){placed=[];VB=VW(view);var G=M.geo;
    var off=(k===0?0:(k%2?1:-1)*Math.ceil(k/2)*4.5*s),nx=-dy/L*off,ny=dx/L*off,mx=(a.x+c.x)/2+nx,my=(a.y+c.y)/2+ny;
    var col=PH[c.ph].color,dash=(a.loc!=='S'||c.loc!=='S')?(5*s)+' '+(4*s):'';
    var d='M'+a.x+','+a.y+' Q'+mx+','+my+' '+c.x+','+c.y;
-   var pth=svgEl('path',{d:d,fill:'none',stroke:col,'stroke-width':(foc(c)?3*s:1.7*s),opacity:(foc(c)?.95:.5),'stroke-linecap':'round'});if(dash)pth.setAttribute('stroke-dasharray',dash);svg.appendChild(pth);
+   var lo=foc(c)?.95:.5,lw=foc(c)?3*s:1.7*s;if(M.journey&&trace&&cur){if(c.n<=cur.n){lo=.95;lw=(c.n===cur.n?4.4:3)*s}else{lo=.28;lw=1.7*s}}var pth=svgEl('path',{d:d,fill:'none',stroke:col,'stroke-width':lw,opacity:lo,'stroke-linecap':'round'});if(dash)pth.setAttribute('stroke-dasharray',dash);svg.appendChild(pth);
    if(L>34*s){var t=.5,bx=(1-t)*(1-t)*a.x+2*(1-t)*t*mx+t*t*c.x,by=(1-t)*(1-t)*a.y+2*(1-t)*t*my+t*t*c.y,tx=2*(1-t)*(mx-a.x)+2*t*(c.x-mx),ty=2*(1-t)*(my-a.y)+2*t*(c.y-my),tl=Math.sqrt(tx*tx+ty*ty)||1;tx/=tl;ty/=tl;var z=5*s;
-    svg.appendChild(svgEl('path',{d:'M'+(bx+tx*z)+','+(by+ty*z)+' L'+(bx-tx*z-ty*z*.8)+','+(by-ty*z+tx*z*.8)+' L'+(bx-tx*z+ty*z*.8)+','+(by-ty*z-tx*z*.8)+'Z',fill:col}))}})}
+    svg.appendChild(svgEl('path',{d:'M'+(bx+tx*z)+','+(by+ty*z)+' L'+(bx-tx*z-ty*z*.8)+','+(by-ty*z+tx*z*.8)+' L'+(bx-tx*z+ty*z*.8)+','+(by-ty*z-tx*z*.8)+'Z',fill:col}));if(M.journey)svg.lastChild.setAttribute('opacity',lo)}})}
  if(M.guided&&cur&&cur.ph!=='L'){var la=PL[ST[0].pk],sp=PL[cur.pk];svg.appendChild(svgEl('line',{x1:la.px,y1:la.py,x2:sp.px,y2:sp.py,stroke:PH[cur.ph].color,'stroke-width':2.6*s,'stroke-dasharray':(1*s)+' '+(7*s),'stroke-linecap':'round',opacity:.9,'pointer-events':'none'}))}
  var gs=[];
  PLK.forEach(function(k){var pl=PL[k],vs=pl.stops.filter(visible);if(!vs.length)return;if(!inView(view,pl.x,pl.y))return;
@@ -123,8 +171,10 @@ function draw(){placed=[];VB=VW(view);var G=M.geo;
   if(reg&&!cur&&first.ph===reg)g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:16.5*s,fill:'none',stroke:'#d4af37','stroke-width':2.2*s,'stroke-dasharray':(4*s)+' '+(3*s)}));
   if(isN)g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:16*s,fill:'none',stroke:'#f7f7f2','stroke-width':1.6*s,'stroke-dasharray':(2.5*s)+' '+(3*s)}))}
   if(M.guided){g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:21*s,fill:'transparent'}));if(first.ph==='L')g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:16*s,fill:'none',stroke:'#d4af37','stroke-width':2.2*s,'stroke-dasharray':(4*s)+' '+(3*s)}));if(cur&&first.ph!==cur.ph&&first.ph!=='L')g.setAttribute('opacity',.42)}
+  if(M.journey){var q0=cur?cur.ph:stg,dmj=1;g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:21*s,fill:'transparent'}));if(trace&&cur){if(first.n>cur.n)dmj=.45}else if(q0&&first.ph!==q0)dmj=.5;if(dmj<1)g.setAttribute('opacity',dmj)}
   if(Math.hypot(pl.px-pl.x,pl.py-pl.y)>4*s){g.appendChild(svgEl('line',{x1:pl.x,y1:pl.y,x2:pl.px,y2:pl.py,stroke:'#f7f7f2','stroke-width':1.2*s,opacity:.8}));g.appendChild(svgEl('circle',{cx:pl.x,cy:pl.y,r:2.6*s,fill:'#f7f7f2'}))}
   if(sel)g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:17*s,fill:'none',stroke:'#fff','stroke-width':2.2*s}));
+  if(sel&&M.journey&&trace)g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:22.5*s,fill:'none',stroke:'#fff','stroke-width':1.6*s,'stroke-dasharray':(3*s)+' '+(3*s)}));
   g.appendChild(svgEl('circle',{class:'body',cx:pl.px,cy:pl.py,r:11*s,fill:PH[first.ph].color,stroke:'#0b1628','stroke-width':2*s}));
   g.appendChild(svgEl('text',{x:pl.px,y:pl.py+4*s,'text-anchor':'middle','font-size':(first.n>9?11:12)*s,'font-weight':700,fill:'#0b1628','font-family':'Arial,sans-serif'},first.n));
   if(vs.length>1){g.appendChild(svgEl('circle',{cx:pl.px+10*s,cy:pl.py-10*s,r:6.5*s,fill:'#0b1628',stroke:'#d4af37','stroke-width':1.2*s}));g.appendChild(svgEl('text',{x:pl.px+10*s,y:pl.y-7.4*s,'text-anchor':'middle','font-size':8.5*s,'font-weight':700,fill:'#d4af37','font-family':'Arial,sans-serif'},'×'+vs.length))}
@@ -161,6 +211,9 @@ function distSet(){var f=document.getElementById('dist-from'),t=document.getElem
 function distToggle(){dOpen=!dOpen;if(dOpen&&cur&&(!dFrom||dAuto)){dFrom=cur.id;dAuto=true;if(dTo===dFrom)dTo=null}distUI();var b=document.querySelector('.dtog');if(b)b.focus({preventScroll:true})}
 function distSwap(){var x=dFrom;dFrom=dTo;dTo=x;dAuto=false;distSet();distRes()}
 function chips(){
+ if(M.journey){var jg='<span class="lab">Follow the Journey: choose a stage</span>';M.phases.forEach(function(p,i){jg+='<button class="chip" data-stage="'+p.id+'" aria-pressed="'+(curStage()===p.id)+'"><i style="background:'+p.color+'"></i>'+(i+1)+'. '+e(p.name)+'</button>'});jg+='<button class="chip" data-trace="toggle" aria-pressed="'+trace+'">Trace the Journey</button><button class="chip" data-reset="1">The Whole Journey</button>';document.getElementById('phases').innerHTML=jg;
+  document.getElementById('nowctl').innerHTML='<button class="chip'+(nowOn?' on':'')+'" data-now="1">'+(nowOn?'Hide Modern Locations':'Show Modern Locations')+'</button>';
+  var jv='';M.vkeys.forEach(function(v){jv+='<button class="chip" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+e(M.views[v][0])+'</button>'});document.getElementById('views').innerHTML=jv;return}
  if(M.regional){var rg='<span class="lab">Explore by Region</span>';M.phases.forEach(function(p){rg+='<button class="chip" data-region="'+p.id+'" aria-pressed="'+(reg===p.id)+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});rg+='<button class="chip" data-reset="1">Show All Places</button>';document.getElementById('phases').innerHTML=rg;
   document.getElementById('nowctl').innerHTML='<button class="chip'+(nowOn?' on':'')+'" data-now="1">'+(nowOn?'Hide Modern Locations':'Show Modern Locations')+'</button>';
   var vr='';M.vkeys.forEach(function(v){vr+='<button class="chip" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+e(M.views[v][0])+'</button>'});document.getElementById('views').innerHTML=vr;return}
@@ -170,7 +223,7 @@ function chips(){
  var h='<span class="lab">Parts of the story (tap to hide or show)</span>';M.phases.forEach(function(p){h+='<button class="chip" data-ph="'+p.id+'" aria-pressed="'+!hidden[p.id]+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});h+='<button class="chip" data-all="1">Show all</button><button class="chip" data-all="0">Hide all</button>';document.getElementById('phases').innerHTML=h;
  document.getElementById('nowctl').innerHTML='<button class="chip" data-now="1" aria-pressed="'+nowOn+'">Then and Now: show today’s names</button>';
  h='';M.vkeys.forEach(function(v){h+='<button class="chip" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+e(M.views[v][0])+'</button>'});document.getElementById('views').innerHTML=h}
-function seq(){if(M.regional){var rh='';M.phases.forEach(function(p){var rs=regStops(p.id),op=!!accOpen[p.id];rh+='<div class="racc"><h3 class="seqph"><button class="acc" data-acc="'+p.id+'" aria-expanded="'+op+'" aria-controls="rg-'+p.id+'"><span class="chev" aria-hidden="true">'+(op?'▾':'▸')+'</span><span class="ahead">'+e(p.name)+'<small>'+e(p.sub)+' · '+rs.length+' places</small></span></button></h3><button class="lnk" data-region="'+p.id+'" data-from="list">Show this region on the map</button><ul class="seq" id="rg-'+p.id+'"'+(op?'':' hidden')+'>';rs.forEach(function(s){rh+='<li><button style="--c:'+p.color+'" data-go="'+s.id+'" aria-pressed="'+(cur===s)+'"><span class="n">'+s.n+'</span><span>'+e(s.label)+'</span><span class="q">'+LOC[s.loc][0]+'</span></button></li>'});rh+='</ul></div>'});document.getElementById('seq').innerHTML=rh;return}
+function seq(){if(M.regional||M.journey){var rh='';M.phases.forEach(function(p){var rs=regStops(p.id),op=!!accOpen[p.id];rh+='<div class="racc"><h3 class="seqph"><button class="acc" data-acc="'+p.id+'" aria-expanded="'+op+'" aria-controls="rg-'+p.id+'"><span class="chev" aria-hidden="true">'+(op?'▾':'▸')+'</span><span class="ahead">'+e(p.name)+'<small>'+e(p.sub)+' · '+rs.length+(M.journey?' stops':' places')+'</small></span></button></h3><button class="lnk" data-'+(M.journey?'stage':'region')+'="'+p.id+'" data-from="list">Show this '+(M.journey?'stage':'region')+' on the map</button><ul class="seq" id="rg-'+p.id+'"'+(op?'':' hidden')+'>';rs.forEach(function(s){rh+='<li><button style="--c:'+p.color+'" data-go="'+s.id+'" aria-pressed="'+(cur===s)+'"><span class="n">'+s.n+'</span><span>'+e(s.label)+'</span><span class="q">'+LOC[s.loc][0]+'</span></button></li>'});rh+='</ul></div>'});document.getElementById('seq').innerHTML=rh;return}
  var h='',last='';ST.forEach(function(s){if(s.ph!==last){last=s.ph;var p=PH[s.ph];h+='<div class="seqph">'+e(p.name)+'<small>'+e(p.sub)+'</small></div><ul class="seq">'}
  h+='<li><button style="--c:'+PH[s.ph].color+'" data-go="'+s.id+'" aria-pressed="'+(cur===s)+'"><span class="n">'+s.n+'</span><span>'+e(s.label)+'</span><span class="q">'+LOC[s.loc][0]+'</span></button></li>';
  var nx=ST[s.n];if(!nx||nx.ph!==s.ph)h+='</ul>'});document.getElementById('seq').innerHTML=h}
@@ -178,22 +231,23 @@ function maps(){var h='',gs=[],by={};D.maps.forEach(function(m){if(!by[m.group])
  var SUB={'Lands and Empires':'The land and the powers around it','Routes into the Promised Land':'Egypt, Sinai and Canaan','Bible Story Maps':'Four stories on the land','The Book of Acts':'Antioch, Cyprus and the coast','The Seven Churches':'Patmos and Asia'};
  gs.forEach(function(g){h+='<div class="mgrp"><h3>'+e(g)+'</h3><small>'+e(SUB[g]||'')+'</small>';by[g].forEach(function(m){h+='<button class="chip" data-map="'+m.id+'" aria-pressed="'+(M&&M.id===m.id)+'">'+e(m.tab)+'</button>'});h+='</div>'});
  document.getElementById('maps').innerHTML=h}
-function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEach(function(p){PH[p.id]=p});hidden={};accOpen={};dOpen=false;dFrom=null;dTo=null;dAuto=false;cur=null;reg=null;view=M.start;PL={};PLK=[];
+function setMap(id,keep){M=MP[id];document.body.classList.toggle('jprint',!!M.journey);PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEach(function(p){PH[p.id]=p});hidden={};accOpen={};dOpen=false;dFrom=null;dTo=null;dAuto=false;stg=null;trace=false;cur=null;reg=null;view=M.start;PL={};PLK=[];
  ST.forEach(function(s){s.x=X(s.lon);s.y=Y(s.lat);var k=s.lat+','+s.lon;if(!PL[k]){PL[k]={k:k,x:s.x,y:s.y,name:s.label.split(/[:,]/)[0],stops:[]};PLK.push(k)}PL[k].stops.push(s);s.pk=k});
  document.getElementById('mtitle').textContent=M.title;document.getElementById('msub').textContent=M.sub;
- var mi=document.getElementById('mintro');mi.hidden=!(M.guided||M.regional);mi.textContent=(M.guided||M.regional)?M.intro:'';document.getElementById('map').classList.toggle('guided',!!M.guided);document.getElementById('map').classList.toggle('regional',!!M.regional);document.getElementById('route').classList.toggle('regional',!!M.regional);
+ var mi=document.getElementById('mintro');mi.hidden=!(M.guided||M.regional||M.journey);mi.textContent=(M.guided||M.regional||M.journey)?M.intro:'';document.getElementById('map').classList.toggle('guided',!!M.guided);document.getElementById('map').classList.toggle('regional',!!(M.regional||M.journey));document.getElementById('route').classList.toggle('regional',!!(M.regional||M.journey));document.getElementById('map').classList.toggle('journey',!!M.journey);document.getElementById('route').classList.toggle('journey',!!M.journey);
  document.getElementById('rtitle').textContent=M.regional?'Places by Region':'The Stops in Order';document.getElementById('navroute').textContent=M.regional?'Places by Region':'Stops in Order';
- var ml=document.querySelector('.maplegend');if(!ml._o)ml._o=ml.innerHTML;ml.innerHTML=M.regional?'<b>Numbers</b> identify the markers on the map. They are not a route, an order or a date. Choose a region to see its places together; the other markers stay in place, dimmed. The selected place has a white ring and the places near it a dashed ring. Where places lie close together, a marker is moved aside and a small dot with a thin line shows the true spot.':M.guided?'<b>Numbers</b> are the order the powers enter the biblical story. The dashed gold ring marks the Land, which stays in view. When you choose a power, a dotted line shows its direction from the Land; it is not a road or a border. Where places lie close together, a marker is moved aside and a small dot with a thin line shows the true spot.':ml._o;
+ var ml=document.querySelector('.maplegend');if(!ml._o)ml._o=ml.innerHTML;ml.innerHTML=M.regional?'<b>Numbers</b> identify the markers on the map. They are not a route, an order or a date. Choose a region to see its places together; the other markers stay in place, dimmed. The selected place has a white ring and the places near it a dashed ring. Where places lie close together, a marker is moved aside and a small dot with a thin line shows the true spot.':M.journey?JLEG:M.guided?'<b>Numbers</b> are the order the powers enter the biblical story. The dashed gold ring marks the Land, which stays in view. When you choose a power, a dotted line shows its direction from the Land; it is not a road or a border. Where places lie close together, a marker is moved aside and a small dot with a thin line shows the true spot.':ml._o;
  timeline();
- document.getElementById('rsub').textContent=M.regional?ST.length+' places in '+M.phases.length+' regions. Numbers identify map markers; they do not indicate a route, order, or date.':ST.length+' stops in '+M.phases.length+' parts. Dates on the timeline are approximate; the text gives order and lengths of time, not calendar dates.';
- var nc='';M.silent.concat(D.glob.filter(function(x){return !((M.guided||M.regional)&&x.indexOf('Then and Now')>=0)})).forEach(function(x){nc+='<li>'+e(x)+'</li>'});document.getElementById('nc').innerHTML=nc;
- var pa='<h2 class="section-title" style="margin-top:20px">'+e(M.title)+'</h2>';ST.forEach(function(s){pa+=(M.regional?rcard(s,true):M.guided?card(s,true):visit(s,true))});document.getElementById('printall').innerHTML=pa;
+ document.getElementById('rsub').textContent=M.journey?ST.length+' stops in '+M.phases.length+' stages. Numbers are the order of the stops in the atlas’s sequence. Open a stage to see its stops; opening or closing a stage does not change the map.':M.regional?ST.length+' places in '+M.phases.length+' regions. Numbers identify map markers; they do not indicate a route, order, or date.':ST.length+' stops in '+M.phases.length+' parts. Dates on the timeline are approximate; the text gives order and lengths of time, not calendar dates.';
+ var nc='';M.silent.concat(D.glob.filter(function(x){return !((M.guided||M.regional||M.journey)&&x.indexOf('Then and Now')>=0)})).forEach(function(x){nc+='<li>'+e(x)+'</li>'});document.getElementById('nc').innerHTML=nc;
+ var pa='<h2 class="section-title" style="margin-top:20px">'+e(M.title)+'</h2>';if(M.journey){pa+='<div id="printmap"></div>';M.phases.forEach(function(p,i){var rs=regStops(p.id);pa+='<div class="jpst"><h3>Stage '+(i+1)+' of '+M.phases.length+': '+e(p.name)+'</h3><p><b>Stops:</b> '+rs[0].n+'–'+rs[rs.length-1].n+' of '+ST.length+'</p><p><b>What changes in this stage:</b> '+e(M.stages[p.id].change)+'</p><p><b>Where in Scripture:</b> '+e(recRange(stRefs(p.id)))+'</p></div>';rs.forEach(function(s){pa+=jcard(s,true)})})}else ST.forEach(function(s){pa+=(M.regional?rcard(s,true):M.guided?card(s,true):visit(s,true))});document.getElementById('printall').innerHTML=pa;
  maps();chips();distUI();seq();panel();draw();if(!keep)try{history.replaceState(null,'','#'+id)}catch(x){}}
 function setView(v){view=v;chips();draw()}
 function select(id,scroll){var s=null;ST.forEach(function(x){if(x.id===id)s=x});if(!s)return;cur=s;
  if(hidden[s.ph]){hidden[s.ph]=false;chips()}
  var pl=PL[s.pk];if(M.regional){if(reg&&s.ph!==reg)reg=null;if(!inView(view,pl.x,pl.y)){var vo=['north','centre','south','whole'];for(var i=0;i<vo.length;i++)if(inView(vo[i],pl.x,pl.y)){view=vo[i];break}}chips()}else if(M.zoom&&M.zoom[1].indexOf(s.id)>=0&&view!==M.zoom[0]){view=M.zoom[0];chips()}else if(!inView(view,pl.x,pl.y)){for(var i=0;i<M.vorder.length;i++)if(inView(M.vorder[i],pl.x,pl.y)){view=M.vorder[i];break}chips()}
  if(M.guided){var lp=PL[ST[0].pk];if(!inView(view,lp.x,lp.y)||!inView(view,pl.x,pl.y)){view='whole'}chips();timeline()}
+ if(M.journey){stg=s.ph;if(trace)accOpen[s.ph]=true;chips();jsay('Stop '+s.n+' of '+ST.length+', '+s.label+'. Stage '+(stIdx(s.ph)+1)+' of '+M.phases.length+', '+PH[s.ph].name+'.')}
  draw();panel();seq();try{history.replaceState(null,'','#'+id)}catch(x){}
  focusCard();var p=document.getElementById('panel');if(scroll==='map')document.getElementById('map').scrollIntoView();else if(scroll&&window.innerWidth<=900){p.scrollIntoView({block:'start'})}}
 function init(){
@@ -201,13 +255,15 @@ function init(){
  D.maps.forEach(function(m){if(m.id===h)first=m.id;m.stops.forEach(function(s){if(s.id===h){first=m.id;go=s.id}})});
  setMap(first,true);if(go)select(go,false);
  document.addEventListener('click',function(ev){
-  var t=ev.target.closest('[data-map],[data-reset],[data-all],[data-pk],[data-ph],[data-now],[data-view],[data-go],[data-nav],[data-region],[data-gop],[data-acc],[data-dist]');if(!t)return;
+  var t=ev.target.closest('[data-map],[data-reset],[data-all],[data-pk],[data-ph],[data-now],[data-view],[data-go],[data-nav],[data-region],[data-gop],[data-acc],[data-dist],[data-stage],[data-trace]');if(!t)return;
   if(t.dataset.dist){if(t.dataset.dist==='swap')distSwap();else distToggle();return}
   if(t.dataset.acc){var id=t.dataset.acc,o=!accOpen[id];accOpen[id]=o;t.setAttribute('aria-expanded',o);t.querySelector('.chev').textContent=o?'▾':'▸';var ul=document.getElementById('rg-'+id);if(ul)ul.hidden=!o;return}
   if(t.dataset.map){setMap(t.dataset.map);document.getElementById('map').scrollIntoView();return}
+  if(t.dataset.stage){stageSel(t.dataset.stage,!!t.dataset.from);return}
+  if(t.dataset.trace){traceBtn(t.dataset.trace,t.dataset.gop);return}
   if(t.dataset.region){regionSel(t.dataset.region,!!t.dataset.from);return}
   if(t.dataset.gop){select(t.dataset.gop,true);return}
-  if(t.dataset.reset){cur=null;reg=null;view=M.start;chips();timeline();draw();panel();seq();try{history.replaceState(null,'','#'+M.id)}catch(x){}focusCard();return}
+  if(t.dataset.reset){cur=null;reg=null;stg=null;trace=false;view=M.start;chips();timeline();draw();panel();seq();try{history.replaceState(null,'','#'+M.id)}catch(x){}focusCard();return}
   if(t.dataset.all!==undefined){M.phases.forEach(function(p){hidden[p.id]=t.dataset.all==='0'});chips();draw();return}
   if(t.dataset.now){nowOn=!nowOn;chips();draw();if((M.guided||M.regional)&&(cur||reg))panel();return}
   if(t.dataset.pk){var pl=PL[t.dataset.pk],vs=pl.stops.filter(visible);var pick=(cur&&cur.pk===pl.k)?cur:vs[0];select(pick.id,true);return}
@@ -217,5 +273,6 @@ function init(){
   if(t.dataset.view){setView(t.dataset.view)}});
  document.addEventListener('change',function(ev){var t=ev.target;if(!t.dataset||!t.dataset.dsel)return;if(t.dataset.dsel==='from'){dFrom=t.value||null;dAuto=false}else dTo=t.value||null;distRes()});
  document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('mk')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+ window.addEventListener('beforeprint',prepPrint);
  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(draw,150)})}
 init()})();
