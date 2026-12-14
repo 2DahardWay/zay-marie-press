@@ -12,7 +12,7 @@ for m in S.MAPS:
         id,ph,lab,now,la,lo,loc,refs,hap,sil=t
         sts.append(dict(**({'card':S.CARDS[id]} if id in getattr(S,'CARDS',{}) else {}),id=id,n=i,ph=ph,label=lab,now=now,lat=la,lon=lo,loc=loc,happens=hap,silent=sil,passages=[{'ref':r,'vs':vs(r)} for r in refs]))
     g=geo.build(m['bbox'],m.get('coarse',False))
-    maps.append(dict(regional=bool(m.get('regional')),regions=m.get('regions',{}),guided=bool(m.get('guided')),journey=bool(m.get('journey')),stages=m.get('stages',{}),span=m.get('span',''),id=m['id'],group=m['group'],tab=m['tab'],title=m['title'],sub=m['sub'],intro=m['intro'],silent=m['silent'],legs=m.get('legs',True),
+    maps.append(dict(regional=bool(m.get('regional')),regions=m.get('regions',{}),guided=bool(m.get('guided')),journey=bool(m.get('journey')),story=bool(m.get('story')),stages=m.get('stages',{}),span=m.get('span',''),id=m['id'],group=m['group'],tab=m['tab'],title=m['title'],sub=m['sub'],intro=m['intro'],silent=m['silent'],legs=m.get('legs',True),
         phases=[dict(id=p[0],name=p[1],sub=p[2],color=p[3]) for p in m['phases']],when=m['when'],
         views={k:[v[0],list(v[1])] for k,v in m['views'].items()},vkeys=list(m['views'].keys()),vorder=m['vorder'],start=m['start'],stops=sts,geo=g,zoom=m.get('zoom'),lines=[dict(n=n,p=[list(q) for q in pts]) for n,pts in m.get('lines',[])]))
 DATA=json.dumps(dict(maps=maps,labels=S.LABELS,glob=S.GLOBAL_SILENT),ensure_ascii=False,separators=(',',':'))

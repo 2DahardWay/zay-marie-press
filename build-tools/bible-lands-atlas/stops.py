@@ -44,11 +44,19 @@ M(id='routes',group='Routes into the Promised Land',tab='Exodus and conquest',ti
   silent=["The date of the exodus is argued among interpreters, and the text gives the interval of 480 years in 1 Kings 6:1 without fixing a calendar year; the map takes no side.","The wilderness stations (Numbers 33) are named more fully than the map shows; the map marks the stops the narrative stays at.","Most placements in Sinai are traditional or proposed; the lines show the order of the stations, not the roads.","The route lines show the atlas’s sequence of stops. They are not claims about exact ancient roads, and the map gives no distances, travel times or days’ journeys.","The four stages group the stops of the journey. They are not territories, and the map draws no border around them.","Modern locations are orientation aids. Modern names, and the countries shown with them, are not designations Scripture supplies, and a modern site is not an exact identification where the stop says it is proposed or traditional."])
 M(id='david',group='Bible Story Maps',tab='David',title='David',sub='From Bethlehem to Jerusalem',
   bbox=(31.30,32.00,34.65,35.65),start='whole',vorder=['jerusalem','shephelah','whole'],
-  views={'whole':('The whole story',(31.30,32.00,34.65,35.65)),'shephelah':('The Shephelah and Judah',(31.30,31.95,34.65,35.35)),'jerusalem':('Jerusalem and Bethlehem',(31.65,31.90,35.10,35.35))},
-  phases=[('A','The Shepherd and the Giant','Bethlehem and Elah','#d4af37'),('B','Pursued by Saul','Gibeah to Ziklag','#e5534b'),('C','The King','Hebron and Jerusalem','#4f9de8')],
-  when=[('The shepherd','Before the giant'),('Pursued by Saul','Years in the wilderness and in Philistia'),('King at Hebron','Seven and a half years'),('King at Jerusalem','Thirty-three years (2 Samuel 5:5)')],
+  views={'whole':('The whole map',(31.30,32.00,34.65,35.65)),'shephelah':('The Shephelah and Judah',(31.30,31.95,34.65,35.35)),'jerusalem':('Jerusalem and Bethlehem',(31.65,31.90,35.10,35.35))},
+  story=True,
+  phases=[('A','The Shepherd and the Giant','Bethlehem and the Valley of Elah','#d4af37'),('B','Pursued by Saul','Gibeah to Ziklag','#e5534b'),('C','The King','Hebron and Jerusalem','#4f9de8')],
+  stages={
+   'A':dict(where="The opening of David’s story on this map: the LORD’s choice of David among Jesse’s sons, and the contest with the Philistine champion. It is told at two places, Bethlehem in the hills and the Valley of Elah in the Shephelah."),
+   'B':dict(where="The long middle of the story on this map: from the time Saul turns against David to the time David dwells in Philistine country. Its six places lie in the hills north of Jerusalem, in the Shephelah, on the shore of the Dead Sea and in the south-west.",
+    change="At Nob David is asked why he is alone (1 Samuel 21:1). At Adullam a company gathers to him (1 Samuel 22:1–2), and from Ziklag he dwells in the country of the Philistines (1 Samuel 27:5–7)."),
+   'C':dict(where="The end of the story on this map: David is made king, first at Hebron and then at Jerusalem, the city he takes and calls the city of David.",
+    change="At Hebron the men of Judah anoint David king over Judah, and the elders of Israel then anoint him king over Israel (2 Samuel 2:4; 5:3). He then takes Jerusalem and dwells there (2 Samuel 5:7, 9)."),
+  },
+  when=[('The shepherd','The anointing and the giant',['d-bethlehem','d-elah']),('Pursued by Saul','Years in the wilderness and in Philistia',['d-gibeah','d-nob','d-gath','d-adullam','d-engedi','d-ziklag']),('King at Hebron','Seven and a half years',['d-hebron']),('King at Jerusalem','Thirty-three years (2 Samuel 5:5)',['d-jerusalem'])],
   intro="The story of David follows the places where he was anointed, fought, fled and ruled. The markers sit in Judah, the Shephelah and the hills around Jerusalem.",
-  silent=["The text gives lengths of reigns but not dates; the map keeps the order of events and nothing more.","Several sites (Adullam, Ziklag, Nob) have proposed locations, each marked below as a placement."])
+  silent=["The text gives lengths of reigns but not dates; the map keeps the order of events and nothing more.","Several sites (Adullam, Ziklag, Nob) have proposed locations, each marked on the map as a placement.","Lines connect the atlas’s story sequence. They do not claim that Scripture describes a direct journey between every pair of displayed places or that the line follows an ancient road."])
 M(id='samson',group='Bible Story Maps',tab='Samson',title='Samson',sub='Zorah to Gaza',
   bbox=(31.35,31.95,34.30,35.30),start='whole',vorder=['coast','whole'],
   views={'whole':('The whole story',(31.35,31.95,34.30,35.30)),'coast':('Gaza and Ashkelon',(31.35,31.80,34.30,34.80))},
@@ -212,7 +220,7 @@ s('d-elah','A','The Valley of Elah','Near Khirbet Qeiyafa, Israel',31.69,34.97,'
  "The Philistines gather at Shochoh and pitch “in Ephesdammim,” and Israel is set in the valley of Elah. David prevails “over the Philistine with a sling and with a stone.”",
  ["The valley is named; the exact spot of the fight is not."])
 s('d-gibeah','B','Gibeah: Saul’s house','Tell el-Ful, Jerusalem area',31.83,35.23,'C',["1 Samuel 18:6–11","1 Samuel 22:6"],
- "The women sing of David’s ten thousands, and “Saul eyed David from that day and forward.” Saul twice casts a javelin at him in the house. Gibeah is where Saul abides.",
+ "The women sing of David’s ten thousands, and “Saul eyed David from that day and forward.” Saul casts a javelin at him in the house, and “David avoided out of his presence twice.” Saul abode in Gibeah.",
  ["The javelin scene is set in Saul’s house; 1 Samuel 22:6 names Gibeah as his dwelling, and the map joins the two."])
 s('d-nob','B','Nob','Mount Scopus area, Jerusalem',31.80,35.25,'I',["1 Samuel 21:1–9","1 Samuel 22:9–19"],
  "David comes to Ahimelech the priest at Nob and takes the shewbread and Goliath’s sword. Doeg the Edomite later tells Saul, and slays the priests of Nob.",
@@ -226,13 +234,13 @@ s('d-adullam','B','The cave of Adullam','Near Beit Guvrin, Israel',31.65,34.99,'
 s('d-engedi','B','En-gedi','Ein Gedi, Israel',31.46,35.39,'S',["1 Samuel 23:29","1 Samuel 24:1–7"],
  "Saul goes into a cave at En-gedi, and David cuts off the skirt of his robe. “The LORD forbid that I should do this thing unto my master, the LORD’S anointed.”",
  ["En-gedi is named; the cave is not."])
-s('d-ziklag','B','Ziklag','Tell Halif area, Israel',31.38,34.85,'I',["1 Samuel 27:5–7","1 Samuel 30:1–6"],
+s('d-ziklag','B','Ziklag','Tell Halif area, Israel',31.38,34.85,'I',["1 Samuel 27:5–7","1 Samuel 30:1–6","2 Samuel 1:1–4"],
  "Achish gives David Ziklag, and David dwells “a full year and four months” there. When the Amalekites burn it, “David encouraged himself in the LORD his God.”",
  ["Ziklag’s site is not fixed; the marker is a proposed placement."])
 s('d-hebron','C','Hebron','Hebron, West Bank',31.53,35.10,'S',["2 Samuel 2:1–4","2 Samuel 5:1–5"],
  "Judah anoints David king at Hebron, and he reigns “seven years and six months.” Then “all the elders of Israel came to the king to Hebron,” and anoint him king over Israel.",
  ["The text gives the length of the Hebron reign, not the dates."])
-s('d-jerusalem','C','Jerusalem: the city of David','Jerusalem',31.78,35.23,'S',["2 Samuel 5:6–10","2 Samuel 6:12–15"],
+s('d-jerusalem','C','Jerusalem: the city of David','Jerusalem',31.78,35.23,'S',["2 Samuel 5:5–10","2 Samuel 6:12–15"],
  "David takes “the strong hold of Zion: the same is the city of David,” and brings up the ark with shouting.",
  ["The text names Zion as the stronghold the city was taken from; the map shows Jerusalem, not the exact hill."])
 
@@ -520,6 +528,28 @@ LABELS={
  'acts11':[('Mediterranean Sea',32.0,32.7,12),('SYRIA',36.55,35.0,11),('CILICIA',35.6,37.2,10),('LIBYA',22.4,31.7,11)],
  'churches':[('Aegean Sea',26.45,38.2,13),('ASIA',28.95,38.95,13)],
 }
+
+# David story cards (Bible Story Map). where = the map's orientation; persons are checked against the stop's own passages by chk.py;
+# david = "In David’s Story", written only where it adds text-grounded narrative orientation beyond What Happens Here (omitted otherwise).
+CARDS.update({
+'d-bethlehem':dict(where="In the hill country of Judah, a little south of Jerusalem.",persons=['Samuel','Jesse','David'],
+ david="The choice comes before any deed of David’s: the LORD tells Samuel, “I have provided me a king among his sons,” and David is anointed before the contest, the pursuit and the kingship that follow on this map."),
+'d-elah':dict(where="In the Shephelah, the low hills between the hill country of Judah and the coastal plain, west of Bethlehem.",persons=['Saul','David','Goliath'],
+ david="David states the ground of the contest himself: he comes “in the name of the LORD of hosts,” and “the battle is the LORD’s.”"),
+'d-gibeah':dict(where="In the hill country just north of Jerusalem.",persons=['Saul','David']),
+'d-nob':dict(where="On this map, the marker is on the ridge north-east of Jerusalem. The site is proposed, not fixed.",persons=['David','Ahimelech','Doeg','Saul']),
+'d-gath':dict(where="On the western edge of the Shephelah, toward the Philistine coastal plain.",persons=['David','Achish'],
+ david="The servants of Achish repeat the song of the women (compare 1 Samuel 18:7), so what began at Gibeah is known in Gath."),
+'d-adullam':dict(where="On this map, the marker is in the Shephelah, a little south of the Valley of Elah. The cave’s site is not fixed.",persons=['David'],
+ david="At Nob Ahimelech asks why David is alone (1 Samuel 21:1). Here his brethren and all his father’s house go down to him, and a company gathers under him."),
+'d-engedi':dict(where="On the western shore of the Dead Sea, east of the hill country of Judah.",persons=['Saul','David'],
+ david="David holds back from a man he calls “the anointed of the LORD,” though he had himself been anointed at Bethlehem (1 Samuel 16:13). This place sets the two anointings side by side."),
+'d-ziklag':dict(where="On this map, the marker is in the south-west, where the hill country gives way to the Negev. The site is proposed, not fixed.",persons=['David','Achish'],
+ david="Ziklag is where David is when the news of Saul’s death reaches him (2 Samuel 1:1–4). Hebron, the next place on this map, is where the LORD tells him to go up (2 Samuel 2:1)."),
+'d-hebron':dict(where="In the hill country of Judah, south of Bethlehem.",persons=['David']),
+'d-jerusalem':dict(where="In the hill country of Judah, north of Bethlehem and Hebron.",persons=['David'],
+ david="The text sets the two reigns side by side: in Hebron David reigned over Judah seven years and six months, and in Jerusalem “thirty and three years over all Israel and Judah.”"),
+})
 
 # The Land of Israel place cards (regional map). Fields: where (map orientation), events, persons, why.
 # Region is the stop's phase; Nearby is computed in the page from the marker positions; In Scripture is the stop's text above.

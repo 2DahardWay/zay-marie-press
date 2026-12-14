@@ -158,3 +158,13 @@ ul.silent{margin:0;padding-left:20px}ul.silent li{margin:6px 0}
 @media print{body.jprint #pick,body.jprint .tl,body.jprint .tl-note,body.jprint #route{display:none!important}#printmap .jlegp{margin:10px 0 0;color:#222;font-size:10pt;break-inside:avoid}#printmap .jlegp b{color:#111}#printmap .jlegp .rr{margin:4px 0 0;padding-left:18px}#printmap .jlegp li{margin:2px 0;color:#222}}
 @media print{body.jprint #printall>.section-title{break-after:avoid;page-break-after:avoid}body.jprint #printall .section-title+#printmap{break-before:avoid}}
 @media print{body.jprint #printmap svg{max-height:185mm;width:100%}}
+
+/* David story map (maps flagged story; the map also carries .regional for the shared controls) */
+.ctl .lab.lh{font:700 20px Georgia,serif;color:var(--white);letter-spacing:0;margin-top:2px}
+.views .vlab{width:100%;font:700 12px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.views .vlab small{font:12px Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--dim);margin-left:6px}
+.story .rlist{list-style:none;margin:0;padding:0}.story .rlist li{margin:6px 0}
+.story .rbtn[aria-current=true]{border-color:var(--gold);background:#1e3558}
+
+@media print{#printall .sjp{break-inside:avoid;break-after:avoid}#printall .scard.jp .chead,#printall .scard.jp h3,#printall .scard.jp .sub,#printall .scard.jp .facts dt{break-after:avoid}#printall .scard.jp .chead{break-inside:avoid}}
+@media print{body.sprint .footer{padding:8px 0 0;font-size:9pt;break-inside:avoid}body.sprint #printall{padding-bottom:0}}
