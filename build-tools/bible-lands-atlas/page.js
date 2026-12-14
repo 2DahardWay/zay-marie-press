@@ -158,7 +158,7 @@ function distUI(){var c=document.getElementById('distctl');if(!M.regional){c.hid
  c.innerHTML=h;distRes()}
 function distRes(){var r=document.getElementById('dist-res');if(!r)return;var m=distMsg();r.textContent=m.t;r.classList.toggle('has',m.r)}
 function distSet(){var f=document.getElementById('dist-from'),t=document.getElementById('dist-to');if(f)f.value=dFrom||'';if(t)t.value=dTo||''}
-function distToggle(){dOpen=!dOpen;if(dOpen&&cur&&(!dFrom||dAuto)){dFrom=cur.id;dAuto=true;if(dTo===dFrom)dTo=null}distUI();if(dOpen){var s=document.getElementById(dFrom?'dist-to':'dist-from');if(s&&window.innerWidth>900)s.focus({preventScroll:true})}else{var b=document.querySelector('.dtog');if(b)b.focus({preventScroll:true})}}
+function distToggle(){dOpen=!dOpen;if(dOpen&&cur&&(!dFrom||dAuto)){dFrom=cur.id;dAuto=true;if(dTo===dFrom)dTo=null}distUI();var b=document.querySelector('.dtog');if(b)b.focus({preventScroll:true})}
 function distSwap(){var x=dFrom;dFrom=dTo;dTo=x;dAuto=false;distSet();distRes()}
 function chips(){
  if(M.regional){var rg='<span class="lab">Explore by Region</span>';M.phases.forEach(function(p){rg+='<button class="chip" data-region="'+p.id+'" aria-pressed="'+(reg===p.id)+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});rg+='<button class="chip" data-reset="1">Show All Places</button>';document.getElementById('phases').innerHTML=rg;
