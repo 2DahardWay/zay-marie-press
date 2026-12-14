@@ -93,11 +93,25 @@ M(id='ruth',group='Bible Story Maps',tab='Ruth',title='Ruth',sub='Moab and Bethl
   silent=["The book dates itself only to “the days when the judges ruled,” and the map adds no calendar date.","The text names the country of Moab and no town in it, and it names no stops on the way back. The markers for Moab and for the return are placements.","The text does not name the field where Ruth gleaned, and it does not fix the site of the threshing floor or the gate. Separate scenes around Bethlehem do not mean Scripture fixes a precise site for every scene. The last three scenes share one marker, and each has its own card.","Lines connect the atlas’s story sequence. They do not claim to reconstruct every movement or an exact ancient road."])
 M(id='elijah',group='Bible Story Maps',tab='Elijah and Elisha',title='Elijah and Elisha',sub='Gilead, Carmel, Horeb and the Jordan',
   bbox=(28.30,33.75,33.60,36.60),start='north',vorder=['jordan','north','whole'],
-  views={'north':('Israel and Syria',(31.00,33.75,33.90,36.60)),'jordan':('The Jordan valley',(31.70,32.65,35.05,35.95)),'whole':('From Horeb to Damascus',(28.30,33.75,33.60,36.60))},
+  story=True,min=True,pn=True,hero='Elijah and Elisha',unit='scene',begin='Begin with Elijah',
+  mgroups={'A':'Elijah','B':'Elijah','C':'Transition','D':'Elisha'},mover={'e-jezreel2':'Elijah'},
+  views={'north':('Israel and Syria',(31.00,33.75,33.90,36.60)),'jordan':('The Jordan Valley',(31.70,32.65,35.05,35.95)),'whole':('From Horeb to Damascus',(28.30,33.75,33.60,36.60))},
   phases=[('A','Drought and Carmel','Elijah in the north','#d4af37'),('B','Flight and Horeb','Beersheba and Horeb','#4f9de8'),('C','Elisha Called, Elijah Taken','Abel-meholah to the Jordan','#b07be0'),('D','The Ministry of Elisha','Shunem to Damascus','#3aa05f')],
-  when=[('Ahab and Jezebel','1 Kings 16:29–33'),('Elijah’s ministry','1 Kings 17 – 2 Kings 2'),('Elisha’s ministry','2 Kings 2 – 13')],
-  intro="Elijah moves across the kingdom of Israel and beyond it, from Gilead to Zarephath, from Carmel to Horeb. Elisha takes up the work at the Jordan and carries it through Israel and into Syria.",
-  silent=["Kings dates events by the reigns of kings, not by calendar years; the map keeps the order of the accounts.","The brook Cherith, Abel-meholah and Horeb are named without a fixed site, and each is marked as a placement."])
+  stages={
+   'A':dict(where="Elijah’s ministry in the kingdom of Ahab (1 Kings 16:29 to 18:46). He announces that there will be no dew nor rain, is fed at the brook Cherith and at Zarephath, meets the prophets of Baal on Mount Carmel, and runs before Ahab to Jezreel.",
+    geo="Five scenes. Tishbe and the brook Cherith are placed in Gilead, east of the Jordan; Zarephath lies on the coast to the north, outside Israel; Carmel and Jezreel are in the north of Israel. The Tishbe and Cherith markers are placements."),
+   'B':dict(where="Elijah’s flight from Jezebel’s threat (1 Kings 19:1–18). He comes to Beersheba, goes a day’s journey into the wilderness, and then for forty days and forty nights to Horeb, where the LORD speaks to him and gives him commands.",
+    geo="Two scenes in the south. Beersheba lies at the southern edge of Judah; the Horeb marker follows the traditional Sinai site, far to the south-west. The map draws no road between them."),
+   'C':dict(where="This part spans the period between Elisha’s call and Elijah’s taking up. Not every scene in the part includes both Elijah and Elisha. Elijah is told at Horeb to anoint Elisha, finds him plowing and casts his mantle upon him (1 Kings 19:16, 19–21). The Naboth scene at Jezreel (1 Kings 21) names Elijah and not Elisha. In 2 Kings 2 the two go to Bethel, Jericho and the Jordan, where Elijah is taken up and Elisha takes up his mantle.",
+    geo="Five scenes at five places: Abel-meholah in the Jordan valley, Jezreel in the north, Bethel in the hill country, and Jericho and the Jordan in the valley. The Abel-meholah and Jordan markers are placements. Jezreel also appears in the first part, and Bethel and Jericho appear again in the last; each of those markers carries a scene count."),
+   'D':dict(where="The scenes of Elisha’s ministry from 2 Kings 2:15 to 8. After Elijah is taken up, Elisha heals the spring at Jericho and is mocked at Bethel; the scenes of 2 Kings 4 to 8 follow, and the last brings him to Damascus in Syria.",
+    geo="Six scenes at six places: Jericho and Bethel again (their markers are shared with the transition part), Shunem, Dothan and Samaria in the north of Israel, and Damascus, north-east of the Land beyond the Jordan."),
+  },
+  when=[('Ahab and Jezebel','1 Kings 16:29–33',['e-tishbe']),('Elijah’s ministry','1 Kings 17 – 2 Kings 2',['e-cherith','e-zarephath','e-carmel','e-jezreel','e-beersheba','e-horeb','e-abel','e-jezreel2','e-bethel','e-jericho','e-jordan']),('Elisha’s ministry','2 Kings 2 – 13',['e-jordan','e-jericho2','e-bethel2','e-shunem','e-dothan','e-samaria','e-damascus'])],
+  tlnote="Where? On the map. When in the ministries? Along this strip. Kings dates events by the reigns of its kings, not by calendar years, and the strip gives only the passages each period covers. Choose a part of the strip to go to its first scene. The strip does not match the four ministry parts above the map.",
+  startp="Follow Elijah from Gilead through Carmel and Horeb, the transition involving Elijah and Elisha at the Jordan, and Elisha’s ministry through Israel and into Syria.",
+  intro="The map follows Elijah’s ministry in the north, the transition at the Jordan in which Elijah is taken up and Elisha takes up his mantle, and then Elisha’s ministry through Israel and into Syria. Each of the 18 scenes says whose ministry it belongs to.",
+  silent=["Kings dates events by the reigns of kings, not by calendar years; the map keeps the order of the accounts, and the numbers are the atlas’s scene order.","The text calls Elijah “the Tishbite” and says he was “of the inhabitants of Gilead” (1 Kings 17:1); it names no town for his home. The brook Cherith, Abelmeholah and Horeb are named without a fixed site. The Tishbe, Cherith, Abel-meholah and Jordan markers are Inferred placements, and the Horeb marker follows the traditional Sinai site without claiming that the text locates the mount.","The text names the Jordan and says Elijah and Elisha “stood by Jordan” (2 Kings 2:7); it does not fix the point where they crossed or where Elijah was taken up. The Jordan marker is an atlas placement near Jericho.","1 Kings 21 follows the events of 1 Kings 19–20 in the text, but the atlas assigns no interval the text does not supply. The numbers give the textual order of the selected scenes and are not a dated chronology.","Jezreel, Bethel and Jericho each appear twice because different scenes occur there. Each has one marker with a scene count, and each scene has its own card.","A place tagged Named is named in the text. That does not mean its exact ancient site is fixed.","Lines connect the atlas’s ministry sequence. They do not claim to reconstruct every movement or an exact ancient road."])
 M(id='acts11',group='The Book of Acts',tab='Acts 11:19–26',title='Antioch, Cyprus and Phenice',sub='The places named in Acts 11:19–26',
   bbox=(31.2,37.6,21.0,37.4),coarse=False,legs=False,start='region',vorder=['region','whole'],
   views={'region':('Phenice, Cyprus and Antioch',(31.3,37.5,31.6,37.2)),'whole':('With Cyrene',(31.0,37.6,21.0,37.4))},
@@ -307,49 +321,58 @@ s('ru-gate','C','The gate of Bethlehem','Bethlehem, West Bank',31.70,35.20,'S',[
 # ---- ELIJAH ----
 s('e-tishbe','A','Tishbe in Gilead','Gilead, Jordan (placement)',32.42,35.80,'I',["1 Kings 16:29–33","1 Kings 17:1"],
  "Ahab, son of Omri, does more evil than all before him and marries Jezebel. “Elijah the Tishbite, who was of the inhabitants of Gilead,” says to him, “there shall not be dew nor rain these years, but according to my word.”",
- ["The text names Tishbe “of Gilead”; the marker is a placement."])
+ ["The text calls Elijah “the Tishbite” and says he was “of the inhabitants of Gilead.” It names no town for his home; the marker is a placement in Gilead."])
 s('e-cherith','A','The brook Cherith','East of the Jordan (placement)',32.10,35.65,'I',["1 Kings 17:2–7"],
  "The LORD sends him “by the brook Cherith, that is before Jordan.” “The ravens brought him bread and flesh in the morning,” and the brook dries up “because there had been no rain in the land.”",
- ["Cherith is named “before Jordan”; its site is not fixed."])
+ ["The text says the brook is “before Jordan” and gives no site; the marker is a placement."])
 s('e-zarephath','A','Zarephath','Sarafand, Lebanon',33.46,35.29,'S',["1 Kings 17:8–24"],
  "Elijah goes to Zarephath, which “belongeth to Zidon,” where a widow feeds him. “The barrel of meal shall not waste, neither shall the cruse of oil fail,” and her son is revived: “the soul of the child came into him again.”",
  ["The text places Zarephath in the land of Zidon, outside Israel."])
 s('e-carmel','A','Mount Carmel','Mount Carmel, Israel',32.72,35.04,'S',["1 Kings 18:17–46"],
  "Elijah calls the people to choose: “How long halt ye between two opinions?” “The fire of the LORD fell,” and the people say, “The LORD, he is the God.” After the drought, a cloud rises out of the sea.",
  ["The text names Carmel; the exact spot of the altar is not named."])
-s('e-jezreel','A','Jezreel','Zerin, West Bank',32.56,35.33,'S',["1 Kings 18:45–46","1 Kings 21:1–19"],
- "Elijah runs before Ahab “to the entrance of Jezreel.” Later Naboth refuses to sell his vineyard “hard by the palace of Ahab,” and Jezebel has him killed; Elijah meets Ahab in the vineyard.",
- ["Jezreel is named for both scenes; the map uses one marker."])
+s('e-jezreel','A','Jezreel: the entrance of Jezreel','Zerin, West Bank',32.56,35.33,'S',["1 Kings 18:45–46"],
+ "The heaven is “black with clouds and wind,” and there is “a great rain.” Ahab rides to Jezreel, and “the hand of the LORD was on Elijah; and he girded up his loins, and ran before Ahab to the entrance of Jezreel.”",
+ ["The passage names the entrance of Jezreel and does not say where it lay."])
 s('e-beersheba','B','Beersheba','Beersheba, Israel',31.25,34.79,'S',["1 Kings 19:1–4"],
- "Jezebel threatens his life. Elijah “came to Beersheba, which belongeth to Judah,” leaves his servant, and prays, “It is enough; now, O LORD, take away my life.”",
- ["The text says Beersheba belonged to Judah."])
+ "Jezebel threatens his life, and Elijah “went for his life,” and “came to Beersheba, which belongeth to Judah,” where he leaves his servant. He goes a day’s journey into the wilderness and prays, “It is enough; now, O LORD, take away my life.”",
+ ["The text puts the prayer a day’s journey into the wilderness, not at Beersheba, and names no place for the juniper tree."])
 s('e-horeb','B','Horeb, the mount of God','Sinai, Egypt (traditional placement)',28.54,33.97,'S',["1 Kings 19:5–18"],
  "He goes forty days and nights to Horeb, “the mount of God.” The LORD is not in the wind, the earthquake or the fire, but in “a still small voice,” and says, “Yet I have left me seven thousand in Israel.”",
  ["Horeb is named; the map places it at the traditional Sinai site without claiming the text locates it."])
 s('e-abel','C','Abel-meholah','Jordan valley (placement)',32.42,35.52,'I',["1 Kings 19:16","1 Kings 19:19–21"],
  "Elijah finds Elisha “plowing with twelve yoke of oxen” and “cast his mantle upon him.” Elisha kills the oxen and follows him.",
- ["Abel-meholah is named; its site is not fixed."])
-s('e-bethel','C','Bethel','Beitin, West Bank',31.94,35.22,'S',["2 Kings 2:1–3","2 Kings 2:23–24"],
- "They go down from Gilgal to Bethel, where the sons of the prophets say, “knowest thou that the LORD will take away thy master from thy head to day?” Later two she bears come out of the wood and tear forty and two children.",
- ["Both scenes are told as written; the account does not explain further."])
-s('e-jericho','C','Jericho','Jericho, West Bank',31.87,35.44,'S',["2 Kings 2:4–5","2 Kings 2:15–22"],
- "The sons of the prophets at Jericho ask the same. After Elijah is taken, Elisha heals the spring: “I have healed these waters; there shall not be from thence any more death or barren land.”",
- ["The spring is not named beyond the city."])
+ ["The text names Abelmeholah as Elisha’s town and does not say where he was plowing; the marker is a placement.","The passage does not record that Elijah anointed Elisha."])
+s('e-jezreel2','C','Jezreel: Naboth’s vineyard','Zerin, West Bank',32.56,35.33,'S',["1 Kings 21:1–19"],
+ "Naboth the Jezreelite refuses to sell his vineyard, “hard by the palace of Ahab.” Jezebel writes letters in Ahab’s name, and Naboth is stoned. The LORD sends Elijah to meet Ahab “in the vineyard of Naboth.”",
+ ["1 Kings 21 follows the events of 1 Kings 19–20 in the text, and the passage gives no interval between them.","The passage places the vineyard “hard by the palace of Ahab” and gives no site."])
+s('e-bethel','C','Bethel: the sons of the prophets','Beitin, West Bank',31.94,35.22,'S',["2 Kings 2:1–3"],
+ "Elijah and Elisha go down from Gilgal to Bethel. Elisha says, “I will not leave thee,” and the sons of the prophets at Bethel ask him, “knowest thou that the LORD will take away thy master from thy head to day?”",
+ ["The passage does not say how the sons of the prophets knew."])
+s('e-jericho','C','Jericho: the sons of the prophets','Jericho, West Bank',31.87,35.44,'S',["2 Kings 2:4–5"],
+ "Elijah tells Elisha to tarry, and Elisha will not leave him. At Jericho the sons of the prophets ask him the same question, and he answers, “Yea, I know it; hold ye your peace.”",
+ ["The passage does not say how long they stayed at Jericho."])
 s('e-jordan','C','The Jordan: Elijah taken up','Jordan valley, near Jericho',31.84,35.55,'I',["2 Kings 2:6–14"],
  "Elijah smites the waters, “they were divided hither and thither, so that they two went over on dry ground.” “There appeared a chariot of fire, and horses of fire,” and Elijah goes up by a whirlwind. Elisha takes up the mantle and asks, “Where is the LORD God of Elijah?”",
- ["The place is named only as “by Jordan”; the marker is a placement."])
+ ["The text says they “stood by Jordan” and does not fix the point along the river; the marker is a placement near Jericho."])
+s('e-jericho2','D','Jericho: the spring healed','Jericho, West Bank',31.87,35.44,'S',["2 Kings 2:15–22"],
+ "The sons of the prophets say, “The spirit of Elijah doth rest on Elisha.” The men of the city tell him “the water is naught, and the ground barren,” and he heals the spring: “I have healed these waters; there shall not be from thence any more death or barren land.”",
+ ["The passage speaks of “the spring of the waters” and gives it no name and no site."])
+s('e-bethel2','D','Bethel: the children and the bears','Beitin, West Bank',31.94,35.22,'S',["2 Kings 2:23–24"],
+ "Elisha goes up from Jericho “unto Bethel.” Little children come out of the city and mock him; he curses them “in the name of the LORD,” and two she bears come out of the wood and tear forty and two children.",
+ ["The passage gives the children’s words and Elisha’s curse and gives no reason beyond what is written."])
 s('e-shunem','D','Shunem','Solem, Israel',32.60,35.32,'S',["2 Kings 4:8–37"],
- "“A great woman” builds Elisha a little chamber. She bears a son, who dies in the field. Elisha stretches himself on the child, “and the flesh of the child waxed warm,” and the child opens his eyes.",
- ["Shunem is named; the account does not say how far the woman’s house is from the town."])
+ "“A great woman” and her husband make Elisha a little chamber. A son is born to her, and when he is grown he cries in the field, “My head, my head,” and dies on her knees. Elisha stretches himself on the child, “and the flesh of the child waxed warm,” and the child opens his eyes.",
+ ["The woman’s house is at Shunem, and she goes to Elisha “to mount Carmel”; the passage gives no distance between the two."])
 s('e-dothan','D','Dothan','Tel Dothan, West Bank',32.41,35.25,'S',["2 Kings 6:8–23"],
  "Syrian forces surround Dothan. Elisha says, “Fear not: for they that be with us are more than they that be with them,” and the young man sees “the mountain was full of horses and chariots of fire round about Elisha.”",
  ["The text places the event at Dothan."])
 s('e-samaria','D','Samaria','Sebastia, West Bank',32.28,35.19,'S',["2 Kings 6:24–33","2 Kings 7:1–20"],
  "The Syrians besiege Samaria and there is a great famine. Elisha says, “To morrow about this time shall a measure of fine flour be sold for a shekel, and two measures of barley for a shekel, in the gate of Samaria.”",
  ["The account says the siege ends by the LORD making the Syrians hear a noise; it does not date the siege."])
-s('e-damascus','D','Damascus','Damascus, Syria',33.51,36.29,'S',["1 Kings 19:15–17","2 Kings 8:7–15"],
- "Elijah is told to “anoint Hazael to be king over Syria.” Later Elisha comes to Damascus, and Hazael is told what he will do to Israel: “Because I know the evil that thou wilt do unto the children of Israel.”",
- ["The text records Elisha’s word to Hazael; it does not say who anointed him."])
+s('e-damascus','D','Damascus','Damascus, Syria',33.51,36.29,'S',["2 Kings 8:7–15"],
+ "Elisha comes to Damascus, where “Benhadad the king of Syria was sick,” and Hazael is told what he will do to Israel: “Because I know the evil that thou wilt do unto the children of Israel.”",
+ ["The passage records Elisha’s word to Hazael and does not record an anointing."])
 
 # ---- CHURCHES ----
 s('c-patmos','P','Patmos','Patmos, Greece',37.31,26.55,'S',["Revelation 1:9–11"],
@@ -803,3 +826,37 @@ CARDS.update({
 })
 
 CARDS['is-tabor']['where']='In the north of the Land, between the Jezreel plain and the sea of Chinnereth.'
+
+# Elijah and Elisha cards (Ministry Transition). where = the map's orientation; persons are checked against the stop's own passages by chk.py;
+# narr = "In the Ministry", written only where it adds text-grounded context beyond What Happens Here (omitted for Cherith, Zarephath, Beersheba and Samaria).
+CARDS.update({
+'e-tishbe':dict(where="On this map, the marker is placed in Gilead, east of the Jordan. The text calls Elijah “the Tishbite” and says he was “of the inhabitants of Gilead,” and it fixes no site.",persons=['Ahab','Jezebel'],
+ narr="Elijah first appears in the book here (1 Kings 17:1), straight after the account of Ahab’s reign (1 Kings 16:29–33)."),
+'e-cherith':dict(where="On this map, the marker is placed east of the Jordan, in Gilead. The text says “turn thee eastward” and that the brook is “before Jordan,” and it fixes no site.",persons=[]),
+'e-zarephath':dict(where="On the coast to the north, outside Israel. The text says Zarephath “belongeth to Zidon”; the marker follows the usual identification of the site.",persons=[]),
+'e-carmel':dict(where="On the coast, west of the plain of Jezreel. The text names Mount Carmel and does not name the spot of the altar.",persons=['Ahab','the prophets of Baal'],
+ narr="Elijah says here, “I, even I only, remain a prophet of the LORD” (1 Kings 18:22), and says something like it at Horeb (1 Kings 19:10, 14)."),
+'e-jezreel':dict(where="In the north of Israel, on the eastern side of the plain of Jezreel, north-east of Carmel. The text names Jezreel.",persons=['Ahab']),
+'e-jezreel2':dict(where="In the north of Israel, on the eastern side of the plain of Jezreel, north-east of Carmel. The text names Jezreel.",persons=['Ahab','Naboth','Jezebel','Elijah'],
+ narr="1 Kings 21 follows the call of Elisha in the text (1 Kings 19:19–21), but the passage names Elijah, Ahab, Jezebel and Naboth, and Elisha does not appear in it."),
+'e-beersheba':dict(where="At the southern edge of Judah. The text says Beersheba “belongeth to Judah.”",persons=['Ahab','Jezebel']),
+'e-horeb':dict(where="On this map, the marker follows the traditional Sinai site, far to the south-west. The text names Horeb, the mount of God, and does not locate it.",persons=['Hazael','Jehu','Elisha'],
+ narr="Elisha is first named here, as the one Elijah is to anoint “to be prophet in thy room” (1 Kings 19:16). Elijah finds him in the next scene."),
+'e-abel':dict(where="On this map, the marker is placed in the Jordan valley, in the north of the Land. The text names Abelmeholah as Elisha’s town and does not say where he was plowing.",persons=['Elijah','Elisha','Shaphat'],
+ narr="At Horeb Elijah is told to anoint Elisha “to be prophet in thy room” (1 Kings 19:16). Here the passage records the mantle cast upon him and that he “ministered unto him” (1 Kings 19:21)."),
+'e-bethel':dict(where="In the hill country north of Jerusalem and north-west of Jericho. The text names Bethel.",persons=['Elijah','Elisha','the sons of the prophets']),
+'e-bethel2':dict(where="In the hill country north of Jerusalem and north-west of Jericho. The text names Bethel.",persons=[],
+ narr="Elijah has been taken up (2 Kings 2:11), and this passage speaks only of Elisha’s going up and of what he does."),
+'e-jericho':dict(where="In the Jordan valley, west of the river. The text names Jericho.",persons=['Elijah','Elisha','the sons of the prophets']),
+'e-jericho2':dict(where="In the Jordan valley, west of the river. The text names Jericho.",persons=['Elisha','the sons of the prophets'],
+ narr="Elisha has taken up Elijah’s mantle at the Jordan (2 Kings 2:13–14), and the sons of the prophets “bowed themselves to the ground before him” (2 Kings 2:15)."),
+'e-jordan':dict(where="On this map, the marker is placed on the Jordan near Jericho. The text names the river, says Elijah and Elisha “stood by Jordan,” and does not fix the point along it.",persons=['Elijah','Elisha','the sons of the prophets'],
+ narr="Elisha asks for “a double portion of thy spirit” (2 Kings 2:9). The act that parted the waters for Elijah (2 Kings 2:8) parts them again for Elisha (2 Kings 2:14)."),
+'e-shunem':dict(where="In the north of Israel, at the edge of the plain of Jezreel, near Jezreel. The text names Shunem.",persons=['Gehazi','a great woman'],
+ narr="Elisha is at Mount Carmel when the woman comes to him (2 Kings 4:25), the mountain of scene 4."),
+'e-dothan':dict(where="In the hill country of the north, north of Samaria. The text names Dothan.",persons=['the king of Syria','the king of Israel'],
+ narr="A servant of the king of Syria says that “Elisha, the prophet that is in Israel, telleth the king of Israel the words that thou speakest in thy bedchamber” (2 Kings 6:12)."),
+'e-samaria':dict(where="In the hill country of the north, south of Dothan. The text names Samaria.",persons=['Benhadad','the king of Israel']),
+'e-damascus':dict(where="North-east of Israel, beyond Galilee and the Jordan. The text names Damascus.",persons=['Hazael','Benhadad'],
+ narr="Earlier context: see Horeb (scene 7), where the LORD speaks to Elijah about Hazael (1 Kings 19:15–17)."),
+})
