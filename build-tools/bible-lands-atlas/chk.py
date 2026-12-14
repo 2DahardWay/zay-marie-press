@@ -35,10 +35,11 @@ for k,cd in getattr(S,'CARDS',{}).items():
         if norm(p) not in corp: print('PERSON NOT IN PASSAGES',k,p); errs+=1
     for p in cd.get('places',[])+cd.get('events',[]):
         if norm(p) not in corp and not re.search('“',p): print('  note (place/event label, review by hand):',k,p)
-    for f in ('where','when','why','events','david','narr','role','says','ctx'):
+    for f in ('where','when','why','events','david','narr','role','says','ctx','churches','addr','comm','corr','cmd','warn','prom','key'):
         v=cd.get(f,'')
         if f=='says' and isinstance(v,list): v=' '.join(x[1] for x in v)
-        for q in re.findall(r'“([^”]+)”',' '.join(v) if f=='events' else v):
+        if isinstance(v,list): v=' '.join(v)
+        for q in re.findall(r'“([^”]+)”',v):
             if norm(q) not in corp: print('QUOTE?',k,f,q); errs+=1
 # Passage Geography movements: quotes in change/strip must be in the movement's own passage; roles name only places that exist
 for m in S.MAPS:

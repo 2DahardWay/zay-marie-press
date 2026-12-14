@@ -136,12 +136,12 @@ M(id='acts11',group='The Book of Acts',tab='Acts 11:19–26',title='Antioch, Cyp
   intro="Acts 11:19–26 names six places. Each plays a different part in the passage: some are places the scattered believers reached, some are where men were from, one is where a church sent out Barnabas, and one is where Barnabas goes to seek Saul. This map shows what the passage says about each place. It draws no route among them, because the passage gives none.",
   silent=["Acts 11:19–26 does not give a complete route among the places it names, so the map draws no route and no line between places.","The map does not infer the order in which the named places were reached. The believers “travelled as far as Phenice, and Cyprus, and Antioch,” and the verse gives no order among the three.","Distance on the map is orientation, not a travel claim. How far apart two places lie says nothing about whether, when or how anyone went between them.","A place a person came from is not automatically a place where something in the passage happens. Verse 20 names Cyprus and Cyrene as where some of the men were from, and the passage describes no event at Cyrene.","Phenice and Cyprus are named as regions, and no city is named in either. Their markers are the map’s placements and do not identify a city.","Where the text gives no precise site, the map’s placement adds no precision that Scripture does not give. A place tagged Named is named in the text; that does not mean its exact ancient site is fixed.","The passage gives no calendar date for the scattering, for the sending of Barnabas or for the whole year at Antioch, and the map adds none.","Modern names, where shown, are orientation aids and not claims about exact ancient sites. The map shows no modern borders, and it does not label the land of Israel or the West Bank by country."])
 M(id='churches',group='The Seven Churches',tab='The Seven Churches',title='The Seven Churches of Asia',sub='Patmos and the seven cities of Revelation 2–3',
-  bbox=(36.95,39.55,25.85,29.85),start='whole',vorder=['north','whole'],
+  bbox=(36.95,39.55,25.85,29.85),start='whole',vorder=['north','whole'],lt=True,
   views={'whole':('The seven cities',(36.95,39.55,25.85,29.85)),'north':('Pergamos, Thyatira, Sardis',(38.20,39.40,26.60,28.80))},
   phases=[('P','Patmos','Revelation 1','#e8e8e0'),('S','The Seven Churches','Revelation 2–3','#d4af37')],
-  when=[('The book written','The late first century, as commonly dated'),('Seven letters','In the order of Revelation 1:11')],
-  intro="The Lord’s letters to seven churches in Asia follow a route in the order Revelation 1:11 names them. Each stop gives what the letter says to that church and what it says about the place.",
-  silent=["The map reports where each church stood and what its letter says. It does not decide what the seven churches stand for; the Digital Studies on the seven churches (Studies 26 and 60) treat that question.","The letters name a few features of a city (Satan’s seat at Pergamos, the door at Philadelphia) and the map reports only what is named.","The date of Revelation is commonly set in the last decade of the first century; the text itself gives no date."])
+  when=[('Revelation 1','Patmos and the command to write (vv. 9–11)',['c-patmos']),('Revelation 2–3','The seven churches, in the order of Revelation 1:11',['c-ephesus'])],
+  intro="Revelation 1 sets John on the island of Patmos, where he is told to write what he sees and send it to seven churches in Asia. Revelation 2–3 gives the letters, in the order Revelation 1:11 names the churches. This map keeps the two apart: Patmos is the setting, and the seven churches are the numbered seven. It draws no route from Patmos to the mainland, because Revelation does not give one.",
+  silent=["The map reports where each church stood and what its letter says. It does not decide what the seven churches stand for or symbolize; the Digital Studies on the seven churches (Studies 26 and 60) treat that question.","The atlas does not impose a seven-church-age system or any other scheme that turns the seven letters into periods. The numbers 1 to 7 follow the order of Revelation 1:11 and are not periods or dates.","Revelation itself gives no modern publication date. Where a date is given elsewhere, it is an external, commonly proposed dating and not something the text states, and this map shows none.","Placing a city on the map does not explain a figurative phrase in its letter. The letters name “Satan’s seat,” an open door, “lukewarm” and other images; the map reports that the letter says them and does not decide from geography what they refer to.","The lines between the churches show the order Revelation 1:11 gives. They are not ancient roads, and the map gives no distances, travel times or days’ journeys.","Patmos is the setting of Revelation 1 and is not the first of the seven churches. Revelation does not say that John travelled from Patmos to any church, and the map draws no line from Patmos.","A place tagged Named is named in the text. That does not fix its exact ancient site, and each marker is the map’s placement.","Each letter is addressed to “the angel of the church.” The map reports the address and does not decide who or what the angel is.","Modern names are orientation aids and not claims about exact ancient sites. Modern political borders are not biblical boundaries, and the map draws none."])
 
 S=[]
 def s(*a): S.append(a)
@@ -391,30 +391,30 @@ s('e-damascus','D','Damascus','Damascus, Syria',33.51,36.29,'S',["2 Kings 8:7–
  ["The passage records Elisha’s word to Hazael and does not record an anointing."])
 
 # ---- CHURCHES ----
-s('c-patmos','P','Patmos','Patmos, Greece',37.31,26.55,'S',["Revelation 1:9–11"],
- "John writes that he was “in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.” He is told to send what he sees “unto the seven churches which are in Asia.”",
- ["The text names the island and the cause of his being there; it gives no detail of his stay."])
+s('c-patmos','P','Patmos','Patmos, Greece',37.31,26.55,'S',["Revelation 1:9–11","Revelation 1:19–20"],
+ "John writes that he was “in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ,” and is told to send what he sees “unto the seven churches which are in Asia.”",
+ ["The text names the island and the reason John was there; it gives no detail of his stay.","Revelation 1 does not say that John travelled from Patmos to Ephesus or to any other church, and the map draws no line from Patmos to the mainland."])
 s('c-ephesus','S','Ephesus','Selçuk, Turkey',37.94,27.34,'S',["Revelation 2:1–7"],
- "The Lord knows their works, labour and patience, and that they have tried them “which say they are apostles, and are not.” “Thou hast left thy first love.” To him that overcometh, “will I give to eat of the tree of life.”",
- ["The letter names the Nicolaitans and does not describe them."])
+ "The Lord knows their works, labour and patience, and that they have tried them “which say they are apostles, and are not.” He has this against them: “thou hast left thy first love.”",
+ ["The letter names the Nicolaitanes and does not describe them."])
 s('c-smyrna','S','Smyrna','Izmir, Turkey',38.42,27.14,'S',["Revelation 2:8–11"],
  "The Lord knows their “tribulation, and poverty, (but thou art rich),” and tells them, “Fear none of those things which thou shalt suffer.” “Be thou faithful unto death, and I will give thee a crown of life.”",
- ["The letter names “ten days” of tribulation and does not say whether the figure is literal."])
+ ["The letter says they “shall have tribulation ten days” and does not say whether the number is literal."])
 s('c-pergamos','S','Pergamos','Bergama, Turkey',39.12,27.18,'S',["Revelation 2:12–17"],
- "The Lord knows they dwell “where Satan’s seat is,” and that Antipas “was slain among you.” He has a few things against them: some hold the doctrine of Balaam and of the Nicolaitans.",
- ["The letter does not say what “Satan’s seat” was."])
+ "The Lord knows where they dwell, “even where Satan’s seat is,” and that Antipas “was slain among you.” He has a few things against them: some hold the doctrine of Balaam and of the Nicolaitanes.",
+ ["The letter does not say what “Satan’s seat” was, and the map does not decide it from the city.","The letter says Antipas “was slain among you” and gives no more of how or when."])
 s('c-thyatira','S','Thyatira','Akhisar, Turkey',38.92,27.84,'S',["Revelation 2:18–29"],
- "The Lord commends their works, charity and service, but has against them that they suffer “that woman Jezebel, which calleth herself a prophetess.” To him that overcometh, “I will give him the morning star.”",
+ "The Lord knows their works, charity, service, faith and patience, but has against them that they suffer “that woman Jezebel, which calleth herself a prophetess.” To him that overcometh, “I will give him the morning star.”",
  ["The letter does not name the woman beyond “Jezebel.”"])
 s('c-sardis','S','Sardis','Sart, Turkey',38.49,28.04,'S',["Revelation 3:1–6"],
  "“Thou hast a name that thou livest, and art dead.” The Lord tells them to be watchful, and says, “Thou hast a few names even in Sardis which have not defiled their garments.”",
- ["The letter says nothing of the size of the church."])
+ ["The letter says “a few names” and gives no number."])
 s('c-philadelphia','S','Philadelphia','Alaşehir, Turkey',38.35,28.52,'S',["Revelation 3:7–13"],
  "The Lord says, “I have set before thee an open door, and no man can shut it: for thou hast a little strength, and hast kept my word.” “Behold, I come quickly: hold that fast which thou hast.”",
- ["The letter does not say what the open door is."])
+ ["The letter does not say what the open door is, and the map does not decide it from the city.","The letter does not say when “the hour of temptation” comes."])
 s('c-laodicea','S','Laodicea','Near Denizli, Turkey',37.84,29.11,'S',["Revelation 3:14–22"],
  "“Thou art neither cold nor hot.” “Because thou art lukewarm,” he says, “I will spue thee out of my mouth.” They say, “I am rich,” and do not know they are wretched. “Behold, I stand at the door, and knock.”",
- ["The letter says nothing of the city’s water or trade."])
+ ["The letter says nothing of the city’s water or trade, and the map does not explain “lukewarm” from the city."])
 
 # Modern country labels (Then and Now): names only, no borders; Israel and Palestine are left unlabelled.
 # ---- THE LAND OF ISRAEL ----
@@ -910,4 +910,82 @@ CARDS.update({
  where='In Cilicia, on the south coast of modern Turkey, north-west of Antioch.',
  says='Verse 25 says, “Then departed Barnabas to Tarsus, for to seek Saul.” Verse 26 says that “when he had found him, he brought him unto Antioch.” The passage does not say where Saul was found, and it ends at Antioch.',
  persons=['Barnabas','Saul']),
+})
+
+# ---- MAP 9: LETTERS AND RECIPIENTS ----
+CARDS.update({
+'c-patmos':dict(persons=['John'],num=0,role='Setting in Revelation 1',
+ where="An island in the Aegean Sea, south-west of Ephesus across the water, as the map places it. The text names the island and does not locate it by direction or distance.",
+ says="John says he “was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.” He was “in the Spirit on the Lord’s day,” and heard “a great voice, as of a trumpet,” saying, “What thou seest, write in a book, and send it unto the seven churches which are in Asia.”",
+ churches="Revelation 1:11 names the seven churches in this order: Ephesus, Smyrna, Pergamos, Thyatira, Sardis, Philadelphia and Laodicea. Revelation 1:20 says “the seven candlesticks which thou sawest are the seven churches.” The map numbers the churches 1 to 7 in that order. Patmos is not one of the seven.",
+ key='Revelation 1:9–11'),
+'c-ephesus':dict(persons=[],num=1,
+ where="On the western coast of Asia, the south-western city of the seven, as the map places it.",
+ addr="“the angel of the church of Ephesus”",
+ says="The letter opens, “These things saith he that holdeth the seven stars in his right hand, who walketh in the midst of the seven golden candlesticks.” The Lord says he knows their works, tells them what he has against them and what to do, and speaks of what will follow if they do not repent.",
+ comm=["“I know thy works, and thy labour, and thy patience.”","“Thou hast tried them which say they are apostles, and are not, and hast found them liars.”","“For my name’s sake hast laboured, and hast not fainted.”","“Thou hatest the deeds of the Nicolaitanes, which I also hate.”"],
+ corr=["“I have somewhat against thee, because thou hast left thy first love.”"],
+ cmd=["“Remember therefore from whence thou art fallen, and repent, and do the first works.”"],
+ warn=["“I will come unto thee quickly, and will remove thy candlestick out of his place, except thou repent.”"],
+ prom=["“To him that overcometh will I give to eat of the tree of life, which is in the midst of the paradise of God.”"],
+ key='Revelation 2:4–5'),
+'c-smyrna':dict(persons=[],num=2,
+ where="On the western coast of Asia, north of Ephesus, as the map places it.",
+ addr="“the angel of the church in Smyrna”",
+ says="The letter opens, “These things saith the first and the last, which was dead, and is alive.” The Lord says he knows their works, “tribulation, and poverty, (but thou art rich),” and “the blasphemy of them which say they are Jews, and are not, but are the synagogue of Satan.” He tells them that “the devil shall cast some of you into prison, that ye may be tried,” and that they “shall have tribulation ten days.”",
+ comm=[],corr=[],
+ cmd=["“Fear none of those things which thou shalt suffer.”","“Be thou faithful unto death.”"],
+ warn=[],
+ prom=["“I will give thee a crown of life.”","“He that overcometh shall not be hurt of the second death.”"],
+ key='Revelation 2:10'),
+'c-pergamos':dict(persons=[],num=3,
+ where="In the north of the seven, the northernmost of the cities, as the map places it.",
+ addr="“the angel of the church in Pergamos”",
+ says="The letter opens, “These things saith he which hath the sharp sword with two edges.” The Lord says he knows their works and “where thou dwellest, even where Satan’s seat is,” and names Antipas as “my faithful martyr, who was slain among you.”",
+ comm=["“Thou holdest fast my name, and hast not denied my faith.”"],
+ corr=["“I have a few things against thee, because thou hast there them that hold the doctrine of Balaam.”","“So hast thou also them that hold the doctrine of the Nicolaitanes, which thing I hate.”"],
+ cmd=["“Repent.”"],
+ warn=["“Or else I will come unto thee quickly, and will fight against them with the sword of my mouth.”"],
+ prom=["“To him that overcometh will I give to eat of the hidden manna, and will give him a white stone, and in the stone a new name written, which no man knoweth saving he that receiveth it.”"],
+ key='Revelation 2:13–16'),
+'c-thyatira':dict(persons=[],num=4,
+ where="Inland, south-east of Pergamos, as the map places it.",
+ addr="“the angel of the church in Thyatira”",
+ says="The letter opens, “These things saith the Son of God, who hath his eyes like unto a flame of fire, and his feet are like fine brass.” The Lord speaks also “unto the rest in Thyatira, as many as have not this doctrine,” and says he will put upon them “none other burden.”",
+ comm=["“I know thy works, and charity, and service, and faith, and thy patience.”","“The last to be more than the first.”"],
+ corr=["“I have a few things against thee, because thou sufferest that woman Jezebel, which calleth herself a prophetess, to teach and to seduce my servants.”","“I gave her space to repent of her fornication; and she repented not.”"],
+ cmd=["“That which ye have already hold fast till I come.”"],
+ warn=["“I will cast her into a bed, and them that commit adultery with her into great tribulation, except they repent of their deeds.”","“I will kill her children with death.”"],
+ prom=["“He that overcometh, and keepeth my works unto the end, to him will I give power over the nations.”","“I will give him the morning star.”"],
+ key='Revelation 2:19–20'),
+'c-sardis':dict(persons=[],num=5,
+ where="Inland, east of Smyrna and south of Thyatira, as the map places it.",
+ addr="“the angel of the church in Sardis”",
+ says="The letter opens, “These things saith he that hath the seven Spirits of God, and the seven stars.” The Lord says he knows their works, tells them what to do, and speaks of “a few names even in Sardis.”",
+ comm=["Of a few in Sardis only: “Thou hast a few names even in Sardis which have not defiled their garments; and they shall walk with me in white: for they are worthy.”"],
+ corr=["“Thou hast a name that thou livest, and art dead.”","“I have not found thy works perfect before God.”"],
+ cmd=["“Be watchful, and strengthen the things which remain, that are ready to die.”","“Remember therefore how thou hast received and heard, and hold fast, and repent.”"],
+ warn=["“If therefore thou shalt not watch, I will come on thee as a thief, and thou shalt not know what hour I will come upon thee.”"],
+ prom=["“He that overcometh, the same shall be clothed in white raiment; and I will not blot out his name out of the book of life, but I will confess his name before my Father, and before his angels.”"],
+ key='Revelation 3:1–3'),
+'c-philadelphia':dict(persons=[],num=6,
+ where="Inland, east of Sardis, as the map places it.",
+ addr="“the angel of the church in Philadelphia”",
+ says="The letter opens, “These things saith he that is holy, he that is true, he that hath the key of David, he that openeth, and no man shutteth; and shutteth, and no man openeth.” The Lord says, “I have set before thee an open door, and no man can shut it,” and speaks of “them of the synagogue of Satan, which say they are Jews, and are not, but do lie.”",
+ comm=["“Thou hast a little strength, and hast kept my word, and hast not denied my name.”","“Thou hast kept the word of my patience.”"],
+ corr=[],
+ cmd=["“Behold, I come quickly: hold that fast which thou hast, that no man take thy crown.”"],
+ warn=[],
+ prom=["“I will make them to come and worship before thy feet, and to know that I have loved thee.”","“I also will keep thee from the hour of temptation, which shall come upon all the world, to try them that dwell upon the earth.”","“Him that overcometh will I make a pillar in the temple of my God, and he shall go no more out.”"],
+ key='Revelation 3:8–10'),
+'c-laodicea':dict(persons=[],num=7,
+ where="Inland, the easternmost and south-eastern of the seven, as the map places it.",
+ addr="“the angel of the church of the Laodiceans”",
+ says="The letter opens, “These things saith the Amen, the faithful and true witness, the beginning of the creation of God.” The Lord says he knows their works, speaks of what they say of themselves and counsels them, and says, “Behold, I stand at the door, and knock.”",
+ comm=[],
+ corr=["“Thou art neither cold nor hot.”","“Thou sayest, I am rich, and increased with goods, and have need of nothing; and knowest not that thou art wretched, and miserable, and poor, and blind, and naked.”","“As many as I love, I rebuke and chasten.”"],
+ cmd=["“I counsel thee to buy of me gold tried in the fire, that thou mayest be rich.”","“Be zealous therefore, and repent.”"],
+ warn=["“Because thou art lukewarm, and neither cold nor hot, I will spue thee out of my mouth.”"],
+ prom=["“If any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me.”","“To him that overcometh will I grant to sit with me in my throne, even as I also overcame, and am set down with my Father in his throne.”"],
+ key='Revelation 3:15–16'),
 })

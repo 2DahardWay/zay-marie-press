@@ -204,3 +204,6 @@ body.pmacts .relres{break-inside:avoid;margin:8px 0}}
 @media print{body.pmacts #printall .jp b,body.pmacts #printall .jp strong,body.pmacts #printall .jp .pgsay b{color:#111!important}body.pmacts #printall .jp .pgsay b{color:#8a620f!important}body.pmacts #mintro,body.pmacts .section-sub,body.pmacts .sub{color:#333!important}
 body.pmacts #printall .pgcard.jp,body.pmacts #printall .pgmove.jp{display:flow-root;border-bottom:1px solid #aaa}body.pmacts #printall .jp .facts{display:flex;flex-direction:column}body.pmacts #printall .jp .facts dt,body.pmacts #printall .jp .facts dd{margin-left:0}
 body.pmacts #printall .jp .rl{color:#444}}
+
+@media print{body.pmlt #printall .jp details{break-inside:avoid;page-break-inside:avoid}body.pmlt #printall .jp .pgsay{break-inside:avoid}}
+@media print{body.pmlt #printall .pgcard.jp{padding-top:8px;padding-bottom:8px}body.pmlt #printall .jp .facts dt{margin-top:7px}body.pmlt #printall .jp .facts dd{line-height:1.3;margin-bottom:2px}body.pmlt #printall .jp details{margin:6px 0}}
