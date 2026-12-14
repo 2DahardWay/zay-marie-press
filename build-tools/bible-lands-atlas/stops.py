@@ -10,9 +10,9 @@ M(id='lands',group='Lands and Empires',tab='Lands and empires',title='The Powers
   bbox=(25.5,45.0,8.0,52.5),coarse=True,legs=False,start='whole',vorder=['west','east','whole'],
   views={'whole':('The whole map',(25.5,45.0,8.0,52.5)),'east':('Mesopotamia and Persia',(28.0,38.5,38.0,52.5)),'west':('Egypt, the land and the west',(27.0,43.5,8.0,38.0))},
   phases=[('L','The Land','Canaan','#e8e8e0'),('E','Egypt','Genesis to Exodus','#d4af37'),('A','Assyria','Eighth century BC','#e5534b'),('B','Babylon','Seventh and sixth centuries BC','#b07be0'),('P','Persia','Sixth to fourth centuries BC','#3aa05f'),('G','Greece','Fourth century BC','#4f9de8'),('R','Rome','From the first century BC','#f0883a')],
-  when=[('The land promised','Genesis 12; the patriarchs'),('Egypt','Joseph to the Exodus'),('Assyria','Israel carried away, 722 BC'),('Babylon','Jerusalem taken, 605–586 BC'),('Persia','Cyrus’s decree, 539–538 BC'),('Greece','Fourth century BC'),('Rome','In power in the Gospels and Acts')],
-  intro="Six powers are named again and again from Genesis to Acts. Each marker sits where the text names the power’s land or city, and each stop shows the passage that puts it into the story of Israel.",
-  silent=["Daniel 2 and 7 describe four kingdoms; Daniel 8 names “Media and Persia” and “Grecia.” This map does not choose which power the fourth kingdom of Daniel 2 and 7 is.","Dates are approximate and follow the usual dating of the empires; the text itself gives regnal years, not calendar dates.","A marker is a placement: Egypt and Greece are lands, not cities, and the map places each at a point in the land."])
+  when=[('The Land','Genesis 12; the patriarchs'),('Egypt','Joseph to the Exodus'),('Assyria','Israel carried away, 722 BC'),('Babylon','Jerusalem taken, 605–586 BC'),('Persia','Cyrus’s decree, 539–538 BC'),('Greece','Fourth century BC'),('Rome','In power in the Gospels and Acts')],guided=True,span='Genesis to Acts',
+  intro="See where the major powers of the biblical world stood in relation to the Land, when they enter the biblical story, and what happened there.",
+  silent=["Daniel 2 and 7 describe four kingdoms; Daniel 8 names “Media and Persia” and “Grecia.” This map does not choose which power the fourth kingdom of Daniel 2 and 7 is.","Dates are approximate and follow the usual dating of the empires; the text itself gives regnal years, not calendar dates.","A marker is a placement: Egypt and Greece are lands, not cities, and the map places each at a point in the land.","Where and When on each card are the map’s orientation. What Happened and the passages come from the text, and the map does not turn its orientation into a biblical statement.","The order of the stops is the order the powers enter the biblical story. It is not a succession in which each power replaced the one before, and the map draws no empire borders and does not show which power held which land in any year.","Modern locations are orientation aids. An ancient land or city is not the same thing as a modern state, and the map does not say it is."])
 M(id='israel',group='Lands and Empires',tab='The land of Israel',title='The Land of Israel',sub='Dan to Beersheba, and the lands east of the Jordan',
   bbox=(30.3,33.5,33.6,36.3),start='centre',vorder=['jerusalem','north','centre','south','whole'],legs=False,zoom=('jerusalem',['is-jerusalem','is-olivet','is-moriah','is-zion']),
   views={'whole':('The whole land',(30.3,33.5,33.6,36.3)),'north':('Galilee and the north',(32.3,33.5,34.7,36.3)),'centre':('Jezreel to Judah',(31.2,32.7,34.5,36.2)),'south':('The south',(30.3,31.7,33.6,35.9)),'jerusalem':('Jerusalem and its hills',(31.755,31.805,35.205,35.265))},
@@ -76,26 +76,66 @@ def s(*a): S.append(a)
 
 # ---- LANDS ----
 s('l-canaan','L','Canaan: the land of promise','Jerusalem region',31.78,35.22,'C',["Genesis 12:1–7"],
- "The LORD tells Abram to go “unto a land that I will shew thee,” and at Shechem says, “Unto thy seed will I give this land.” Every power on this map is measured against that land.",
+ "The LORD tells Abram to go “unto a land that I will shew thee.” Abram comes into the land of Canaan, and at Sichem the LORD says, “Unto thy seed will I give this land.” Every power on this map is measured against that land.",
  ["Genesis 12 names the land, not Jerusalem; the marker is a reference point."])
-s('l-egypt','E','Egypt, the land of the Nile','Egypt (Nile Delta)',30.60,31.15,'C',["Genesis 12:10","Exodus 1:8–14"],
- "Abram goes down into Egypt in a famine. Generations later “there arose up a new king over Egypt, which knew not Joseph,” and the Egyptians “made their lives bitter with hard bondage.”",
+s('l-egypt','E','Egypt, the land of the Nile','Egypt (Nile Delta)',30.60,31.15,'C',["Genesis 12:10","Genesis 41:41–43","Exodus 1:8–14","Exodus 3:10–11","Exodus 12:41"],
+ "Abram goes down into Egypt in a famine. Pharaoh makes Joseph ruler “over all the land of Egypt.” Later “there arose up a new king over Egypt, which knew not Joseph,” and the Egyptians “made their lives bitter with hard bondage.” The LORD sends Moses to Pharaoh to bring Israel out, and “all the hosts of the LORD went out from the land of Egypt.”",
  ["The map marks the delta as a placement; Exodus 1 names the store cities Pithom and Raamses, not one capital."])
-s('l-assyria','A','Nineveh: Assyria','Mosul, Iraq',36.36,43.15,'S',["Jonah 1:1–2","2 Kings 17:5–6"],
- "The LORD sends Jonah to “Nineveh, that great city.” Later the king of Assyria besieges Samaria and “carried Israel away into Assyria.”",
- ["The two passages are set side by side; the map does not say how long the interval between them is."])
-s('l-babylon','B','Babylon','Near Hillah, Iraq',32.54,44.42,'S',["2 Kings 25:8–11","Daniel 1:1–2"],
- "Nebuchadnezzar king of Babylon comes to Jerusalem, and later his captain of the guard “burnt the house of the LORD, and the king’s house.” Daniel is among those taken to Babylon.",
- ["Daniel 1:1 and 2 Kings 25 describe different stages of the same conquest; the map does not reconcile their dating."])
-s('l-persia','P','Shushan: Persia','Susa, Iran',32.19,48.25,'S',["Ezra 1:1–3","Esther 1:1–2"],
- "Cyrus king of Persia says the LORD “hath charged me to build him an house at Jerusalem.” Ahasuerus reigns from India to Ethiopia, “in Shushan the palace.”",
- ["Ezra 1 and Esther 1 name two Persian kings; the map does not set the order of the reigns beyond the text."])
-s('l-greece','G','Grecia','Greece',38.20,22.80,'C',["Daniel 8:20–21"],
- "Daniel is told that “the rough goat is the king of Grecia,” and that the ram with two horns is “the kings of Media and Persia.”",
- ["Daniel 8 names a king and a land, not a city; the marker is a placement in Greece."])
-s('l-rome','R','Rome','Rome, Italy',41.90,12.50,'S',["Luke 2:1","John 11:48","Acts 28:14–16"],
- "A decree goes out from “Caesar Augustus,” and in John the chief priests fear that “the Romans shall come.” Paul’s journey ends when “we came to Rome.”",
- ["The map shows Rome as the city the New Testament names; it does not trace the empire’s extent."])
+s('l-assyria','A','Nineveh: Assyria','Mosul, Iraq',36.36,43.15,'S',["Jonah 1:1–2","2 Kings 14:23–25","2 Kings 17:1–6","2 Kings 18:13"],
+ "The LORD sends Jonah to “Nineveh, that great city.” In the days of Hoshea, Shalmaneser king of Assyria comes up against him, and the king of Assyria takes Samaria and “carried Israel away into Assyria.” Later Sennacherib king of Assyria comes up against “all the fenced cities of Judah.”",
+ ["The passages are set side by side; the map does not say how long the interval between Jonah’s mission and the taking of Samaria is, and the book of Jonah gives no date for his journey.","2 Kings 17:6 says the king of Assyria took Samaria; it does not name him there."])
+s('l-babylon','B','Babylon','Near Hillah, Iraq',32.54,44.42,'S',["2 Kings 25:8–11","Daniel 1:1–6","Ezekiel 1:1–3","Jeremiah 29:1–4"],
+ "Nebuchadnezzar king of Babylon comes to Jerusalem, and part of the vessels of the house of God are carried into the land of Shinar. Later Nebuzaradan, captain of the guard, “burnt the house of the LORD, and the king’s house.” Daniel is among the children of Judah brought to Babylon, Ezekiel is “among the captives by the river of Chebar,” and Jeremiah writes to those “whom Nebuchadnezzar had carried away captive from Jerusalem to Babylon.”",
+ ["Daniel 1:1 and 2 Kings 25 describe Babylonian actions against Jerusalem at different points. The map follows the passages without attempting to harmonize their chronology.","Ezekiel 1:3 puts the river Chebar “in the land of the Chaldeans”; the map does not mark its site."])
+s('l-persia','P','Shushan: Persia','Susa, Iran',32.19,48.25,'S',["Ezra 1:1–3","Ezra 7:1–6","Esther 1:1–2","Esther 2:17","Nehemiah 1:1"],
+ "Cyrus king of Persia says the LORD “hath charged me to build him an house at Jerusalem,” and invites the people to go up. Ahasuerus sits on his throne “in Shushan the palace,” and Esther is made queen. Ezra, “a ready scribe,” goes up from Babylon in the reign of Artaxerxes king of Persia, and Nehemiah’s words begin “in Shushan the palace.”",
+ ["Ezra 1 and Esther 1 name two Persian kings; the map does not set the order of the reigns beyond the text.","Shushan is one city in the Persian lands; the marker is not the extent of Persia."])
+s('l-greece','G','Grecia','Greece',38.20,22.80,'C',["Daniel 8:1","Daniel 8:20–21","Acts 17:16–22","Acts 20:2"],
+ "Daniel sees a vision “in the third year of the reign of king Belshazzar,” and is told that the ram with two horns is “the kings of Media and Persia” and that “the rough goat is the king of Grecia.” In Acts, Paul speaks to the “men of Athens,” and later “he came into Greece.”",
+ ["Daniel 8 names a king and a land, not a city; the marker is a placement in Greece.","Daniel 8:21 does not name the king of Grecia, and the map does not name him either.","Daniel 8:1 dates the vision, not the Greek power itself."])
+s('l-rome','R','Rome','Rome, Italy',41.90,12.50,'S',["Luke 2:1","Luke 3:1","John 11:47–48","Acts 25:11","Acts 28:14–16"],
+ "A decree goes out from Caesar Augustus “that all the world should be taxed.” In the fifteenth year of Tiberius Caesar, Pontius Pilate is “governor of Judaea.” In John the chief priests fear that “the Romans shall come.” In Acts, Paul says, “I appeal unto Caesar,” and “we came to Rome.”",
+ ["The map shows Rome as the city the New Testament names; it does not trace the empire’s extent.","Luke 3:1 names the governor of Judaea; the passages do not set out how Rome governed every land on this map."])
+
+# Map 1 information cards. Fields: name, where, when, persons, places (places and events), why.
+# Where and When are the map's orientation; What Happened is the stop's text above; every person is checked against the stop's passages by chk.py.
+CARDS={
+'l-canaan':dict(name='The Land',
+ where='At the eastern end of the Mediterranean Sea, between Egypt to the south-west and Mesopotamia to the north-east. The marker is a reference point near Jerusalem.',
+ when='From Genesis 12, where the LORD tells Abram to leave his country for a land He will show him.',
+ persons=['Abram','Sarai','Lot'],places=['Canaan','Sichem'],
+ why='Every power on this map is read in relation to this land. Start here, then follow the powers around it.'),
+'l-egypt':dict(name='Egypt',
+ where='South-west of the Land, along the Nile and its delta. Egypt is a land, not one city; the marker is a placement in the delta.',
+ when='Genesis 12 to Exodus 12: Abram’s visit in a famine, Joseph’s rule, Israel’s bondage and the going out. The map gives no calendar dates.',
+ persons=['Abram','Joseph','Pharaoh','Moses'],places=['The famine','the bondage','the Exodus'],
+ why='Egypt is the setting of Joseph’s rule, Israel’s bondage and the going out in Genesis and Exodus.'),
+'l-assyria':dict(name='Assyria',
+ where='Far to the north-east of the Land, in northern Mesopotamia. The marker is Nineveh, a city the text names.',
+ when='About the eighth century BC. 2 Kings 14:25 names Jonah the prophet in the reign of Jeroboam the son of Joash, and 2 Kings 17:6 dates the taking of Samaria to the ninth year of Hoshea.',
+ persons=['Jonah','Hoshea','Shalmaneser','Hezekiah','Sennacherib'],places=['Nineveh','Samaria and the kingdom of Israel','the carrying away into Assyria'],
+ why='Assyria is the power the text names in the taking of Samaria and the carrying away of Israel, and Nineveh is the city to which Jonah is sent.'),
+'l-babylon':dict(name='Babylon',
+ where='East of the Land across the desert, in southern Mesopotamia. The marker is Babylon, a city the text names.',
+ when='About the late seventh to early sixth century BC (the strip gives 605–586 BC). Daniel 1:1 and 2 Kings 25 describe Babylonian actions against Jerusalem at different points. The map follows the passages without attempting to harmonize their chronology.',
+ persons=['Nebuchadnezzar','Nebuzaradan','Daniel','Ezekiel','Jeremiah'],places=['The burning of the house of the LORD','the captivity','the river Chebar'],
+ why='Babylon is the power the text names in the burning of the house of the LORD and the carrying away of Judah, and the land where Daniel and Ezekiel are found.'),
+'l-persia':dict(name='Persia',
+ where='East of Babylon and far east of the Land. The marker is Shushan, a city the text names; it is not the extent of Persia.',
+ when='About the sixth to fourth centuries BC. Ezra 1:1 places Cyrus’s decree in his first year; Esther 1:1 names Ahasuerus; Ezra 7:1 names Artaxerxes.',
+ persons=['Cyrus','Ahasuerus','Esther','Ezra','Nehemiah','Artaxerxes'],places=['Shushan the palace','Cyrus’s proclamation','the going up to Jerusalem'],
+ why='Persia is the power under which the decree to build the house of the LORD at Jerusalem goes out, and Shushan is the setting of Esther and of the opening of Nehemiah.'),
+'l-greece':dict(name='Greece',
+ where='West of the Land, across the Mediterranean Sea. The text names a land and a king, not a city; the marker is a placement in Greece.',
+ when='About the fourth century BC for the Greek power. Daniel 8:1 dates the vision to Belshazzar’s third year, not the Greek power itself; Greece appears again in Acts.',
+ persons=['Daniel','Paul'],places=['Media and Persia','Athens'],
+ why='Greece enters the text as a named power in Daniel 8 and as a land Paul visits in Acts. The map keeps the two uses apart.'),
+'l-rome':dict(name='Rome',
+ where='West of the Land, across the Mediterranean Sea, in Italy. The marker is the city of Rome, which the New Testament names.',
+ when='The Gospels and Acts. Luke 2:1 names Caesar Augustus, Luke 3:1 names Tiberius Caesar and Pontius Pilate, and Acts ends with Paul at Rome. The map gives no calendar dates.',
+ persons=['Caesar Augustus','Tiberius Caesar','Pontius Pilate','Paul'],places=['The decree of Luke 2:1','Paul’s appeal to Caesar','Paul’s arrival at Rome'],
+ why='Rome is the ruling power over the Land in the Gospels and Acts, and Acts ends with Paul at Rome. The map does not trace the empire’s extent.'),
+}
 
 # ---- ROUTES ----
 s('r-rameses','X','Rameses','Qantir, Egypt',30.80,31.83,'I',["Exodus 12:37–42"],

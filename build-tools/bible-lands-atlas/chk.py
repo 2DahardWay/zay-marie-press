@@ -26,4 +26,16 @@ def check(label,refs,texts):
             qn=norm(q)
             if qn and qn not in corp: print('QUOTE?',label,q); errs+=1
 for s in S.S: check(s[0],s[7],[s[8]]+s[9])
+# Map 1 cards: every person must appear in the stop's own passages; quotes in card text must match them; places are reported for review.
+ids={s[0]:s for s in S.S}
+for k,cd in getattr(S,'CARDS',{}).items():
+    if k not in ids: print('CARD for unknown stop',k); errs+=1; continue
+    refs=ids[k][7]; corp=norm(' '.join(t for r in refs for _,_,t in text(r)))
+    for p in cd['persons']:
+        if norm(p) not in corp: print('PERSON NOT IN PASSAGES',k,p); errs+=1
+    for p in cd['places']:
+        if norm(p) not in corp: print('  note (place/event label, review by hand):',k,p)
+    for f in ('where','when','why'):
+        for q in re.findall(r'“([^”]+)”',cd[f]):
+            if norm(q) not in corp: print('QUOTE?',k,f,q); errs+=1
 print('stops',len(S.S),'errs',errs)

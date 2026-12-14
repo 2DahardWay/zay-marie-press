@@ -15,7 +15,30 @@ function visit(s,open){var p=PH[s.ph];
  s.passages.forEach(function(q){h+=pass(q,open&&s.passages.length===1)});
  if(s.silent.length){h+='<h4>What Scripture does not say</h4><ul class="silent">';s.silent.forEach(function(t){h+='<li>'+e(t)+'</li>'});h+='</ul>'}
  return h+'</div></details>'}
+function fact(k,v){return '<dt>'+k+'</dt><dd>'+v+'</dd>'}
+function stepline(){var h='<p class="stepline" aria-label="The sequence of stops">';ST.forEach(function(s,i){h+=(i?' → ':'')+(cur===s?'<span aria-current="step">'+e(s.card.name)+'</span>':e(s.card.name))});return h+'</p>'}
+function card(s,print){var c=s.card,p=PH[s.ph];
+ var h='<div class="gcard" id="v-'+s.id+'"><div class="chead"><span class="pill" style="background:'+p.color+'">'+e(p.name)+'</span><span class="tag t-'+s.loc+'">'+LOC[s.loc][0]+'</span><span class="step">Stop '+s.n+' of '+ST.length+'</span></div>';
+ h+='<h3 tabindex="-1" id="ct-'+s.id+'">'+e(c.name)+'</h3><p class="sub">'+e(s.label)+' · '+e(LOC[s.loc][1])+'</p><dl class="facts">';
+ h+=fact('Where',e(c.where))+fact('When in the Biblical Story',e(c.when))+fact('What Happened',e(s.happens));
+ h+=fact('People','<div><b>Persons:</b> '+c.persons.map(e).join(', ')+'</div><div><b>Places and events:</b> '+c.places.map(e).join('; ')+'</div>');
+ h+=fact('Key Passages',s.passages.map(function(q){return e(q.ref)}).join(' · '));
+ h+=fact('Why This Matters',e(c.why));
+ if(nowOn||print)h+='<dt>Modern location</dt><dd>'+e(s.now)+' <span class="muted">(an orientation aid, not an exact identification)</span></dd>';
+ h+='</dl><p class="orient">Where and When are the map’s orientation. What Happened and the passages come from the text.</p><h4>Read the Passage</h4>';
+ s.passages.forEach(function(q){h+=pass(q,s.passages.length===1||print)});
+ if(s.silent.length){h+='<h4>What Scripture does not say</h4><ul class="silent">';s.silent.forEach(function(t){h+='<li>'+e(t)+'</li>'});h+='</ul>'}
+ return h+'</div>'}
+function gnav(s){var i=s.n-1,pv=ST[i-1],nx=ST[i+1];
+ return stepline()+'<div class="nav2 gnav">'+(pv?'<button class="btn alt" data-nav="-1" aria-label="Previous stop: '+e(pv.card.name)+'">← Previous: '+e(pv.card.name)+'</button>':'')+'<button class="btn alt" data-reset="1">Back to the whole map</button>'+(nx?'<button class="btn" data-nav="1" aria-label="Next stop: '+e(nx.card.name)+'">Next: '+e(nx.card.name)+' →</button>':'')+'</div>'}
+function timeline(){var h='';
+ if(!M.guided){M.when.forEach(function(w){h+='<div><b>'+e(w[0])+'</b><span>'+e(w[1])+'</span></div>'});h+=''}
+ else M.when.forEach(function(w,i){var s=ST[i];h+='<button class="tlb" data-go="'+s.id+'"'+(cur===s?' aria-current="step"':'')+'><b>'+e(w[0])+'</b><span>'+e(w[1])+'</span></button>'});
+ document.getElementById('tl').innerHTML=h;
+ var tn=document.getElementById('tlnote');tn.hidden=!M.guided;tn.textContent=M.guided?'Where? On the map. When in the story? Along this strip, in the order the powers enter the biblical record. Dates are approximate, the powers overlap, and the strip is not a succession in which each power replaced the one before. Choose a stop to move through the story.':''}
+function focusCard(){if(!M.guided)return;var h=document.querySelector('#panel h3');if(h)h.focus({preventScroll:true})}
 function panel(){var el=document.getElementById('panel');
+ if(M.guided){if(!cur){el.innerHTML='<h3 tabindex="-1">Follow the Biblical Story</h3><p class="sub">'+ST.length+' stops · '+e(M.span)+'</p><p>See how the Land sits among the major powers encountered throughout the biblical record.</p>'+stepline()+'<p><button class="btn" data-go="'+ST[0].id+'">Start with the Land</button></p><p class="orient">You can also tap any marker or any power above to go straight to it.</p>'}else el.innerHTML=card(cur)+gnav(cur);return}
  if(!cur){var f=ST[0],l=ST[ST.length-1];el.innerHTML='<h3>Start Anywhere</h3><p class="sub">'+ST.length+' stops on this map.</p><p>'+e(M.intro)+'</p><p>Tap a marker on the map, or choose a stop from the list below it. Each stop shows what happens there, the passage in the KJV, and what Scripture does not say about it.</p><p><button class="btn" data-go="'+f.id+'">Begin at '+e(f.label)+'</button> <button class="btn alt" data-go="'+l.id+'">Go to '+e(l.label)+'</button></p>';return}
  var pl=PL[cur.pk],i=cur.n-1,h='<h3>'+e(pl.name)+'</h3><p class="sub">'+(pl.stops.length>1?pl.stops.length+' stops here; the one you chose is open.':'Stop '+cur.n+' of '+ST.length)+'</p>';
  pl.stops.forEach(function(s){h+=visit(s,s===cur)});
@@ -52,11 +75,13 @@ function draw(){placed=[];VB=VW(view);var G=M.geo;
    var pth=svgEl('path',{d:d,fill:'none',stroke:col,'stroke-width':(foc(c)?3*s:1.7*s),opacity:(foc(c)?.95:.5),'stroke-linecap':'round'});if(dash)pth.setAttribute('stroke-dasharray',dash);svg.appendChild(pth);
    if(L>34*s){var t=.5,bx=(1-t)*(1-t)*a.x+2*(1-t)*t*mx+t*t*c.x,by=(1-t)*(1-t)*a.y+2*(1-t)*t*my+t*t*c.y,tx=2*(1-t)*(mx-a.x)+2*t*(c.x-mx),ty=2*(1-t)*(my-a.y)+2*t*(c.y-my),tl=Math.sqrt(tx*tx+ty*ty)||1;tx/=tl;ty/=tl;var z=5*s;
     svg.appendChild(svgEl('path',{d:'M'+(bx+tx*z)+','+(by+ty*z)+' L'+(bx-tx*z-ty*z*.8)+','+(by-ty*z+tx*z*.8)+' L'+(bx-tx*z+ty*z*.8)+','+(by-ty*z-tx*z*.8)+'Z',fill:col}))}})}
+ if(M.guided&&cur&&cur.ph!=='L'){var la=PL[ST[0].pk],sp=PL[cur.pk];svg.appendChild(svgEl('line',{x1:la.px,y1:la.py,x2:sp.px,y2:sp.py,stroke:PH[cur.ph].color,'stroke-width':2.6*s,'stroke-dasharray':(1*s)+' '+(7*s),'stroke-linecap':'round',opacity:.9,'pointer-events':'none'}))}
  var gs=[];
  PLK.forEach(function(k){var pl=PL[k],vs=pl.stops.filter(visible);if(!vs.length)return;if(!inView(view,pl.x,pl.y))return;
   var first=vs[0];
   var g=svgEl('g',{class:'mk',tabindex:0,role:'button','aria-label':pl.name+', stop'+(vs.length>1?'s ':' ')+vs.map(function(x){return x.n}).join(', '),'data-pk':k});
-  var sel=cur&&cur.pk===k;if(Math.hypot(pl.px-pl.x,pl.py-pl.y)>4*s){g.appendChild(svgEl('line',{x1:pl.x,y1:pl.y,x2:pl.px,y2:pl.py,stroke:'#f7f7f2','stroke-width':1.2*s,opacity:.8}));g.appendChild(svgEl('circle',{cx:pl.x,cy:pl.y,r:2.6*s,fill:'#f7f7f2'}))}
+  var sel=cur&&cur.pk===k;if(M.guided){g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:21*s,fill:'transparent'}));if(first.ph==='L')g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:16*s,fill:'none',stroke:'#d4af37','stroke-width':2.2*s,'stroke-dasharray':(4*s)+' '+(3*s)}));if(cur&&first.ph!==cur.ph&&first.ph!=='L')g.setAttribute('opacity',.42)}
+  if(Math.hypot(pl.px-pl.x,pl.py-pl.y)>4*s){g.appendChild(svgEl('line',{x1:pl.x,y1:pl.y,x2:pl.px,y2:pl.py,stroke:'#f7f7f2','stroke-width':1.2*s,opacity:.8}));g.appendChild(svgEl('circle',{cx:pl.x,cy:pl.y,r:2.6*s,fill:'#f7f7f2'}))}
   if(sel)g.appendChild(svgEl('circle',{cx:pl.px,cy:pl.py,r:17*s,fill:'none',stroke:'#fff','stroke-width':2.2*s}));
   g.appendChild(svgEl('circle',{class:'body',cx:pl.px,cy:pl.py,r:11*s,fill:PH[first.ph].color,stroke:'#0b1628','stroke-width':2*s}));
   g.appendChild(svgEl('text',{x:pl.px,y:pl.py+4*s,'text-anchor':'middle','font-size':(first.n>9?11:12)*s,'font-weight':700,fill:'#0b1628','font-family':'Arial,sans-serif'},first.n));
@@ -74,6 +99,9 @@ function labels(svg,gs,s){
     if(nowOn){var fs2=10.5*s,w2=g._now.length*fs2*.56+4*s,r2=[pos[i][0],p.py+dy+h/2+0.5*s,pos[i][0]+w2,p.py+dy+h/2+fs2*1.25];if(free(r2)){placed.push(r2);g.appendChild(svgEl('text',{x:pos[i][0],y:p.py+dy+h/2+fs2*.95,'font-size':fs2,fill:'#8fe0e0','font-style':'italic','font-family':'Georgia,serif','paint-order':'stroke',stroke:'#0b1628','stroke-width':3*s,'stroke-linejoin':'round','pointer-events':'none'},g._now))}}
     break}}})}
 function chips(){
+ if(M.guided){var g='<span class="lab">Explore the Powers</span>';M.phases.forEach(function(p,i){g+='<button class="chip" data-go="'+ST[i].id+'" aria-pressed="'+(!!cur&&cur.ph===p.id)+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});g+='<button class="chip" data-reset="1">Show All Powers</button>';document.getElementById('phases').innerHTML=g;
+  document.getElementById('nowctl').innerHTML='<button class="chip'+(nowOn?' on':'')+'" data-now="1">'+(nowOn?'Hide Modern Locations':'Show Modern Locations')+'</button>';
+  var vh='';M.vkeys.forEach(function(v){vh+='<button class="chip" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+e(M.views[v][0])+'</button>'});document.getElementById('views').innerHTML=vh;return}
  var h='<span class="lab">Parts of the story (tap to hide or show)</span>';M.phases.forEach(function(p){h+='<button class="chip" data-ph="'+p.id+'" aria-pressed="'+!hidden[p.id]+'"><i style="background:'+p.color+'"></i>'+e(p.name)+'</button>'});h+='<button class="chip" data-all="1">Show all</button><button class="chip" data-all="0">Hide all</button>';document.getElementById('phases').innerHTML=h;
  document.getElementById('nowctl').innerHTML='<button class="chip" data-now="1" aria-pressed="'+nowOn+'">Then and Now: show today’s names</button>';
  h='';M.vkeys.forEach(function(v){h+='<button class="chip" data-view="'+v+'" aria-pressed="'+(v===view)+'">'+e(M.views[v][0])+'</button>'});document.getElementById('views').innerHTML=h}
@@ -87,26 +115,30 @@ function maps(){var h='',gs=[],by={};D.maps.forEach(function(m){if(!by[m.group])
 function setMap(id,keep){M=MP[id];PR=M.geo.proj;ST=M.stops;PH={};M.phases.forEach(function(p){PH[p.id]=p});hidden={};cur=null;view=M.start;PL={};PLK=[];
  ST.forEach(function(s){s.x=X(s.lon);s.y=Y(s.lat);var k=s.lat+','+s.lon;if(!PL[k]){PL[k]={k:k,x:s.x,y:s.y,name:s.label.split(/[:,]/)[0],stops:[]};PLK.push(k)}PL[k].stops.push(s);s.pk=k});
  document.getElementById('mtitle').textContent=M.title;document.getElementById('msub').textContent=M.sub;
- var t='';M.when.forEach(function(w){t+='<div><b>'+e(w[0])+'</b><span>'+e(w[1])+'</span></div>'});document.getElementById('tl').innerHTML=t+'';
+ var mi=document.getElementById('mintro');mi.hidden=!M.guided;mi.textContent=M.guided?M.intro:'';document.getElementById('map').classList.toggle('guided',!!M.guided);
+ var ml=document.querySelector('.maplegend');if(!ml._o)ml._o=ml.innerHTML;ml.innerHTML=M.guided?'<b>Numbers</b> are the order the powers enter the biblical story. The dashed gold ring marks the Land, which stays in view. When you choose a power, a dotted line shows its direction from the Land; it is not a road or a border. Where places lie close together, a marker is moved aside and a small dot with a thin line shows the true spot.':ml._o;
+ timeline();
  document.getElementById('rsub').textContent=ST.length+' stops in '+M.phases.length+' parts. Dates on the timeline are approximate; the text gives order and lengths of time, not calendar dates.';
- var nc='';M.silent.concat(D.glob).forEach(function(x){nc+='<li>'+e(x)+'</li>'});document.getElementById('nc').innerHTML=nc;
- var pa='<h2 class="section-title" style="margin-top:20px">'+e(M.title)+'</h2>';ST.forEach(function(s){pa+=visit(s,true)});document.getElementById('printall').innerHTML=pa;
+ var nc='';M.silent.concat(D.glob.filter(function(x){return !(M.guided&&x.indexOf('Then and Now')>=0)})).forEach(function(x){nc+='<li>'+e(x)+'</li>'});document.getElementById('nc').innerHTML=nc;
+ var pa='<h2 class="section-title" style="margin-top:20px">'+e(M.title)+'</h2>';ST.forEach(function(s){pa+=(M.guided?card(s,true):visit(s,true))});document.getElementById('printall').innerHTML=pa;
  maps();chips();seq();panel();draw();if(!keep)try{history.replaceState(null,'','#'+id)}catch(x){}}
 function setView(v){view=v;chips();draw()}
 function select(id,scroll){var s=null;ST.forEach(function(x){if(x.id===id)s=x});if(!s)return;cur=s;
  if(hidden[s.ph]){hidden[s.ph]=false;chips()}
  var pl=PL[s.pk];if(M.zoom&&M.zoom[1].indexOf(s.id)>=0&&view!==M.zoom[0]){view=M.zoom[0];chips()}else if(!inView(view,pl.x,pl.y)){for(var i=0;i<M.vorder.length;i++)if(inView(M.vorder[i],pl.x,pl.y)){view=M.vorder[i];break}chips()}
+ if(M.guided){var lp=PL[ST[0].pk];if(!inView(view,lp.x,lp.y)||!inView(view,pl.x,pl.y)){view='whole'}chips();timeline()}
  draw();panel();seq();try{history.replaceState(null,'','#'+id)}catch(x){}
- var p=document.getElementById('panel');if(scroll==='map')document.getElementById('map').scrollIntoView();else if(scroll&&window.innerWidth<=900){p.scrollIntoView({block:'start'})}}
+ focusCard();var p=document.getElementById('panel');if(scroll==='map')document.getElementById('map').scrollIntoView();else if(scroll&&window.innerWidth<=900){p.scrollIntoView({block:'start'})}}
 function init(){
  var h=(location.hash||'').replace('#',''),first=D.maps[0].id,go=null;
  D.maps.forEach(function(m){if(m.id===h)first=m.id;m.stops.forEach(function(s){if(s.id===h){first=m.id;go=s.id}})});
  setMap(first,true);if(go)select(go,false);
  document.addEventListener('click',function(ev){
-  var t=ev.target.closest('[data-map],[data-all],[data-pk],[data-ph],[data-now],[data-view],[data-go],[data-nav]');if(!t)return;
+  var t=ev.target.closest('[data-map],[data-reset],[data-all],[data-pk],[data-ph],[data-now],[data-view],[data-go],[data-nav]');if(!t)return;
   if(t.dataset.map){setMap(t.dataset.map);document.getElementById('map').scrollIntoView();return}
+  if(t.dataset.reset){cur=null;view=M.start;chips();timeline();draw();panel();seq();try{history.replaceState(null,'','#'+M.id)}catch(x){}focusCard();return}
   if(t.dataset.all!==undefined){M.phases.forEach(function(p){hidden[p.id]=t.dataset.all==='0'});chips();draw();return}
-  if(t.dataset.now){nowOn=!nowOn;chips();draw();return}
+  if(t.dataset.now){nowOn=!nowOn;chips();draw();if(M.guided&&cur)panel();return}
   if(t.dataset.pk){var pl=PL[t.dataset.pk],vs=pl.stops.filter(visible);var pick=(cur&&cur.pk===pl.k)?cur:vs[0];select(pick.id,true);return}
   if(t.dataset.go){select(t.dataset.go,'map');return}
   if(t.dataset.nav){var i=cur.n-1+parseInt(t.dataset.nav,10);if(i>=0&&i<ST.length)select(ST[i].id,true);return}

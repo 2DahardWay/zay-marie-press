@@ -80,3 +80,22 @@ ul.silent{margin:0;padding-left:20px}ul.silent li{margin:6px 0}
 .now{margin:0 0 12px;padding:8px 12px;border-left:3px solid #3aa0a0;background:#0d2230;border-radius:6px;font-size:14px;color:#cfe8e8}.now b{color:#7fd6d6}
 @media(max-width:900px){.mapgroups{grid-template-columns:1fr 1fr}.tl{flex-direction:column}.tl div{border-left:0;border-top:1px solid var(--line)}.tl div:first-child{border-top:4px solid var(--gold)}}
 @media(max-width:520px){.mapgroups{grid-template-columns:1fr}}
+/* Map 1 guided layout (scoped: only maps flagged guided get the .guided class) */
+.chip.on{background:#1e3558;color:var(--white);border-color:var(--gold)}
+.guided .chip,.guided .btn{min-height:44px}
+.guided .chip[aria-pressed=true]:after,.guided .chip.on:after{content:"✓";color:var(--gold);font-weight:800;margin-left:2px}
+.guided .chip:focus-visible,.guided .btn:focus-visible,.guided .tlb:focus-visible,.guided .seq button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.panel h3:focus{outline:none}
+.tl .tlb{flex:1;background:none;border:0;border-left:1px solid var(--line);border-top:4px solid var(--gold);padding:10px 12px;min-width:0;min-height:44px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.tl .tlb:first-child{border-left:0}.tl .tlb:hover{background:#18294a}
+.tl .tlb[aria-current=step]{background:#1e3558;border-top-color:#fff}
+.tl .tlb[aria-current=step] b:before{content:"▶ ";color:var(--gold)}
+.chead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.chead .step{margin-left:auto;font-size:13px;color:var(--dim)}
+.facts{margin:0}.facts dt{font:700 13px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 4px}
+.facts dd{margin:0;color:#dfe3ea}.facts dd div{margin:3px 0}.facts dd b{color:var(--white)}.facts .muted{color:var(--dim);font-size:13px}
+.orient{font-size:13px;color:var(--dim);font-style:italic;margin:14px 0 0}
+.stepline{font-size:14px;color:var(--dim);margin:14px 0 0}.stepline [aria-current]{color:var(--white);font-weight:800;text-decoration:underline}
+.gnav .btn{flex:1 1 auto}
+@media(max-width:900px){.tl .tlb{border-left:0;border-top:1px solid var(--line);width:100%;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.tl .tlb:first-child{border-top:4px solid var(--gold)}.tl .tlb b{display:inline}.tl .tlb span{display:inline;margin:0}}
+@media(max-width:520px){.gnav{flex-direction:column}.gnav .btn{width:100%}}
+@media(max-width:900px){.top{position:static}}
