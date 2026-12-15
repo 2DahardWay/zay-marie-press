@@ -139,6 +139,8 @@
     inp.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { inp.value = ''; run(); } });
     return wrap;
   }
+  var DIFFN = [1,1,2,5,1,5,4,4,3,3,4,5,4,4,2,4,5,4,4,6,6,6];
+  function isHot(n) { return DIFFN[n - 1] >= 5; }
   function buildShell() {
     root.textContent = '';
     var nav = h('nav', { cls: 'rv-nav', 'aria-label': 'Revelation chapters' });
@@ -147,12 +149,13 @@
     var list = h('div', { cls: 'rv-chs', role: 'group', 'aria-label': 'Choose a chapter of Revelation' });
     var sel = h('select', { id: 'rv-sel', cls: 'rv-sel', 'aria-labelledby': 'rv-q-ch' });
     for (var i = 1; i <= TOTAL; i++) {
-      list.appendChild(h('button', { type: 'button', cls: 'rv-chb', 'data-ch': i, 'aria-label': 'Revelation ' + i, text: String(i) }));
-      sel.appendChild(h('option', { value: i, text: 'Revelation ' + i }));
+      list.appendChild(h('button', { type: 'button', cls: 'rv-chb' + (isHot(i) ? ' rv-hot' : ''), 'data-ch': i, 'aria-label': 'Revelation ' + i + (isHot(i) ? ', five or more places where the views differ' : ''), text: String(i) }));
+      sel.appendChild(h('option', { value: i, text: 'Revelation ' + i + (isHot(i) ? ' \u25CF' : '') }));
     }
     nav.appendChild(h('p', { cls: 'rv-q', id: 'rv-q-ch', text: 'Which chapter?' }));
     nav.appendChild(h('div', { cls: 'rv-navtop' }, [prev, sel, next]));
     nav.appendChild(list);
+    nav.appendChild(h('p', { cls: 'rv-hotkey' }, [h('i', { 'aria-hidden': 'true' }), document.createTextNode('Chapters with five or more places where the four views differ.')]));
     nav.appendChild(buildFinder());
     var cont = buildContinue(!!parseHash()); if (cont) nav.appendChild(cont);
     var status = h('div', { cls: 'rv-sr', id: 'rv-status', role: 'status', 'aria-live': 'polite' });
@@ -238,14 +241,20 @@
     b.textContent = '';
     var out = { contains: [], insights: [], compare: [], differ: [], conn: [], sources: [] };
     function put(k, node) { if (RES) out[k].push(node); else b.appendChild(node); }
-    b.appendChild(h('h3', { id: 'rv-ch-h', cls: 'rv-chh', tabindex: '-1', text: d.label }));
+    var swp = h('div', { cls: 'rv-swipe' });
+    swp.appendChild(h('h3', { id: 'rv-ch-h', cls: 'rv-chh', tabindex: '-1', text: d.label }));
+    swp.appendChild(h('p', { cls: 'rv-swhint', text: '\u2190 Swipe here to change chapter \u2192' }));
+    b.appendChild(swp);
+    var sx = 0, sy = 0;
+    swp.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+    swp.addEventListener('touchend', function (e) { var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (Math.abs(dx) > 70 && Math.abs(dy) < 40) go(state.ch + (dx < 0 ? 1 : -1), { focusHeading: true }); }, { passive: true });
     var cp = h('button', { type: 'button', cls: 'rv-copy', text: 'Copy link to this view' });
     cp.addEventListener('click', function () {
       var u = location.href.split('#')[0] + hashFor(state.ch), done = function () { cp.textContent = 'Link copied'; setTimeout(function () { cp.textContent = 'Copy link to this view'; }, 2200); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function () { window.prompt('Copy this link:', u); });
       else window.prompt('Copy this link:', u);
     });
-    b.appendChild(h('p', { cls: 'rv-copyp' }, [cp]));
+    swp.appendChild(h('p', { cls: 'rv-copyp' }, [cp]));
 
     /* B. contains */
     var gl = h('ol', { cls: 'rv-groups' });
@@ -811,7 +820,7 @@
     var done = {}, libp = null;
     LIBSEC.forEach(function (S) {
       var body = h('div', { cls: 'rv-lbody' });
-      var d = h('details', { cls: 'rv-disc rv-libsec', id: 'rv-lib-' + S[0] }, [h('summary', { text: S[1] }), h('p', { cls: 'rv-lead rv-libsub', text: S[2] }), body]);
+      var d = h('details', { cls: 'rv-disc rv-libsec', id: 'rv-lib-' + S[0] }, [h('summary', null, [document.createTextNode(S[1]), h('span', { cls: 'rv-libd', text: S[2] })]), body]);
       d.addEventListener('toggle', function () {
         if (!d.open || done[S[0]]) return;
         body.textContent = 'Loading…';
