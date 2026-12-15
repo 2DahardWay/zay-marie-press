@@ -10,7 +10,10 @@
   var SCHOOLS = ['Preterist', 'Historicist', 'Futurist', 'Idealist'];
   var SCLASS = { Preterist: 'pre', Historicist: 'his', Futurist: 'fut', Idealist: 'ide' };
   var TOTAL = 22;
-  var state = { ch: 1, view: 'all', depth: 'overview' };
+  var RES = root.getAttribute('data-mode') === 'resource';
+  var ANCHOR = RES ? 'rv-workspace' : 'revelation-views';
+  var TABS = [['contains', 'What the Chapter Contains'], ['compare', 'Compare the Views'], ['differ', 'Where They Differ'], ['conn', 'Chapter Connections'], ['sources', 'Sources & Scope']];
+  var state = { ch: 1, view: 'all', depth: 'overview', tab: 'contains' };
   var token = 0;
   var cur = null;
   var els = {};
@@ -73,16 +76,19 @@
     var prev = h('button', { type: 'button', cls: 'rv-pn', id: 'rv-prev', text: '← Previous Chapter' });
     var next = h('button', { type: 'button', cls: 'rv-pn', id: 'rv-next', text: 'Next Chapter →' });
     var list = h('div', { cls: 'rv-chs', role: 'group', 'aria-label': 'Choose a chapter of Revelation' });
-    var sel = h('select', { id: 'rv-sel', cls: 'rv-sel', 'aria-label': 'Choose a chapter of Revelation' });
+    var sel = h('select', { id: 'rv-sel', cls: 'rv-sel', 'aria-labelledby': 'rv-q-ch' });
     for (var i = 1; i <= TOTAL; i++) {
       list.appendChild(h('button', { type: 'button', cls: 'rv-chb', 'data-ch': i, 'aria-label': 'Revelation ' + i, text: String(i) }));
       sel.appendChild(h('option', { value: i, text: 'Revelation ' + i }));
     }
+    nav.appendChild(h('p', { cls: 'rv-q', id: 'rv-q-ch', text: 'Which chapter?' }));
     nav.appendChild(h('div', { cls: 'rv-navtop' }, [prev, sel, next]));
     nav.appendChild(list);
     var status = h('div', { cls: 'rv-sr', id: 'rv-status', role: 'status', 'aria-live': 'polite' });
     var body = h('div', { id: 'rv-body', cls: 'rv-body' });
-    root.appendChild(nav); root.appendChild(status); root.appendChild(body);
+    root.appendChild(nav); root.appendChild(status);
+    if (RES) root.appendChild(h('div', { id: 'rv-workspace', cls: 'rv-anchor' }));
+    root.appendChild(body);
     els = { prev: prev, next: next, sel: sel, list: list, status: status, body: body };
     nav.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || b.disabled) return;
@@ -121,7 +127,7 @@
       /* keep keyboard focus; if the control just became disabled, move to its partner */
       if (o.src && o.src.disabled) { (o.src === els.next ? els.prev : els.next).focus(); }
       if (o.focusHeading) { var hd = document.getElementById('rv-ch-h'); if (hd) { hd.focus({ preventScroll: true }); hd.scrollIntoView(); } }
-      else if (o.scroll) { var a = document.getElementById('revelation-views'); if (a) a.scrollIntoView(); }
+      else if (o.scroll) { var a = document.getElementById(ANCHOR); if (a) a.scrollIntoView(); }
       else if (o.src) { var hh = document.getElementById('rv-ch-h'); if (hh && hh.getBoundingClientRect().top < 110) hh.scrollIntoView(); }
     }).catch(function () {
       if (t !== token) return;
@@ -158,19 +164,37 @@
   function render() {
     var d = cur, n = d.n, b = els.body;
     b.textContent = '';
+    var out = { contains: [], insights: [], compare: [], differ: [], conn: [], sources: [] };
+    function put(k, node) { if (RES) out[k].push(node); else b.appendChild(node); }
     b.appendChild(h('h3', { id: 'rv-ch-h', cls: 'rv-chh', tabindex: '-1', text: d.label }));
 
     /* B. contains */
     var gl = h('ol', { cls: 'rv-groups' });
     d.groups.forEach(function (g) {
+      var drillId = id('drill');
       var li = h('li', { cls: 'rv-group', 'data-gid': g.id }, [
         h('div', { cls: 'rv-ghead' }, [h('h5', { text: g.title }), h('span', { cls: 'rv-span', text: 'Revelation ' + g.span })]),
         h('p', { text: g.summary }),
-        h('div', { cls: 'rv-drill' })
+        h('div', { cls: 'rv-drill', id: drillId })
       ]);
+      if (RES) {
+        var dr = li.querySelector('.rv-drill'); dr.hidden = true;
+        var tg = h('button', { type: 'button', cls: 'rv-tog', 'aria-expanded': 'false', 'aria-controls': drillId }, [h('span', { cls: 'rv-tc', 'aria-hidden': 'true', text: '▸' }), h('span', { cls: 'rv-tt', text: 'Show how the views address this passage' })]);
+        tg.addEventListener('click', function () { setDrill(li, dr.hidden); });
+        li.insertBefore(tg, dr);
+      }
       gl.appendChild(li);
     });
-    b.appendChild(panel('What ' + d.label + ' Contains', [h('p', { cls: 'rv-lead', text: 'The chapter’s content in the order it appears. This comes first, so that no person, figure or event is left out to simplify a viewpoint.' }), gl], 'rv-contains'));
+    var allBtn = null;
+    if (RES) {
+      allBtn = h('button', { type: 'button', cls: 'rv-btn rv-allbtn', 'aria-pressed': 'false', text: 'Show all passages’ views' });
+      allBtn.addEventListener('click', function () {
+        var open = allBtn.getAttribute('aria-pressed') !== 'true';
+        Array.prototype.forEach.call(root.querySelectorAll('.rv-group'), function (li) { setDrill(li, open); });
+        allBtn.setAttribute('aria-pressed', open ? 'true' : 'false'); allBtn.textContent = open ? 'Hide all passages’ views' : 'Show all passages’ views';
+      });
+    }
+    put('contains', panel('What ' + d.label + ' Contains', [h('p', { cls: 'rv-lead', text: 'The chapter’s content in the order it appears. This comes first, so that no person, figure or event is left out to simplify a viewpoint. Open a passage to see how each view addresses it.' }), allBtn, gl], 'rv-contains'));
 
     /* C. states */
     if (d.states.length) {
@@ -180,12 +204,12 @@
         var t = s.t;
         ul.appendChild(h('li', null, [t, tag ? h('span', { cls: 'rv-ref', text: ' Revelation ' + tag }) : null]));
       });
-      b.appendChild(panel('What the Text Explicitly States', [h('p', { cls: 'rv-lead', text: 'What ' + d.label + ' itself says, names or identifies, before any interpreter’s reading.' }), ul], 'rv-states'));
+      put('insights', panel('What the Text Explicitly States', [h('p', { cls: 'rv-lead', text: 'What ' + d.label + ' itself says, names or identifies, before any interpreter’s reading.' }), ul], 'rv-states'));
     }
 
     /* D. withholds */
     if (d.withholds.length) {
-      b.appendChild(panel('What the Text Explicitly Withholds', [h('p', { cls: 'rv-lead', text: 'Here the chapter itself says that something is concealed or is not to be written.' })].concat(paras(d.withholds)), 'rv-withholds'));
+      put('insights', panel('What the Text Explicitly Withholds', [h('p', { cls: 'rv-lead', text: 'Here the chapter itself says that something is concealed or is not to be written.' })].concat(paras(d.withholds)), 'rv-withholds'));
     }
 
     /* E. does not specify */
@@ -194,32 +218,33 @@
       d.tdns.forEach(function (t) { tl.appendChild(h('li', { text: t })); });
       var det = h('details', { cls: 'rv-disc' }, [h('summary', { text: 'Points the text does not settle (' + d.tdns.length + ')' }), tl]);
       if (d.tdns.length <= 4) det.setAttribute('open', '');
-      b.appendChild(panel('What the Text Does Not Specify', [h('p', { cls: 'rv-lead', text: 'These are points the chapter leaves unsettled. Where an interpreter supplies an answer, it is an inference from the text and not a statement of it.' }), det], 'rv-tdns'));
+      put('insights', panel('What the Text Does Not Specify', [h('p', { cls: 'rv-lead', text: 'These are points the chapter leaves unsettled. Where an interpreter supplies an answer, it is an inference from the text and not a statement of it.' }), det], 'rv-tdns'));
     }
 
     /* F. compare */
-    b.appendChild(buildCompare());
+    put('compare', buildCompare());
 
     /* G. overlap */
-    if (d.overlap.length) b.appendChild(panel('Points of Overlap', paras(d.overlap), 'rv-overlap'));
+    if (d.overlap.length) put('compare', panel('Points of Overlap', paras(d.overlap), 'rv-overlap'));
 
     /* H. differ */
     if (d.differ.length) {
       var dl = h('div', { cls: 'rv-diffs' });
       d.differ.forEach(function (t) { dl.appendChild(diffCard(t)); });
-      b.appendChild(panel('Where Interpreters Differ', [h('p', { cls: 'rv-lead', text: 'Each question below is one the sources answer differently. The answers are listed as the sources give them; none is marked as correct.' }), dl], 'rv-differ'));
+      put('differ', panel('Where Interpreters Differ', [h('p', { cls: 'rv-lead', text: 'Each question below is one the sources answer differently. The answers are listed as the sources give them; none is marked as correct.' }), dl], 'rv-differ'));
     }
 
     /* I. connections */
     var ck = [];
     if (d.conn.textual.length) ck.push(h('h5', { text: 'Textual Connections' }), h('p', { cls: 'rv-lead', text: 'Links the text of the chapter itself makes to other passages.' })), ck.push.apply(ck, paras(d.conn.textual, 'rv-tpara'));
     if (d.conn.structural.length) ck.push(h('h5', { cls: 'rv-conn-i', text: 'Interpretive Structural Connections' }), h('p', { cls: 'rv-lead', text: 'How interpreters relate this chapter to the rest of the book. These are readings of the structure, not statements of the text.' })), ck.push.apply(ck, paras(d.conn.structural, 'rv-ipara'));
-    if (ck.length) b.appendChild(panel('Chapter Connections', ck, 'rv-conn'));
+    if (ck.length) put('conn', panel('Chapter Connections', ck, 'rv-conn'));
 
     /* J. sources */
-    b.appendChild(sourcesPanel());
+    put('sources', sourcesPanel());
 
     /* bottom nav */
+    if (RES) buildWorkspace(out);
     var bn = h('div', { cls: 'rv-bottomnav' }, [
       h('button', { type: 'button', cls: 'rv-pn', disabled: n <= 1, text: n > 1 ? '← Previous Chapter (' + (n - 1) + ')' : '← Previous Chapter' }),
       h('button', { type: 'button', cls: 'rv-pn', disabled: n >= TOTAL, text: n < TOTAL ? 'Next Chapter (' + (n + 1) + ') →' : 'Next Chapter →' })
@@ -266,10 +291,15 @@
     if (cur.n === 20) {
       s.appendChild(h('p', { cls: 'rv-r20' }, [
         'Revelation 20 overlaps strongly with the millennial positions compared earlier on this page. The four interpretive approaches shown here do not map one-to-one onto those millennial positions. ',
-        h('a', { href: '#millennium', text: 'See the millennial views' }), '.'
+        h('a', { href: RES ? 'eschatology.html#millennium' : '#millennium', text: 'See the millennial views' }), '.'
       ]));
     }
-    var f1 = h('fieldset', { cls: 'rv-fs' }, [h('legend', { text: 'Compare' })]);
+    if (!RES) s.appendChild(controls());
+    s.appendChild(h('div', { id: 'rv-cards', cls: 'rv-cards' }));
+    return s;
+  }
+  function controls() {
+    var f1 = h('fieldset', { cls: 'rv-fs' }, [h('legend', { text: RES ? 'Which interpretive view?' : 'Compare' })]);
     [['all', 'All Four'], ['Preterist', 'Preterist'], ['Historicist', 'Historicist'], ['Futurist', 'Futurist'], ['Idealist', 'Idealist']].forEach(function (x) {
       f1.appendChild(radio('rv-view', x[0] === 'all' ? 'all' : x[0].toLowerCase(), x[1], state.view === (x[0] === 'all' ? 'all' : x[0].toLowerCase()), function (v) { state.view = v; renderCards(); renderDrill(); announce('Showing ' + viewName() + ', ' + state.depth + '.'); }));
     });
@@ -277,9 +307,7 @@
     [['overview', 'Overview'], ['detailed', 'Detailed']].forEach(function (x) {
       f2.appendChild(radio('rv-depth', x[0], x[1], state.depth === x[0], function (v) { setDepth(v); announce('Showing ' + viewName() + ', ' + state.depth + '.'); }));
     });
-    s.appendChild(h('div', { cls: 'rv-ctl' }, [f1, f2]));
-    s.appendChild(h('div', { id: 'rv-cards', cls: 'rv-cards' }));
-    return s;
+    return h('div', { cls: 'rv-ctl' }, [f1, f2]);
   }
   function setDepth(v) {
     state.depth = v;
@@ -359,6 +387,19 @@
       var hid = id('vt');
       var wrap = h('div', { cls: 'rv-vt' + (list.length === 1 ? ' rv-vt1' : ''), role: 'group', 'aria-labelledby': hid });
       wrap.appendChild(h('h6', { id: hid, cls: 'rv-vth', text: list.length === 1 ? 'How the ' + list[0] + ' View Addresses This Passage' : 'How the Views Address This Passage' }));
+      if (list.length === 4 && SCHOOLS.every(function (s) { return g.vt[s].l === 'NO_SEPARATE_TREATMENT'; })) {
+        /* all four slots lack separate treatment: one shared notice, the four statuses kept in a disclosure */
+        var sh = h('div', { cls: 'rv-shared' });
+        sh.appendChild(h('p', { cls: 'rv-sh-t', text: 'No separate treatment of this passage was verified in the selected sources for any of the four views.' }));
+        var dd2 = h('details', { cls: 'rv-disc rv-sh-d' }, [h('summary', { text: 'View source-coverage details' })]);
+        var ul2 = h('ul', { cls: 'rv-list rv-sh-l' });
+        SCHOOLS.forEach(function (s2) { ul2.appendChild(h('li', null, [h('b', { text: s2 + ': ' }), g.vt[s2].t])); });
+        dd2.appendChild(ul2);
+        dd2.appendChild(h('p', { cls: 'rv-note', text: 'This describes the sources used for this comparison. It does not mean the interpretive tradition has no reading of the passage.' }));
+        sh.appendChild(dd2);
+        wrap.appendChild(sh); box.appendChild(wrap);
+        return;
+      }
       var dl = h('dl', { cls: 'rv-vtl' });
       list.forEach(function (s) {
         var t = g.vt[s], c = SCLASS[s], ns = t.l === 'NO_SEPARATE_TREATMENT';
@@ -382,6 +423,96 @@
       });
       wrap.appendChild(dl); box.appendChild(wrap);
     });
+  }
+
+
+  /* ---------- resource workspace (standalone page): five sections, one visible at a time ---------- */
+  function setDrill(li, open) {
+    var dr = li.querySelector('.rv-drill'), tg = li.querySelector('.rv-tog'); if (!dr || !tg) return;
+    dr.hidden = !open; tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+    tg.querySelector('.rv-tc').textContent = open ? '▾' : '▸';
+    tg.querySelector('.rv-tt').textContent = open ? 'Hide how the views address this passage' : 'Show how the views address this passage';
+  }
+  function insightsPanel(nodes) {
+    if (!nodes.length) return null;
+    var hid = id('h');
+    var s = h('section', { cls: 'rv-panel rv-insights', 'aria-labelledby': hid });
+    s.appendChild(h('h4', { id: hid, text: 'Text Insights' }));
+    s.appendChild(h('p', { cls: 'rv-lead', text: 'What the chapter itself states, withholds and leaves unspecified, kept apart from any interpreter’s reading. Open each to read it.' }));
+    var cls = { 'rv-states': 'What the Text Explicitly States', 'rv-withholds': 'What the Text Explicitly Withholds', 'rv-tdns': 'What the Text Does Not Specify' };
+    nodes.forEach(function (n) {
+      var title = n.querySelector('h4'); var t = title ? title.textContent : '';
+      if (title) title.parentNode.removeChild(title);
+      var det = h('details', { cls: 'rv-disc rv-ti' }, [h('summary', { text: t })]);
+      n.className = 'rv-ti-in'; det.appendChild(n);
+      s.appendChild(det);
+    });
+    return s;
+  }
+  function scopePanel() {
+    var hid = id('h');
+    var s = h('section', { cls: 'rv-panel rv-scopes', 'aria-labelledby': hid });
+    s.appendChild(h('h4', { id: hid, text: 'Sources & Scope by View' }));
+    s.appendChild(h('p', { cls: 'rv-lead', text: 'For each view: what the directly verified sources cover here, and where the coverage is limited. Interpreters are named only in these source disclosures.' }));
+    SCHOOLS.forEach(function (sc) {
+      var v = cur.views[sc];
+      var det = h('details', { cls: 'rv-disc rv-scope rv-s-' + SCLASS[sc] }, [h('summary', null, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), ' ' + sc])]);
+      det.appendChild(h('p', { cls: 'rv-note', text: v.note }));
+      if (v.single) det.appendChild(h('p', { cls: 'rv-note', text: 'The ' + sc + ' reading represented here rests on one directly checked source.' }));
+      if (v.scope.length) { var u = h('ul', { cls: 'rv-list' }); v.scope.forEach(function (t) { u.appendChild(h('li', { text: t })); }); det.appendChild(u); }
+      s.appendChild(det);
+    });
+    return s;
+  }
+  function buildWorkspace(out) {
+    var b = els.body, d = cur;
+    var n = d.groups.length;
+    b.appendChild(h('p', { cls: 'rv-orient', text: d.label + ' has ' + n + ' passage group' + (n === 1 ? '' : 's') + ', in the order the chapter gives them. Start with what the chapter contains, then compare how the four views read it.' }));
+    b.appendChild(controls());
+    var bar = h('div', { cls: 'rv-tabs', role: 'tablist', 'aria-label': d.label + ' sections' });
+    var tsWrap = h('div', { cls: 'rv-tsw' });
+    var tsLab = h('label', { cls: 'rv-q rv-tsl', 'for': 'rv-tabsel', text: 'Explore This Chapter' });
+    var tsel = h('select', { id: 'rv-tabsel', cls: 'rv-tabsel' });
+    TABS.forEach(function (t) { tsel.appendChild(h('option', { value: t[0], text: t[1] })); });
+    tsel.value = state.tab;
+    tsWrap.appendChild(tsLab); tsWrap.appendChild(tsel);
+    var panels = h('div', { cls: 'rv-tps' });
+    var ins = insightsPanel(out.insights);
+    var content = {
+      contains: out.contains.concat(ins ? [ins] : []),
+      compare: out.compare, differ: out.differ, conn: out.conn,
+      sources: [scopePanel()].concat(out.sources)
+    };
+    var empty = { differ: 'No question on which the directly verified sources answer differently was recorded for this chapter.', conn: 'No connections were recorded for this chapter.' };
+    TABS.forEach(function (t) {
+      var on = state.tab === t[0];
+      var tb = h('button', { type: 'button', cls: 'rv-tab', role: 'tab', id: 'rv-tab-' + t[0], 'aria-selected': on ? 'true' : 'false', 'aria-controls': 'rv-tp-' + t[0], tabindex: on ? '0' : '-1', 'data-tab': t[0], text: t[1] });
+      bar.appendChild(tb);
+      var pn = h('div', { cls: 'rv-tp', role: 'tabpanel', id: 'rv-tp-' + t[0], 'aria-labelledby': 'rv-tab-' + t[0] });
+      if (!on) pn.hidden = true;
+      var kids = content[t[0]];
+      if (!kids.length && empty[t[0]]) pn.appendChild(h('p', { cls: 'rv-lead', text: empty[t[0]] }));
+      kids.forEach(function (k) { pn.appendChild(k); });
+      panels.appendChild(pn);
+    });
+    function pick(key, focus) {
+      state.tab = key;
+      TABS.forEach(function (t) {
+        var tb = bar.querySelector('[data-tab="' + t[0] + '"]'), on = t[0] === key;
+        tb.setAttribute('aria-selected', on ? 'true' : 'false'); tb.tabIndex = on ? 0 : -1; tsel.value = key;
+        panels.querySelector('#rv-tp-' + t[0]).hidden = !on;
+        if (on && focus) tb.focus();
+      });
+    }
+    tsel.addEventListener('change', function () { pick(tsel.value); announce(tsel.options[tsel.selectedIndex].text + ' shown.'); });
+    bar.addEventListener('click', function (e) { var tb = e.target.closest('.rv-tab'); if (tb) { pick(tb.getAttribute('data-tab')); announce(tb.textContent + ' shown.'); } });
+    bar.addEventListener('keydown', function (e) {
+      var keys = TABS.map(function (t) { return t[0]; }), i = keys.indexOf(state.tab), j = -1;
+      if (e.key === 'ArrowRight') j = (i + 1) % keys.length; else if (e.key === 'ArrowLeft') j = (i + keys.length - 1) % keys.length;
+      else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = keys.length - 1;
+      if (j >= 0) { e.preventDefault(); pick(keys[j], true); }
+    });
+    b.appendChild(tsWrap); b.appendChild(bar); b.appendChild(panels);
   }
 
   /* ---------- sources ---------- */
@@ -411,7 +542,7 @@
   buildShell();
   var start = fromHash();
   go(start || 1, { replace: false, scroll: false });
-  if (start) setTimeout(function () { var a = document.getElementById('revelation-views'); if (a) a.scrollIntoView(); }, 60);
+  if (start) setTimeout(function () { var a = document.getElementById(ANCHOR); if (a) a.scrollIntoView(); }, 60);
   window.addEventListener('hashchange', function () {
     var n = fromHash(); if (n && n !== state.ch) go(n, { replace: false, scroll: true });
   });
