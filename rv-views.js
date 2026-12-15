@@ -270,6 +270,7 @@
         var subj = hm[1], q = /^The /.test(subj) ? 'How ' + hm[2] + ' the ' + subj.slice(4).replace(/^./, function (c) { return c; }) + ' read?' : subj + ' — how is it read?';
         c.appendChild(h('h6', { cls: 'rv-q', text: q }));
         var dl = h('dl', { cls: 'rv-dr' });
+        rows = rows.map(function (r, i) { return [r, i]; }).sort(function (a, b) { return (SCHOOLS.indexOf(a[0][0]) - SCHOOLS.indexOf(b[0][0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
         rows.forEach(function (r) { dl.appendChild(h('div', { cls: 'rv-drow rv-s-' + SCLASS[r[0]] }, [h('dt', null, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), r[0]]), h('dd', { text: r[1] })])); });
         c.appendChild(dl); return c;
       }
