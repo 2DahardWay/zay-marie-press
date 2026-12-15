@@ -106,11 +106,17 @@
   }
   function buildFinder() {
     var wrap = h('div', { cls: 'rv-find', role: 'search' });
-    var lab = h('label', { cls: 'rv-q', 'for': 'rv-find-in', text: 'Or find a topic' });
+    var lab = h('label', { cls: 'rv-q', 'for': 'rv-find-in', text: 'Find a topic' });
     var inp = h('input', { type: 'search', id: 'rv-find-in', cls: 'rv-find-in', placeholder: 'e.g. 666, millennium, two witnesses, Babylon', autocomplete: 'off', 'aria-controls': 'rv-find-out' });
     var out = h('ul', { id: 'rv-find-out', cls: 'rv-find-out', 'aria-live': 'polite' });
     var note = h('p', { cls: 'rv-find-note', id: 'rv-find-note' });
-    wrap.appendChild(lab); wrap.appendChild(inp); wrap.appendChild(note); wrap.appendChild(out);
+    var chips = h('div', { cls: 'rv-chips', role: 'group', 'aria-label': 'Example topics' });
+    ['666', 'Millennium', 'Two witnesses', 'Babylon', 'Lake of fire', 'Seven churches', 'Armageddon', 'New Jerusalem'].forEach(function (t) {
+      var b = h('button', { type: 'button', cls: 'rv-chip', text: t });
+      b.addEventListener('click', function () { inp.value = t; run(); inp.focus(); });
+      chips.appendChild(b);
+    });
+    wrap.appendChild(lab); wrap.appendChild(inp); wrap.appendChild(chips); wrap.appendChild(note); wrap.appendChild(out);
     var timer;
     function run() {
       out.textContent = ''; note.textContent = '';
@@ -148,6 +154,7 @@
     nav.appendChild(h('div', { cls: 'rv-navtop' }, [prev, sel, next]));
     nav.appendChild(list);
     nav.appendChild(buildFinder());
+    var cont = buildContinue(!!parseHash()); if (cont) nav.appendChild(cont);
     var status = h('div', { cls: 'rv-sr', id: 'rv-status', role: 'status', 'aria-live': 'polite' });
     var body = h('div', { id: 'rv-body', cls: 'rv-body' });
     root.appendChild(nav); root.appendChild(status);
@@ -163,6 +170,7 @@
     sel.addEventListener('change', function () { go(+sel.value, { src: sel }); });
   }
   function syncNav() {
+    if (window.rvStickyUpd) window.rvStickyUpd();
     els.prev.disabled = state.ch <= 1;
     els.next.disabled = state.ch >= TOTAL;
     els.prev.setAttribute('aria-label', state.ch > 1 ? 'Previous chapter, Revelation ' + (state.ch - 1) : 'Previous chapter (none: this is Revelation 1)');
@@ -187,7 +195,7 @@
       cur = d; render();
       els.body.removeAttribute('aria-busy');
       announce(d.label + ' loaded.');
-      if (o.replace !== false) writeHash();
+      if (o.replace !== false) writeHash(); else { try { localStorage.setItem('rv-last', hashFor(state.ch)); } catch (e) {} }
       /* keep keyboard focus; if the control just became disabled, move to its partner */
       if (o.src && o.src.disabled) { (o.src === els.next ? els.prev : els.next).focus(); }
       if (o.focusHeading) { var hd = document.getElementById('rv-ch-h'); if (hd) { hd.focus({ preventScroll: true }); hd.scrollIntoView(); } }
@@ -853,11 +861,50 @@
   function hashFor(n) {
     return '#revelation-' + n + (state.tab !== 'contains' ? '&tab=' + state.tab : '') + (state.view !== 'all' ? '&view=' + state.view : '') + (state.depth !== 'overview' ? '&depth=' + state.depth : '');
   }
-  function writeHash() { try { history.replaceState(null, '', hashFor(state.ch)); } catch (e) {} }
+  function writeHash() { var hs = hashFor(state.ch); try { history.replaceState(null, '', hs); } catch (e) {} try { localStorage.setItem('rv-last', hs); } catch (e) {} }
+  var TABNAME = { contains: 'what it contains', compare: 'compare the views', vbv: 'verse-by-verse', differ: 'where they differ', conn: 'chapter connections', sources: 'sources' };
+  function buildContinue(hadHash) {
+    var sv = null; try { sv = localStorage.getItem('rv-last'); } catch (e) {}
+    var p = h('p', { cls: 'rv-cont' });
+    var m = sv && /^#revelation-(\d{1,2})/.exec(sv);
+    if (m && !hadHash) {
+      var tb = /&tab=([a-z]+)/.exec(sv);
+      p.appendChild(document.createTextNode('Welcome back. '));
+      p.appendChild(h('a', { href: sv, text: 'Continue with Revelation ' + m[1] + (tb && TABNAME[tb[1]] ? ' (' + TABNAME[tb[1]] + ')' : '') }));
+      p.appendChild(document.createTextNode('.'));
+    } else if (!hadHash) {
+      p.appendChild(document.createTextNode('New here? Try '));
+      p.appendChild(h('a', { href: '#revelation-6&tab=differ', text: 'Revelation 6 (the seals)' }));
+      p.appendChild(document.createTextNode(' or '));
+      p.appendChild(h('a', { href: '#revelation-20&tab=differ', text: 'Revelation 20 (the thousand years)' }));
+      p.appendChild(document.createTextNode(', where the four views differ most visibly.'));
+    } else return null;
+    return p;
+  }
+  function buildSticky() {
+    var bar = h('div', { cls: 'rv-sticky', id: 'rv-sticky', role: 'region', 'aria-label': 'Chapter bar' });
+    var prev = h('button', { type: 'button', text: '← Prev' }), next = h('button', { type: 'button', text: 'Next →' });
+    var ttl = h('span', { cls: 't', id: 'rv-sticky-t' });
+    var up = h('a', { href: '#pick', text: 'Chapters ↑' });
+    bar.appendChild(h('div', { cls: 'in' }, [ttl, prev, next, up]));
+    document.body.appendChild(bar);
+    prev.addEventListener('click', function () { go(state.ch - 1, { focusHeading: true }); });
+    next.addEventListener('click', function () { go(state.ch + 1, { focusHeading: true }); });
+    var top = document.querySelector('header.top');
+    function upd() {
+      var nav = root.querySelector('.rv-nav'), body = els && els.body; if (!nav || !body) return;
+      var hh = top ? top.offsetHeight : 62; bar.style.top = hh + 'px';
+      var on = nav.getBoundingClientRect().bottom < hh && body.getBoundingClientRect().bottom > hh + 120;
+      bar.classList.toggle('on', on);
+      ttl.textContent = 'Revelation ' + state.ch; prev.disabled = state.ch <= 1; next.disabled = state.ch >= TOTAL;
+    }
+    window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); window.rvStickyUpd = upd;
+  }
   function applyHash(r) {
     if (r.tab) state.tab = r.tab; if (r.view) state.view = r.view; if (r.depth) state.depth = r.depth;
   }
   buildShell();
+  buildSticky();
   var h0 = parseHash(), start = h0 ? h0.n : 0;
   if (h0) applyHash(h0);
   go(start || 1, { replace: false, scroll: false });
