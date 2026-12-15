@@ -63,10 +63,6 @@ for ch in d['chapters']:
     views = {}
     for s in SCHOOLS:
         v = ch['views'][s]
-        precise = []
-        for cl in v['claims']:
-            if cl['mappingPrecision'] != 'CHAPTER_LEVEL' and cl['groupIds']:
-                precise.append({'t': cl['text'], 'g': cl['groupIds'], 'p': cl['mappingPrecision'], 'k': cl['kind']})
         views[s] = {
             'reading': [t for t in v['readingRepresentedHere']],
             'variations': [t for t in v['variations']],
@@ -74,7 +70,6 @@ for ch in d['chapters']:
             'note': v['scopeNoteShort'],
             'single': v['singleSource'],
             'used': [x['shortName'] for x in v['sourceMetadata']['sourcesUsed']],
-            'precise': precise,
         }
     out = {
         'n': n,

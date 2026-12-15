@@ -54,7 +54,6 @@
     Object.keys(d.views).forEach(function (s) {
       var v = d.views[s];
       v.reading = v.reading.map(norm); v.variations = v.variations.map(norm); v.scope = v.scope.map(norm);
-      v.precise.forEach(function (x) { x.t = norm(x.t); });
     });
     return d;
   }
