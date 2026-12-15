@@ -31,7 +31,7 @@ figcaption{font-size:14px;color:#9aa6b8;margin:10px 0 0;text-align:center}
 .dlnote{text-align:center;font-size:14px;color:#9aa6b8;max-width:760px;margin:12px auto 0}
 section.txt{max-width:820px;margin:40px auto 0}h2{font:700 26px Georgia,serif;color:var(--white);margin:0 0 10px}
 details{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:14px 18px}summary{cursor:pointer;font-weight:700;color:var(--white)}summary:focus-visible{outline:2px solid var(--gold)}
-details ul{padding-left:20px}.walk details{margin:0 0 8px}.walk summary{font-size:17px}.walk details p{margin:12px 0 0}.walkback{margin:16px 0 0}details h3{color:var(--white);font-size:17px;margin:16px 0 4px}
+details ul{padding-left:20px}.walk details{margin:0 0 8px}.walk summary{font-size:17px}.walk details p{margin:12px 0 0}.walkback{margin:16px 0 0}.loc{margin:12px 0 0!important}.btn.sm{padding:8px 14px;font-size:14px;min-height:40px}.orient ul,.orient ol{padding-left:22px}.orient li{margin:0 0 6px}details h3{color:var(--white);font-size:17px;margin:16px 0 4px}
 .rel{max-width:820px;margin:34px auto 60px;font-size:15px}
 /* viewer */
 dialog#v{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#050b16;color:var(--white)}
@@ -89,10 +89,12 @@ function draw(){if(!meta||!d.open)return;cancelAnimationFrame(raf);raf=requestAn
  layer(0,vx0,vy0,vx1,vy1);if(l>0)layer(l,vx0,vy0,vx1,vy1)})}
 function zoomAt(f,cx,cy){var n=Math.min(1,Math.max(fit,s*f));if(n===s)return;tx=cx-(cx-tx)*n/s;ty=cy-(cy-ty)*n/s;s=n;clamp();draw();say('Zoom '+Math.round(s/fit*100)+'%')}
 function reset(){s=fit;tx=ty=0;clamp();draw();say('Showing the whole chart')}
-function open(from){opener=from;d.showModal();size();s=fit;clamp();say('Loading the map…');load().then(function(){reset();cv.focus()})}
+function focusR(r,name){var b=cv.getBoundingClientRect(),w=r[2]-r[0],h=r[3]-r[1];s=Math.min(1,Math.max(fit,Math.min(b.width/w,b.height/h)));tx=b.width/2-(r[0]+w/2)*s;ty=b.height/2-(r[1]+h/2)*s;clamp();draw();say('Showing '+name+'. Zoom '+Math.round(s/fit*100)+'%')}
+function open(from,r,name){opener=from;d.showModal();size();s=fit;clamp();say('Loading the map…');load().then(function(){if(r)focusR(r,name);else reset();say((r?'Showing '+name+'. ':'Showing the whole chart. ')+'Drag to pan · scroll or pinch to zoom · + − 0 and arrow keys');cv.focus()})}
 function close(){d.close()}
 d.addEventListener('close',function(){if(opener)opener.focus()});
 document.getElementById('open1').onclick=function(){open(this)};document.getElementById('open2').onclick=function(){open(this)};var o3=document.getElementById('open3');if(o3)o3.onclick=function(){open(this)};
+var lb=document.querySelectorAll('.locate');for(var i=0;i<lb.length;i++)lb[i].addEventListener('click',function(){open(this,this.getAttribute('data-r').split(',').map(Number),this.getAttribute('data-n'))});
 document.getElementById('cx').onclick=close;
 function cen(){var r=cv.getBoundingClientRect();return[r.width/2,r.height/2]}
 document.getElementById('zi').onclick=function(){var c=cen();zoomAt(1.5,c[0],c[1])};
