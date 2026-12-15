@@ -214,7 +214,7 @@ body.rvr{margin:0;background:radial-gradient(circle at 50% 0,#12213a 0,var(--nav
 /* passage-summary readability */
 .rv-group>p{line-height:1.72;margin-top:8px}
 .rv-group .rv-tog{margin-top:18px}
-.rv-srcrec{margin:0;display:grid;gap:6px;max-width:900px;font-size:.92rem;line-height:1.5}.rv-srcrec dt{font-weight:700;color:var(--navy,#1b3350);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}.rv-srcrec dd{margin:0;overflow-wrap:anywhere}
+.rv-srcrec{margin:0;display:grid;gap:6px;max-width:900px;font-size:.92rem;line-height:1.5}.rv-srcrec dt{font-weight:700;color:#e0c15a;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}.rv-srcrec dd{margin:0;overflow-wrap:anywhere}
 .rv-srcs,.rv-srcs li,.rv-scope li{overflow-wrap:anywhere;word-break:break-word;min-width:0}.rv-srcs{max-width:100%}
 
 /* verse-by-verse overview and reference library (separate from the source-checked readings) */
@@ -251,3 +251,5 @@ body.rvr{margin:0;background:radial-gradient(circle at 50% 0,#12213a 0,var(--nav
  .rv-t td::before{content:attr(data-label);display:block;font:700 .7rem Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e0c15a;margin-bottom:3px}
  .rv-t td.rv-t0::before{display:none}.rv-t .rv-t0{background:#0e1a2e!important;font-size:.95rem}
 }
+
+.rv-rangelink{font-weight:700}

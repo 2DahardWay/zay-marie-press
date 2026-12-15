@@ -472,8 +472,30 @@
       if (!r[1]) return;
       box.appendChild(h('dt', { text: r[0] })); box.appendChild(h('dd', { text: r[1] }));
     });
+    box.appendChild(h('dt', { text: 'Range within the view' }));
+    var rg = h('dd', null, [sc + ' interpreters differ among themselves. See how: ']);
+    [['writers', 'Classical and Modern Writers'], ['debates', 'Scholars and Debates']].forEach(function (x, i) {
+      if (i) rg.appendChild(document.createTextNode(' \u00b7 '));
+      rg.appendChild(h('a', { href: '#rv-lib-' + x[0], cls: 'rv-rangelink', 'data-school': sc, 'data-sec': x[0], text: x[1] }));
+    });
+    box.appendChild(rg);
     return box;
   }
+  function openLib(sc, sec) {
+    var d = document.getElementById('rv-lib-' + sec); if (!d) return;
+    d.open = true;
+    var tries = 0;
+    (function wait() {
+      var hits = [].filter.call(d.querySelectorAll('details.rv-ld'), function (x) { return x.querySelector('summary').textContent.indexOf(sc) >= 0; });
+      if (!hits.length && tries++ < 40) return setTimeout(wait, 100);
+      hits.forEach(function (x) { x.open = true; });
+      (hits[0] || d).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    })();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.rv-rangelink'); if (!a) return;
+    e.preventDefault(); openLib(a.getAttribute('data-school'), a.getAttribute('data-sec'));
+  });
   function scopePanel() {
     var hid = id('h');
     var s = h('section', { cls: 'rv-panel rv-scopes', 'aria-labelledby': hid });
