@@ -1,0 +1,75 @@
+/* How the Four Views Read Revelation (eschatology.html). Uses the page's own palette and type. */
+#revelation-views .rv-meth{background:#eef2f6;border:1px solid #c6d2de;border-left:6px solid #1b3350;padding:18px 22px;margin:0 0 30px;max-width:900px;line-height:1.55}
+#revelation-views .rv-meth b.rv-k{display:block;font:700 .78rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#1b3350;margin-bottom:6px}
+#revelation-views .rv-meth p{margin:0 0 8px}#revelation-views .rv-meth p:last-child{margin:0}
+.rv-nav{background:#fff;border:1px solid #d8d1bf;border-top:4px solid #b8871c;padding:14px 16px;margin:0 0 22px}
+.rv-navtop{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rv-chs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.rv-chb,.rv-pn,.rv-btn{font:700 .86rem Arial,sans-serif;color:#143823;background:#fff;border:1px solid #cbd5cc;border-radius:6px;cursor:pointer;min-height:44px;padding:8px 14px}
+.rv-chb{min-width:44px;padding:8px 4px}
+.rv-chb:hover,.rv-pn:hover:not(:disabled),.rv-btn:hover{border-color:#b8871c;background:#faf6e8}
+.rv-chb[aria-current="true"]{background:#143823;color:#fff;border-color:#143823}
+.rv-pn:disabled{opacity:.45;cursor:not-allowed}
+.rv-sel{display:none;flex:1 1 150px;min-height:44px;font:700 .95rem Arial,sans-serif;color:#143823;border:1px solid #cbd5cc;border-radius:6px;padding:6px 10px;background:#fff}
+.rv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rv-chh{color:#143823;font-size:1.7rem;margin:6px 0 16px;outline:none}
+.rv-panel{margin:0 0 34px;padding:0}
+.rv-panel>h4{color:#143823;font-size:1.3rem;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid #d8d1bf}
+.rv-panel h5{color:#143823;font:700 1.02rem Arial,sans-serif;margin:18px 0 6px}
+.rv-lead{max-width:820px;line-height:1.55;font-size:.95rem;color:#3d4a40;margin:0 0 14px}
+.rv-panel p{line-height:1.6;max-width:880px}
+.rv-groups{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rv-group{background:#fff;border:1px solid #d8d1bf;border-top:3px solid #176b3a;padding:14px 16px}
+.rv-group h5{margin:0;font-size:1rem}.rv-group p{margin:6px 0 0;font-size:.93rem;line-height:1.5}
+.rv-ghead{display:flex;flex-direction:column;gap:2px}
+.rv-span{font:700 .78rem Arial,sans-serif;letter-spacing:.04em;color:#7a5410}
+.rv-list{margin:0;padding:0 0 0 22px;max-width:900px;line-height:1.55}.rv-list li{margin:0 0 8px}
+.rv-ref{font:400 .82rem Arial,sans-serif;color:#7a5410;white-space:normal}
+.rv-withholds{background:#fbf5e4;border:1px solid #e2d3a4;border-left:6px solid #b8871c;padding:16px 20px}
+.rv-withholds>h4{border-bottom:0}
+.rv-disc{background:#fff;border:1px solid #d8d1bf;border-left:4px solid #b8871c;margin:0 0 10px}
+.rv-disc>summary{cursor:pointer;padding:12px 16px;font:700 .95rem Arial,sans-serif;color:#143823;min-height:44px;box-sizing:border-box}
+.rv-disc>*:not(summary){margin-left:16px;margin-right:16px}.rv-disc>ul{padding-left:22px}.rv-disc>h5{margin-top:6px}.rv-disc>:last-child{margin-bottom:14px}
+.rv-r20{background:#faf6e8;border:1px solid #e2d3a4;border-left:5px solid #b8871c;padding:12px 16px;margin:0 0 16px;line-height:1.5;font-size:.95rem}
+.rv-ctl{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 16px}
+.rv-fs{border:0;margin:0;padding:0;min-width:0}.rv-fs legend{font:700 .78rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#1b3350;padding:0;margin-bottom:6px}
+.rv-rad{display:inline-block;margin:0 6px 6px 0;cursor:pointer}
+.rv-rad input{position:absolute;opacity:0;width:1px;height:1px}
+.rv-rad span{display:inline-block;min-height:44px;line-height:28px;box-sizing:border-box;padding:8px 14px;border:1px solid #cbd5cc;border-radius:6px;background:#fff;font:700 .86rem Arial,sans-serif;color:#143823}
+.rv-rad input:checked+span{background:#143823;color:#fff;border-color:#143823}
+.rv-rad input:focus-visible+span{outline:3px solid #f1bf42;outline-offset:2px}
+.rv-rad:hover span{border-color:#b8871c}
+.rv-cards{display:grid;gap:18px}.rv-cards.rv-all{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-cards.rv-one{grid-template-columns:minmax(0,1fr);max-width:920px}
+.rv-card{background:#fff;border:1px solid #d8d1bf;border-top:5px solid #1b3350;padding:18px 20px;min-width:0;overflow-wrap:anywhere}
+.rv-card h5{display:flex;align-items:center;gap:9px;margin:0 0 8px;font:700 1.15rem Arial,sans-serif;color:#143823}
+.rv-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#1b3350;flex:none}
+.rv-s-pre{border-top-color:#8a6212}.rv-s-pre .rv-dot{background:#8a6212}
+.rv-s-his{border-top-color:#1b3350}.rv-s-his .rv-dot{background:#1b3350}
+.rv-s-fut{border-top-color:#176b3a}.rv-s-fut .rv-dot{background:#176b3a;border-radius:2px}
+.rv-s-ide{border-top-color:#3b6e91}.rv-s-ide .rv-dot{background:#3b6e91;transform:rotate(45deg);border-radius:2px}
+.rv-lab{font:700 .74rem Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7a5410;margin:12px 0 4px!important}
+.rv-card p{font-size:.95rem;margin:0 0 9px;line-height:1.55}
+.rv-single,.rv-note{font-size:.88rem!important;color:#4d5a50}
+.rv-link{background:none;border:0;padding:6px 0;min-height:44px;color:#0b4278;font:700 .88rem Arial,sans-serif;text-decoration:underline;cursor:pointer;text-align:left}
+.rv-varhint{margin:0!important}
+.rv-scope{margin-top:12px;border-left-color:#cbd5cc}
+.rv-diffs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rv-diff{background:#fff;border:1px solid #d8d1bf;border-top:3px solid #3b6e91;padding:14px 16px;min-width:0;overflow-wrap:anywhere}
+.rv-diff p{margin:0;font-size:.93rem;line-height:1.5}.rv-q{font-weight:700;color:#143823;margin:0 0 8px!important}
+.rv-alts{margin:0;padding:0 0 0 20px;font-size:.92rem;line-height:1.5}.rv-alts li{margin:0 0 6px}
+.rv-dwrap{margin-top:10px;border-top:1px dashed #cbd5cc;padding-top:6px}
+.rv-dl{margin:0;padding:0;list-style:none}.rv-dl li{margin:0 0 8px;padding:8px 10px;border-left:4px solid #1b3350;background:#f6f7f2;font-size:.9rem;line-height:1.5}
+.rv-dl .rv-s-pre{border-left-color:#8a6212}.rv-dl .rv-s-fut{border-left-color:#176b3a}.rv-dl .rv-s-ide{border-left-color:#3b6e91}
+.rv-dl li.rv-s-pre,.rv-dl li.rv-s-his,.rv-dl li.rv-s-fut,.rv-dl li.rv-s-ide{border-top:0}
+.rv-bottomnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.rv-err{background:#fbf5e4;border:1px solid #e2d3a4;padding:16px}
+.rv-body[aria-busy="true"]{opacity:.7}
+@media(max-width:900px){.rv-cards.rv-all,.rv-diffs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.rv-chs{display:none}.rv-sel{display:block}.rv-groups{grid-template-columns:minmax(0,1fr)}.rv-navtop{flex-wrap:nowrap}.rv-pn{padding:8px 10px;font-size:.8rem}.rv-chh{font-size:1.45rem}}
+@media(max-width:420px){.rv-navtop{flex-wrap:wrap}.rv-sel{order:-1;flex:1 1 100%}.rv-pn{flex:1 1 40%}}
+@media print{.rv-nav,.rv-ctl,.rv-bottomnav{display:none}.rv-cards.rv-all{grid-template-columns:1fr}}
+
+/* selected state is shown by a check mark as well as by fill (not colour alone) */
+.rv-rad input:checked+span::before{content:"\2713\00a0"}
+/* same visible focus ring as the rest of the page for disclosure summaries and the chapter select */
+#rv-app summary:focus-visible,#rv-app .rv-sel:focus-visible{outline:3px solid #f1bf42;outline-offset:2px}
