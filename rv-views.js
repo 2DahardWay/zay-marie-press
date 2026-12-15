@@ -141,6 +141,15 @@
   }
   var DIFFN = [1,1,2,5,1,5,4,4,3,3,4,5,4,4,2,4,5,4,4,6,6,6];
   function isHot(n) { return DIFFN[n - 1] >= 5; }
+
+  function fixHeadings(scope, base) {
+    var last = base;
+    scope.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(function (e) {
+      var lv = +e.tagName.charAt(1); if (e.hasAttribute('aria-level')) e.removeAttribute('aria-level');
+      if (lv > last + 1) { e.setAttribute('aria-level', String(last + 1)); lv = last + 1; }
+      last = lv;
+    });
+  }
   function buildShell() {
     root.textContent = '';
     var nav = h('nav', { cls: 'rv-nav', 'aria-label': 'Revelation chapters' });
@@ -195,7 +204,7 @@
     if (!(window.RV && window.RV[n])) els.body.textContent = 'Loading Revelation ' + n + '…';
     load(n).then(function (d) {
       if (t !== token) return;
-      cur = d; render();
+      cur = d; render(); fixHeadings(els.body, 2);
       els.body.removeAttribute('aria-busy');
       announce(d.label + ' loaded.');
       if (o.replace !== false) writeHash(); else { try { localStorage.setItem('rv-last', hashFor(state.ch)); } catch (e) {} }
@@ -739,6 +748,7 @@
         });
         box.appendChild(h('section', { cls: 'rv-vrow', 'aria-label': 'Revelation ' + r.r }, [h('h5', { cls: 'rv-vref', text: 'Revelation ' + r.r }), dl]));
       });
+      fixHeadings(box, 3);
     }, function () { box.textContent = ''; box.appendChild(h('p', { cls: 'rv-lead', text: 'The verse-by-verse overview for this chapter could not be loaded. Please reload the page.' })); });
     return [note, box];
   }
@@ -825,7 +835,7 @@
         if (!d.open || done[S[0]]) return;
         body.textContent = 'Loading…';
         loadAsset('RVLIB', null, 'assets/rv/lib.js').then(function (L) {
-          body.textContent = ''; S[3](L).forEach(function (n) { body.appendChild(n); }); done[S[0]] = 1;
+          body.textContent = ''; S[3](L).forEach(function (n) { body.appendChild(n); }); done[S[0]] = 1; fixHeadings(body, 2);
         }, function () { body.textContent = 'This section could not be loaded. Please reload the page.'; });
       });
       host.appendChild(d);

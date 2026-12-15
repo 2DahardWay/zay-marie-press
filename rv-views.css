@@ -295,3 +295,4 @@ body.rvr{margin:0;background:radial-gradient(circle at 50% 0,#12213a 0,var(--nav
 .rv-libd{display:block;font:400 .85rem Arial,sans-serif;color:#b4bfd1;margin-top:3px}
 .rv-swipe{touch-action:pan-y}.rv-swhint{display:none;margin:0 0 8px;font-size:.78rem;color:#9fb1cc}@media(hover:none){.rv-swhint{display:block}}
 @media print{.rv-hotkey,.rv-swhint{display:none!important}}
+.rv-copy{min-height:40px}
