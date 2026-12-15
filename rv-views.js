@@ -12,7 +12,7 @@
   var TOTAL = 22;
   var RES = root.getAttribute('data-mode') === 'resource';
   var ANCHOR = RES ? 'rv-workspace' : 'revelation-views';
-  var TABS = [['contains', 'What the Chapter Contains'], ['compare', 'Compare the Views'], ['differ', 'Where They Differ'], ['conn', 'Chapter Connections'], ['sources', 'Sources & Scope']];
+  var TABS = [['contains', 'What the Chapter Contains'], ['compare', 'Compare the Views'], ['vbv', 'Verse-by-Verse Overview'], ['differ', 'Where They Differ'], ['conn', 'Chapter Connections'], ['sources', 'Sources & Scope']];
   var state = { ch: 1, view: 'all', depth: 'overview', tab: 'contains' };
   var token = 0;
   var cur = null;
@@ -338,7 +338,6 @@
     });
     card.appendChild(kp);
     if (!det && moreN > 0) card.appendChild(h('p', { cls: 'rv-moredet', text: moreN + ' more passage ' + (moreN === 1 ? 'reading is' : 'readings are') + ' shown in Detailed, and every passage above shows this view.' }));
-    if (v.single) card.appendChild(h('p', { cls: 'rv-single', text: 'The ' + s + ' reading represented here rests on one directly checked source; see Sources & Scope.' }));
     if (v.variations.length) {
       if (det) {
         card.appendChild(h('p', { cls: 'rv-lab', text: 'Variations Within This View' }));
@@ -359,8 +358,7 @@
     }
     var d2 = h('details', { cls: 'rv-disc rv-scope' }, [h('summary', { text: 'Sources & Scope' })]);
     if (det) d2.setAttribute('open', '');
-    d2.appendChild(h('p', { cls: 'rv-note', text: v.note }));
-    if (v.scope.length) { var u2 = h('ul', { cls: 'rv-list' }); v.scope.forEach(function (t) { u2.appendChild(h('li', { text: t })); }); d2.appendChild(u2); }
+    d2.appendChild(sourceRecord(s, v));
     card.appendChild(d2);
     return card;
   }
@@ -448,6 +446,34 @@
     });
     return s;
   }
+  var SRCINFO = {
+    Russell: ['J. Stuart Russell', 'The Parousia'],
+    Stuart: ['Moses Stuart', 'A Commentary on the Apocalypse'],
+    Gentry: ['K. L. Gentry Jr.', 'Postmillennial Worldview articles on Revelation'],
+    Barnes: ['Albert Barnes', 'Notes on the Bible (Revelation)'],
+    Newton: ['Isaac Newton', 'Observations upon the Prophecies of Daniel, and the Apocalypse of St. John'],
+    Ironside: ['H. A. Ironside', 'Lectures on the Book of Revelation'],
+    Walvoord: ['John F. Walvoord', 'The Revelation of Jesus Christ'],
+    Hoeksema: ['Herman Hoeksema', 'Behold, He Cometh!'],
+    Hendriksen: ['William Hendriksen', 'More Than Conquerors']
+  };
+  function sourceRecord(sc, v) {
+    var names = [], works = [];
+    v.used.forEach(function (k) {
+      var i = SRCINFO[k] || [k, null];
+      names.push(i[0]); if (i[1] && works.indexOf(i[1]) < 0) works.push(i[1]);
+    });
+    var one = v.used.length === 1;
+    var scope = 'This chapter\u2019s ' + sc + ' reading is based on ' + (one ? 'one directly verified source' : v.used.length + ' directly verified sources') + '. ';
+    if (!one && v.variations.length) scope += 'Where they differ, the variation is preserved in the comparison. ';
+    scope += 'Other ' + sc + ' interpretations may differ. Passages without a verified treatment are marked.';
+    var box = h('dl', { cls: 'rv-srcrec' });
+    [['Sources represented', names.join(', ')], [works.length === 1 ? 'Work' : 'Works', works.join('; ')], ['Scope', scope]].forEach(function (r) {
+      if (!r[1]) return;
+      box.appendChild(h('dt', { text: r[0] })); box.appendChild(h('dd', { text: r[1] }));
+    });
+    return box;
+  }
   function scopePanel() {
     var hid = id('h');
     var s = h('section', { cls: 'rv-panel rv-scopes', 'aria-labelledby': hid });
@@ -456,9 +482,7 @@
     SCHOOLS.forEach(function (sc) {
       var v = cur.views[sc];
       var det = h('details', { cls: 'rv-disc rv-scope rv-s-' + SCLASS[sc] }, [h('summary', null, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), ' ' + sc])]);
-      det.appendChild(h('p', { cls: 'rv-note', text: v.note }));
-      if (v.single) det.appendChild(h('p', { cls: 'rv-note', text: 'The ' + sc + ' reading represented here rests on one directly checked source.' }));
-      if (v.scope.length) { var u = h('ul', { cls: 'rv-list' }); v.scope.forEach(function (t) { u.appendChild(h('li', { text: t })); }); det.appendChild(u); }
+      det.appendChild(sourceRecord(sc, v));
       s.appendChild(det);
     });
     return s;
@@ -479,7 +503,7 @@
     var ins = insightsPanel(out.insights);
     var content = {
       contains: out.contains.concat(ins ? [ins] : []),
-      compare: out.compare, differ: out.differ, conn: out.conn,
+      compare: out.compare, vbv: vbvPanel(), differ: out.differ, conn: out.conn,
       sources: [scopePanel()].concat(out.sources)
     };
     var empty = { differ: 'No question on which the directly verified sources answer differently was recorded for this chapter.', conn: 'No connections were recorded for this chapter.' };
@@ -514,10 +538,132 @@
     b.appendChild(tsWrap); b.appendChild(bar); b.appendChild(panels);
   }
 
+
+  /* ---------- verse-by-verse overview (separate from the source-checked readings) ---------- */
+  function loadAsset(globalName, key, src) {
+    return new Promise(function (res, rej) {
+      var g = window[globalName];
+      if (g && (key == null || g[key])) return res(key == null ? g : g[key]);
+      var s = document.createElement('script');
+      s.src = src + '?v=' + VER;
+      s.onload = function () { var g2 = window[globalName]; (g2 && (key == null || g2[key])) ? res(key == null ? g2 : g2[key]) : rej(); };
+      s.onerror = function () { rej(); };
+      document.head.appendChild(s);
+    });
+  }
+  function vbvPanel() {
+    var n = state.ch, box = h('div', { cls: 'rv-vbv' }, [h('p', { cls: 'rv-lead', text: 'Loading the verse-by-verse overview…' })]);
+    var note = h('div', { cls: 'rv-unsrc' }, [h('b', { cls: 'rv-unsrc-k', text: 'An overview, kept apart from the source-checked readings' }),
+      h('p', { text: 'These verse-by-verse summaries describe how each approach is commonly presented, passage by passage. Unlike the Compare the Views tab, they are not tied to individually verified sources, and they do not name interpreters. Use them for orientation, and use Sources & Scope for the source-checked readings. Scripture references are given; read the verses in your own Bible alongside.' })]);
+    loadAsset('RVV', n, 'assets/rv/vv-' + (n < 10 ? '0' : '') + n + '.js').then(function (rows) {
+      box.textContent = '';
+      var secNow = null;
+      rows.forEach(function (r) {
+        if (r.s && r.s !== secNow) { secNow = r.s; box.appendChild(h('h5', { cls: 'rv-vsec', text: r.s })); }
+        var dl = h('dl', { cls: 'rv-vdl' });
+        SCHOOLS.forEach(function (s, i) {
+          dl.appendChild(h('div', { cls: 'rv-vi rv-s-' + SCLASS[s] }, [h('dt', null, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), s]), h('dd', { text: r.v[i] })]));
+        });
+        box.appendChild(h('section', { cls: 'rv-vrow', 'aria-label': 'Revelation ' + r.r }, [h('h5', { cls: 'rv-vref', text: 'Revelation ' + r.r }), dl]));
+      });
+    }, function () { box.textContent = ''; box.appendChild(h('p', { cls: 'rv-lead', text: 'The verse-by-verse overview for this chapter could not be loaded. Please reload the page.' })); });
+    return [note, box];
+  }
+
+  /* ---------- reference library (separate section below the workspace) ---------- */
+  function tbl(cols, rows, o) {
+    o = o || {};
+    var thead = h('thead', null, [h('tr', null, cols.map(function (c) { return h('th', { scope: 'col', text: c }); }))]);
+    var tb = h('tbody', null, rows.map(function (r) {
+      return h('tr', null, r.map(function (c, i) { return h('td', { 'data-label': cols[i], cls: i === 0 ? 'rv-t0' : null, text: c }); }));
+    }));
+    return h('div', { cls: 'rv-twrap' }, [h('table', { cls: 'rv-t' + (cols.length > 5 ? ' rv-t6' : '') }, [h('caption', { cls: 'rv-sr', text: o.cap || '' }), thead, tb])]);
+  }
+  function blocksOut(bl) {
+    var out = [], ul = null;
+    bl.forEach(function (b) {
+      if (b.k === 'b') { if (!ul) { ul = h('ul', { cls: 'rv-lblist' }); out.push(ul); } ul.appendChild(h('li', { text: b.t })); return; }
+      ul = null;
+      if (b.k === 'p') out.push(h('p', { cls: 'rv-lead', text: b.t }));
+      else if (b.k === 'h') out.push(h('h5', { text: b.t }));
+      else if (b.k === 't') out.push(tbl(b.cols, b.rows, { cap: b.cols.join(', ') }));
+    });
+    return out;
+  }
+  function sub(title, kids, open) {
+    var d = h('details', { cls: 'rv-disc rv-ld' }, [h('summary', { text: title })].concat(kids));
+    if (open) d.open = true;
+    return d;
+  }
+  var LIBSEC = [
+    ['overview', 'Master Overview of All 22 Chapters', 'One row per chapter: how each approach summarizes the chapter’s theme.', function (L) {
+      var o = L.overview, k = [];
+      var dl = h('dl', { cls: 'rv-vdl rv-lens' });
+      SCHOOLS.forEach(function (s, i) { dl.appendChild(h('div', { cls: 'rv-vi rv-s-' + SCLASS[s] }, [h('dt', null, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), s]), h('dd', { text: o.lens[i] })])); });
+      k.push(h('h5', { text: 'The four approaches in brief' })); k.push(dl);
+      k.push(h('h5', { text: 'Chapter by chapter' }));
+      k.push(tbl(['Chapter and theme'].concat(SCHOOLS), o.rows.map(function (r) { return ['Revelation ' + r.ch + ' (' + r.ref + '): ' + r.theme].concat(r.v); }), { cap: 'Master overview of all 22 chapters' }));
+      return k;
+    }],
+    ['disputed', 'Disputed Passages: Nine Scholars Compared', 'Five of the most debated passages, each set out across nine modern interpreters with the work cited.', function (L) {
+      return L.disputed.map(function (d) {
+        var kids = [h('p', { cls: 'rv-lead', text: d.lead }), h('h5', { text: 'The questions' }), h('ul', { cls: 'rv-lblist' }, d.qs.map(function (q) { return h('li', { text: q }); })), tbl(d.cols, d.rows, { cap: d.title })];
+        return sub(d.title, kids);
+      });
+    }],
+    ['writers', 'Classical and Modern Writers by View', 'Historical and modern interpreters grouped by approach, with key works and emphasis.', function (L) {
+      var k = [h('h5', { cls: 'rv-grp', text: 'Classical and historical writers' })];
+      L.classical.forEach(function (g) { k.push(sub(g.title, [h('p', { cls: 'rv-lead', text: 'Core focus: ' + g.focus }), tbl(g.cols, g.rows, { cap: g.title })])); });
+      k.push(h('h5', { cls: 'rv-grp', text: 'Modern writers' }));
+      L.modern.forEach(function (g) { k.push(sub(g.title, [h('p', { cls: 'rv-lead', text: 'Core focus: ' + g.focus }), tbl(g.cols, g.rows, { cap: g.title })])); });
+      return k;
+    }],
+    ['debates', 'Scholars and Debates Across the Four Views', 'For each approach: its core premise, key proponents, and where its own interpreters agree and disagree.', function (L) {
+      var D = L.debates, k = [];
+      D.views.forEach(function (v) {
+        var kids = [h('p', { cls: 'rv-lead', text: 'Core premise: ' + v.premise }), h('h5', { text: 'Classical and historical proponents' }), h('ul', { cls: 'rv-lblist' }, v.proponents.map(function (x) { return h('li', { text: x }); })),
+          h('div', { cls: 'rv-agdis' }, [
+            h('div', { cls: 'rv-ag' }, [h('h5', { text: v.agreeH }), h('ul', { cls: 'rv-lblist' }, v.agree.map(function (x) { return h('li', { text: x }); }))]),
+            h('div', { cls: 'rv-ag' }, [h('h5', { text: v.disH }), h('ul', { cls: 'rv-lblist' }, v.disagree.map(function (x) { return h('li', { text: x }); }))])])];
+        k.push(sub(v.title, kids));
+      });
+      k.push(sub(D.summaryTitle, [h('ul', { cls: 'rv-lblist' }, D.summary.map(function (x) { return h('li', { text: x }); }))]));
+      return k;
+    }],
+    ['symbols', 'Symbol Dictionary', 'Revelation’s major symbols, with how each approach reads them and the Right Division reading alongside.', function (L) {
+      return [h('p', { cls: 'rv-lead', text: 'The last column belongs to a separate reading, Right Division / Acts Overlap, described in the section below. It is not one of the four approaches.' }),
+        tbl(['Symbol and reference'].concat(SCHOOLS).concat(['Right Division']), L.symbols.map(function (s) { return [s.sym + (s.ref ? ' (' + s.ref + ')' : '')].concat(s.v).concat([s.rd]); }), { cap: 'Symbol dictionary' })];
+    }],
+    ['rd', 'A Separate Reading: Right Division and the Acts Overlap', 'How a distinct dispensational reading places Revelation. It is not one of the four approaches and is shown on its own.', function (L) {
+      var R = L.rd;
+      return [h('p', { cls: 'rv-lead', text: 'The four approaches above differ on timing and method. This section sets out a different kind of reading: one that places Revelation under Israel’s prophetic program, distinct from the program given through Paul. It is presented as its own reading and compared point by point with each of the four.' }),
+        sub('Right Division compared with the four views', blocksOut(R.overlap)),
+        sub('The seven churches (Revelation 2–3)', blocksOut(R.churches)),
+        sub('Revelation 4–22', blocksOut(R.late))];
+    }]
+  ];
+  function initLib() {
+    var host = document.getElementById('rv-lib-app'); if (!host) return;
+    var done = {}, libp = null;
+    LIBSEC.forEach(function (S) {
+      var body = h('div', { cls: 'rv-lbody' });
+      var d = h('details', { cls: 'rv-disc rv-libsec', id: 'rv-lib-' + S[0] }, [h('summary', { text: S[1] }), h('p', { cls: 'rv-lead rv-libsub', text: S[2] }), body]);
+      d.addEventListener('toggle', function () {
+        if (!d.open || done[S[0]]) return;
+        body.textContent = 'Loading…';
+        loadAsset('RVLIB', null, 'assets/rv/lib.js').then(function (L) {
+          body.textContent = ''; S[3](L).forEach(function (n) { body.appendChild(n); }); done[S[0]] = 1;
+        }, function () { body.textContent = 'This section could not be loaded. Please reload the page.'; });
+      });
+      host.appendChild(d);
+    });
+  }
+  initLib();
+
   /* ---------- sources ---------- */
   function sourcesPanel() {
     var hid = id('h');
-    var det = h('details', { cls: 'rv-disc rv-srcs' }, [h('summary', { text: 'Sources for This Chapter' })]);
+    var det = h('details', { cls: 'rv-disc rv-srcs' }, [h('summary', { text: 'View Full Chapter Bibliography' })]);
     var order = SCHOOLS.concat(['text']);
     order.forEach(function (s) {
       var rows = cur.sources.filter(function (x) { return x.school === s; });
@@ -528,7 +674,7 @@
       det.appendChild(ul);
     });
     var sec = h('section', { cls: 'rv-panel rv-sources', 'aria-labelledby': hid });
-    sec.appendChild(h('h4', { id: hid, text: 'Sources' }));
+    sec.appendChild(h('h4', { id: hid, text: 'Full Chapter Bibliography' }));
     sec.appendChild(det);
     return sec;
   }
