@@ -373,7 +373,26 @@
   /* passage-by-passage: every group shows all four views */
   var LVL = { EXACT: 'Direct treatment', MULTI: 'Direct treatment of these elements', GROUP: 'Broader treatment of this passage', CHAPTER_APPLIED: 'Reading applied from the chapter treatment', NO_SEPARATE_TREATMENT: 'Source coverage' };
   var LCODE = { EXACT: 'EXACT', MULTI: 'MULTI', GROUP: 'GROUP' };
+  function vrng(s) {
+    var m = /^(\d+):(\d+)(?:-(?:(\d+):)?(\d+))?$/.exec(String(s).replace(/\u2013/g, '-').trim());
+    if (!m) return null;
+    var c = +m[1], a = +m[2];
+    return m[4] == null ? [c, a, c, a] : [c, a, m[3] ? +m[3] : c, +m[4]];
+  }
+  function ovRows(span) {
+    var rows = window.RVV && window.RVV[cur.n], sp = vrng(span), out = [];
+    if (!rows || !sp) return out;
+    rows.forEach(function (r) {
+      var q = vrng(r.r);
+      if (q && (sp[0] < q[2] || (sp[0] === q[2] && sp[1] <= q[3])) && (q[0] < sp[2] || (q[0] === sp[2] && q[1] <= sp[3]))) out.push(r);
+    });
+    return out;
+  }
   function renderDrill() {
+    if (cur && !(window.RVV && window.RVV[cur.n])) {
+      var nn = cur.n;
+      loadAsset('RVV', nn, 'assets/rv/vv-' + (nn < 10 ? '0' : '') + nn + '.js').then(function () { if (cur && cur.n === nn) renderDrill(); }, function () {});
+    }
     var det = state.depth === 'detailed';
     var list = state.view === 'all' ? SCHOOLS : [cap(state.view)];
     Array.prototype.forEach.call(root.querySelectorAll('.rv-group'), function (li) {
@@ -384,7 +403,7 @@
       var hid = id('vt');
       var wrap = h('div', { cls: 'rv-vt' + (list.length === 1 ? ' rv-vt1' : ''), role: 'group', 'aria-labelledby': hid });
       wrap.appendChild(h('h6', { id: hid, cls: 'rv-vth', text: list.length === 1 ? 'How the ' + list[0] + ' View Addresses This Passage' : 'How the Views Address This Passage' }));
-      if (list.length === 4 && SCHOOLS.every(function (s) { return g.vt[s].l === 'NO_SEPARATE_TREATMENT'; })) {
+      if (!(window.RVV && window.RVV[cur.n]) && list.length === 4 && SCHOOLS.every(function (s) { return g.vt[s].l === 'NO_SEPARATE_TREATMENT'; })) {
         /* all four slots lack separate treatment: one shared notice, the four statuses kept in a disclosure */
         var sh = h('div', { cls: 'rv-shared' });
         sh.appendChild(h('p', { cls: 'rv-sh-t', text: 'No separate treatment of this passage was verified in the selected sources for any of the four views.' }));
@@ -403,7 +422,15 @@
         var item = h('div', { cls: 'rv-vti rv-s-' + c + (ns ? ' rv-ns' : '') });
         item.appendChild(h('dt', null, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), s]));
         var dd = h('dd');
-        if (ns) {
+        var orows = ns ? ovRows(g.span) : [];
+        if (ns && orows.length) {
+          item.className = 'rv-vti rv-s-' + c + ' rv-ov';
+          orows.forEach(function (r) {
+            var i = SCHOOLS.indexOf(s);
+            dd.appendChild(h('p', { cls: 'rv-vtx' }, [orows.length > 1 ? h('b', { text: r.r + ' ' }) : null, r.v[i]]));
+          });
+          dd.appendChild(h('p', { cls: 'rv-vtm rv-ovn', text: 'Overview summary of this approach. Not tied to a verified source for this passage.' }));
+        } else if (ns) {
           dd.appendChild(h('p', { cls: 'rv-vtx rv-vtns' }, [
             h('span', { cls: 'rv-nsl', text: t.t }),
             h('span', { cls: 'rv-nss', 'aria-hidden': 'true', text: 'No separate treatment verified in the sources used here.' })
@@ -466,7 +493,7 @@
     var one = v.used.length === 1;
     var scope = 'This chapter\u2019s ' + sc + ' reading is based on ' + (one ? 'one directly verified source' : v.used.length + ' directly verified sources') + '. ';
     if (!one && v.variations.length) scope += 'Where they differ, the variation is preserved in the comparison. ';
-    scope += 'Other ' + sc + ' interpretations may differ. Passages without a verified treatment are marked.';
+    scope += 'Other ' + sc + ' interpretations may differ. Where a passage has no verified treatment, the card shows a summary from the verse-by-verse overview and labels it as such.';
     var box = h('dl', { cls: 'rv-srcrec' });
     [['Sources represented', names.join(', ')], [works.length === 1 ? 'Work' : 'Works', works.join('; ')], ['Scope', scope]].forEach(function (r) {
       if (!r[1]) return;
