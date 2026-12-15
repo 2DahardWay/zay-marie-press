@@ -2,15 +2,30 @@
 """Builds the per-chapter data files for "How the Four Views Read Revelation".
 
 Usage (from the repo root):
-    python3 -I build-tools/eschatology-revelation-views/build.py <path to revelation-four-views-production-data-v1.2.json>
+    python3 -I build-tools/eschatology-revelation-views/build.py <path to revelation-four-views-production-data-v1.3.json>
 
 Writes assets/rv/rv-01.js ... rv-22.js (one script per chapter, each sets window.RV[N]).
 
-The source of truth is Production Dataset v1.2 (see make_v1_2.py and v1.1-to-v1.2-change-log.md). This script performs NO
+The source of truth is Production Dataset v1.3 (v1.2 plus the passage-view layer; see make_v1_2.py, v1.1-to-v1.2-change-log.md and build_v13.py). This script performs NO
 editorial cleanup: strings are copied as they are in v1.2. The only transform is reshaping, and removing the leading word
 "Revelation " from verse spans (the page prints "Revelation" itself). Internal metadata, claim ids and inventory ids are not
 copied into the chapter files. Presentation transforms (capitalising a fragment, adding punctuation) are in rv-views.js.
 """
+import re as _re
+_NM = _re.compile(r'Russell|Gentry|Stuart|Chilton|Barnes|Newton|Walvoord|Ironside|Hoeksema|Hendriksen')
+def _clean_conn(items):
+    """View-first rule: no scholar names in reader-facing connection lines. Name parentheticals are
+    removed; a clause that still names a scholar is dropped; an item left empty is dropped."""
+    out = []
+    for t in items:
+        t = _re.sub(r'\s*\([^()]*\)', lambda m: '' if _NM.search(m.group(0)) else m.group(0), t)
+        parts = [x.strip() for x in t.split(';')]
+        parts = [x for x in parts if x and not _NM.search(x)]
+        t = '; '.join(parts).strip()
+        if t and len(t) > 25:
+            out.append(t if t.endswith('.') else t + '.')
+    return out
+
 import json, re, sys, os, collections
 
 SRC = sys.argv[1]
@@ -34,6 +49,17 @@ for ch in d['chapters']:
         o = {'t': cl['text'], 'p': cl['mappingPrecision'], 'g': cl['groupIds']}
         return o
 
+    def group(g, ch=ch):
+        o = {'id': g['groupId'], 'title': g['title'], 'span': re.sub(r'^Revelation\s+', '', g['verseSpan']), 'summary': g['textSummary']}
+        vt = g.get('viewTreatments')
+        if vt:
+            nm = {x['sourceId']: x['shortName'] for x in ch['chapterSources']}
+            o['vt'] = {}
+            for s in SCHOOLS:
+                t = vt[s.lower()]
+                o['vt'][s] = {'t': t['text'], 'l': t['evidenceLevel'], 'v': t['variationPresent'], 'n': t['sourceCoverageNote'], 's': [nm[i] for i in t['sourceIds'] if i in nm]}
+        return o
+
     views = {}
     for s in SCHOOLS:
         v = ch['views'][s]
@@ -53,14 +79,14 @@ for ch in d['chapters']:
     out = {
         'n': n,
         'label': ch['chapterLabel'],
-        'groups': [{'id': g['groupId'], 'title': g['title'], 'span': re.sub(r'^Revelation\s+', '', g['verseSpan']), 'summary': g['textSummary']} for g in ch['groups']],
+        'groups': [group(g, ch) for g in ch['groups']],
         'states': [dict(item(c), t=c['text']) for c in ch['textExplicitlyStates']],
         'withholds': [c['text'] for c in ch['textExplicitlyWithholds']],
         'tdns': [c['text'] for c in ch['textDoesNotSpecify']],
         'overlap': [c['text'] for c in ch['pointsOfOverlap']],
         'differ': [c['text'] for c in ch['whereInterpretersDiffer']],
-        'conn': {'textual': [t for t in ch['chapterConnections']['textual']],
-                 'structural': [t for t in ch['chapterConnections']['interpretiveStructural']]},
+        'conn': {'textual': _clean_conn(ch['chapterConnections']['textual']),
+                 'structural': _clean_conn(ch['chapterConnections']['interpretiveStructural'])},
         'views': views,
         'sources': [{'school': x['school'], 'short': x['shortName'], 'cit': x['citation']} for x in ch['chapterSources']],
     }

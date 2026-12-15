@@ -212,8 +212,8 @@
 
     /* I. connections */
     var ck = [];
-    if (d.conn.textual.length) ck.push(h('h5', { text: 'Textual Connections' }), h('p', { cls: 'rv-lead', text: 'Links the text of the chapter itself makes to other passages.' })), ck.push.apply(ck, paras(d.conn.textual));
-    if (d.conn.structural.length) ck.push(h('h5', { text: 'Interpretive Structural Connections' }), h('p', { cls: 'rv-lead', text: 'How interpreters relate this chapter to the rest of the book. These are readings of the structure, not statements of the text.' })), ck.push.apply(ck, paras(d.conn.structural));
+    if (d.conn.textual.length) ck.push(h('h5', { text: 'Textual Connections' }), h('p', { cls: 'rv-lead', text: 'Links the text of the chapter itself makes to other passages.' })), ck.push.apply(ck, paras(d.conn.textual, 'rv-tpara'));
+    if (d.conn.structural.length) ck.push(h('h5', { cls: 'rv-conn-i', text: 'Interpretive Structural Connections' }), h('p', { cls: 'rv-lead', text: 'How interpreters relate this chapter to the rest of the book. These are readings of the structure, not statements of the text.' })), ck.push.apply(ck, paras(d.conn.structural, 'rv-ipara'));
     if (ck.length) b.appendChild(panel('Chapter Connections', ck, 'rv-conn'));
 
     /* J. sources */
@@ -230,20 +230,27 @@
     renderCards(); renderDrill();
   }
 
+  var SCH_RE = /(Preterist|Historicist|Futurist|Idealist)/;
   function diffCard(t) {
-    var q = null, alts = null;
-    if (t.indexOf(' / ') > -1) {
-      var m = t.match(/^(.+?[?.]["”]?)\s+(?=[A-Z"“])/);
-      if (m) { q = m[1]; alts = t.slice(m[0].length).split(' / '); }
+    var c = h('div', { cls: 'rv-diff' }), ci = t.indexOf(': ');
+    var head = ci > 0 ? t.slice(0, ci) : '', body = ci > 0 ? t.slice(ci + 2).replace(/\.$/, '') : '';
+    var hm = /^(.+?) (is|are) read in /.exec(head);
+    if (hm) {
+      var parts = body.split(/;\s+(?=(?:the|a|one|another)\b[^;]*?\b(?:Preterist|Historicist|Futurist|Idealist)\b)/), rows = [], ok = true;
+      if (parts.length === 1 && !SCH_RE.test(parts[0])) { var hs = SCH_RE.exec(head); if (hs) parts[0] = 'the ' + hs[1] + ' readings: ' + parts[0]; }
+      parts.forEach(function (p) {
+        var sm = SCH_RE.exec(p); if (!sm) { ok = false; return; }
+        rows.push([sm[1], p.charAt(0).toUpperCase() + p.slice(1)]);
+      });
+      if (ok && rows.length) {
+        var subj = hm[1], q = /^The /.test(subj) ? 'How ' + hm[2] + ' the ' + subj.slice(4).replace(/^./, function (c) { return c; }) + ' read?' : subj + ' — how is it read?';
+        c.appendChild(h('h6', { cls: 'rv-q', text: q }));
+        var dl = h('dl', { cls: 'rv-dr' });
+        rows.forEach(function (r) { dl.appendChild(h('div', { cls: 'rv-drow rv-s-' + SCLASS[r[0]] }, [h('dt', null, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), r[0]]), h('dd', { text: r[1] })])); });
+        c.appendChild(dl); return c;
+      }
     }
-    var c = h('div', { cls: 'rv-diff' });
-    if (alts && alts.length > 1) {
-      c.appendChild(h('p', { cls: 'rv-q', text: q }));
-      var ul = h('ul', { cls: 'rv-alts' });
-      alts.forEach(function (a) { ul.appendChild(h('li', { text: a })); });
-      c.appendChild(ul);
-    } else c.appendChild(h('p', { text: t }));
-    return c;
+    c.appendChild(h('p', { text: t })); return c;
   }
 
   /* ---------- compare ---------- */
@@ -280,14 +287,31 @@
     renderCards(); renderDrill();
   }
 
+  var STAT = window.__rvStat = { cut: 0, kept: 0 };
+  function shorten(t, det) {
+    if (det) return { t: t, cut: false };
+    var p = t.split(/(?<=[.?!])\s+(?=[A-Z"“])/);
+    if (p.length <= 2) return { t: t, cut: false };
+    if (/\b(another|other|differ|divide|diverge)\b/i.test(t)) { STAT.kept++; return { t: t, cut: false }; }
+    STAT.cut++; return { t: p.slice(0, 2).join(' '), cut: true };
+  }
   function schoolCard(s) {
     var v = cur.views[s], det = state.depth === 'detailed';
     var hid = id('h'), c = SCLASS[s];
     var card = h('section', { cls: 'rv-card rv-s-' + c, 'aria-labelledby': hid });
     card.appendChild(h('h5', { id: hid }, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), s]));
     card.appendChild(h('p', { cls: 'rv-lab', text: 'Reading represented here' }));
-    paras(v.reading).forEach(function (p) { card.appendChild(p); });
-    if (v.single) card.appendChild(h('p', { cls: 'rv-single', text: 'This chapter’s reading represented here is based on one directly verified interpreter.' }));
+    var lines = v.reading.slice(), moreN = 0;
+    if (!det && lines.length > 3) { moreN = lines.length - 3; lines = lines.slice(0, 3); }
+    var kp = h('ul', { cls: 'rv-kp' });
+    lines.forEach(function (t) {
+      var r = shorten(t, det), m = /^((?:\d+:)?\d+(?:[–-]\d+)?(?::\d+)?):\s+(.*)$/.exec(r.t);
+      kp.appendChild(h('li', null, m ? [h('b', { cls: 'rv-vref', text: m[1] }), ' ' + m[2]] : [r.t]));
+      if (r.cut) moreN += 0;
+    });
+    card.appendChild(kp);
+    if (!det && moreN > 0) card.appendChild(h('p', { cls: 'rv-moredet', text: moreN + ' more passage ' + (moreN === 1 ? 'reading is' : 'readings are') + ' shown in Detailed, and every passage above shows this view.' }));
+    if (v.single) card.appendChild(h('p', { cls: 'rv-single', text: 'The ' + s + ' reading represented here rests on one directly checked source; see Sources & Scope.' }));
     if (v.variations.length) {
       if (det) {
         card.appendChild(h('p', { cls: 'rv-lab', text: 'Variations Within This View' }));
@@ -318,30 +342,45 @@
     box.textContent = '';
     var list = state.view === 'all' ? SCHOOLS : [cap(state.view)];
     box.className = 'rv-cards' + (state.view === 'all' ? ' rv-all' : ' rv-one');
+    if (state.view !== 'all') box.appendChild(h('p', { cls: 'rv-viewnote', text: 'Showing the ' + cap(state.view) + ' view only. The chapter’s text is unchanged.' }));
     list.forEach(function (s) { box.appendChild(schoolCard(s)); });
   }
-  /* element-level drilldown: only claims mapped to a group (exact, multi or group level) */
+  /* passage-by-passage: every group shows all four views */
+  var LVL = { EXACT: 'Direct treatment', MULTI: 'Direct treatment of these elements', GROUP: 'Broader treatment of this passage', CHAPTER_APPLIED: 'Reading applied from the chapter treatment', NO_SEPARATE_TREATMENT: 'Source coverage' };
+  var LCODE = { EXACT: 'EXACT', MULTI: 'MULTI', GROUP: 'GROUP' };
   function renderDrill() {
     var det = state.depth === 'detailed';
-    var by = {};
-    if (det) {
-      var list = state.view === 'all' ? SCHOOLS : [cap(state.view)];
-      list.forEach(function (s) {
-        cur.views[s].precise.forEach(function (c) {
-          c.g.forEach(function (g) { (by[g] = by[g] || []).push({ s: s, c: c }); });
-        });
-      });
-    }
+    var list = state.view === 'all' ? SCHOOLS : [cap(state.view)];
     Array.prototype.forEach.call(root.querySelectorAll('.rv-group'), function (li) {
       var box = li.querySelector('.rv-drill'); box.textContent = '';
-      var items = by[li.getAttribute('data-gid')];
-      if (!items) return;
-      var ul = h('ul', { cls: 'rv-dl' });
-      items.forEach(function (x) {
-        var scope = (x.c.p === 'GROUP_LEVEL') ? 'Addresses this section as a whole' : 'Addresses specific verses in this section';
-        ul.appendChild(h('li', { cls: 'rv-s-' + SCLASS[x.s] }, [h('b', { text: x.s + '. ' }), x.c.t, h('span', { cls: 'rv-ref', text: ' (' + scope + ')' })]));
+      var gid = li.getAttribute('data-gid'), g = null;
+      cur.groups.forEach(function (x) { if (x.id === gid) g = x; });
+      if (!g || !g.vt) return;
+      var hid = id('vt');
+      var wrap = h('div', { cls: 'rv-vt' + (list.length === 1 ? ' rv-vt1' : ''), role: 'group', 'aria-labelledby': hid });
+      wrap.appendChild(h('h6', { id: hid, cls: 'rv-vth', text: list.length === 1 ? 'How the ' + list[0] + ' View Addresses This Passage' : 'How the Views Address This Passage' }));
+      var dl = h('dl', { cls: 'rv-vtl' });
+      list.forEach(function (s) {
+        var t = g.vt[s], c = SCLASS[s], ns = t.l === 'NO_SEPARATE_TREATMENT';
+        var item = h('div', { cls: 'rv-vti rv-s-' + c + (ns ? ' rv-ns' : '') });
+        item.appendChild(h('dt', null, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), s]));
+        var dd = h('dd');
+        if (ns) {
+          dd.appendChild(h('p', { cls: 'rv-vtx rv-vtns' }, [
+            h('span', { cls: 'rv-nsl', text: t.t }),
+            h('span', { cls: 'rv-nss', 'aria-hidden': 'true', text: 'No separate treatment verified in the sources used here.' })
+          ]));
+        } else {
+          var sr = shorten(t.t, det);
+          dd.appendChild(h('p', { cls: 'rv-vtx', text: sr.t }));
+          if (sr.cut) dd.appendChild(h('p', { cls: 'rv-vtm', text: 'Fuller wording in Detailed.' }));
+          if (t.n === 'BROAD') dd.appendChild(h('p', { cls: 'rv-vtm', text: 'Broader chapter reading applied here.' }));
+          if (det && t.s.length) dd.appendChild(h('p', { cls: 'rv-vtm', text: 'Sources for this passage: ' + t.s.join(', ') }));
+          if (det && t.n && t.n !== 'BROAD') dd.appendChild(h('p', { cls: 'rv-vtm', text: t.n }));
+        }
+        item.appendChild(dd); dl.appendChild(item);
       });
-      box.appendChild(h('div', { cls: 'rv-dwrap' }, [h('p', { cls: 'rv-lab', text: 'How the views address this passage' }), ul]));
+      wrap.appendChild(dl); box.appendChild(wrap);
     });
   }
 

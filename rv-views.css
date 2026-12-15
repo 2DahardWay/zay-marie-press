@@ -73,3 +73,59 @@
 .rv-rad input:checked+span::before{content:"\2713\00a0"}
 /* same visible focus ring as the rest of the page for disclosure summaries and the chapter select */
 #rv-app summary:focus-visible,#rv-app .rv-sel:focus-visible{outline:3px solid #f1bf42;outline-offset:2px}
+/* passage-by-passage: How the Views Address This Passage */
+.rv-vt{margin:14px 0 0;padding-top:12px;border-top:1px solid #e6e0d0}
+.rv-vth{margin:0 0 10px;font:700 .78rem Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7a5410}
+.rv-vtl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rv-vti{margin:0;padding:10px 12px;background:#faf8f1;border:1px solid #e6e0d0;border-left:4px solid #1b3350;min-width:0;overflow-wrap:anywhere}
+.rv-vti dt{display:flex;align-items:center;gap:8px;font:700 .95rem Arial,sans-serif;color:#143823;margin:0 0 4px}
+.rv-vti dd{margin:0}
+.rv-vtx{margin:0 0 5px!important;font-size:.93rem;line-height:1.5}
+.rv-vtns{color:#4a4a4a;font-style:italic}
+.rv-vtm{margin:0 0 3px!important;font:.76rem Arial,sans-serif!important;color:#6a6454}
+.rv-vti.rv-s-pre{border-left-color:#8a6212}.rv-vti.rv-s-fut{border-left-color:#176b3a}.rv-vti.rv-s-ide{border-left-color:#3b6e91}
+.rv-groups{grid-template-columns:minmax(0,1fr)}
+@media(max-width:700px){.rv-vtl{grid-template-columns:minmax(0,1fr)}}
+.rv-vti{border-top-color:#e6e0d0!important}
+
+.rv-vt1 .rv-vtl{grid-template-columns:minmax(0,1fr)}
+.rv-nss{display:none}
+@media (max-width:600px){.rv-nsl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.rv-nss{display:inline}.rv-vtns{position:relative}}
+
+.rv-viewnote{grid-column:1/-1;margin:0 0 .6rem;font-size:.92rem;font-style:italic;color:#3b4a44}
+
+/* ---- final visual refinement ---- */
+/* passage hierarchy: title, span, summary dominate; view mini-cards are quieter */
+.rv-group h5{font-size:1.12rem;color:#143823}
+.rv-span{font-size:.82rem}
+.rv-group>p{font-size:1.02rem;line-height:1.55;color:#1d261f}
+.rv-vt{margin-top:12px;padding-top:10px}
+.rv-vth{font-size:.72rem;color:#6b5a30}
+.rv-vti{padding:8px 11px;background:#fbfaf6}
+.rv-vti dt{font-size:.88rem;margin:0 0 2px}
+.rv-vtx{font-size:.88rem!important;line-height:1.45}
+/* no-separate-treatment: intentional, quiet, not an error */
+.rv-vti.rv-ns{background:#f7f6f1;border-color:#e8e4d6;border-left:3px dotted #b9b29b;padding:6px 11px}
+.rv-vti.rv-ns dt{font-weight:600;color:#55584f;font-size:.84rem;margin:0}
+.rv-vti.rv-ns .rv-vtx{font-size:.8rem!important;font-style:italic;color:#55584f;margin:2px 0 0!important}
+.rv-vti.rv-ns .rv-dot{opacity:.55}
+.rv-vt1 .rv-vti dt{display:none}
+/* school cards: key points */
+.rv-kp{margin:0 0 8px;padding:0;list-style:none}
+.rv-kp li{margin:0 0 7px;padding-left:0;font-size:.95rem;line-height:1.5}
+.rv-vref{font:700 .8rem Arial,sans-serif;color:#7a5410;margin-right:4px;white-space:nowrap}
+.rv-moredet{margin:0 0 8px!important;font-size:.84rem!important;color:#4d5a50;font-style:italic}
+/* where interpreters differ: question first */
+.rv-diff .rv-q{font:700 1.02rem Georgia,serif;color:#143823;margin:0 0 10px!important}
+.rv-dr{margin:0;display:grid;gap:7px}
+.rv-drow{padding:7px 10px;background:#f6f7f2;border-left:4px solid #1b3350;min-width:0}
+.rv-drow.rv-s-pre{border-left-color:#8a6212}.rv-drow.rv-s-fut{border-left-color:#176b3a}.rv-drow.rv-s-ide{border-left-color:#3b6e91}
+.rv-drow dt{display:flex;align-items:center;gap:7px;font:700 .85rem Arial,sans-serif;color:#143823;margin:0 0 1px}
+.rv-drow dd{margin:0;font-size:.9rem;line-height:1.5}
+/* connections: textual vs interpretive */
+.rv-tpara{border-left:3px solid #176b3a;padding-left:10px}
+.rv-conn-i{margin-top:18px!important;padding:6px 10px;background:#eef3f7;border-left:4px solid #3b6e91;color:#1b3350}
+.rv-ipara{border-left:3px dashed #3b6e91;padding-left:10px;font-style:italic}
+.rv-viewnote{font-size:.86rem;color:#4d5a50}
+@media(max-width:900px){.rv-vtl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.rv-vtl{grid-template-columns:minmax(0,1fr)}.rv-vt1 .rv-vtl{grid-template-columns:minmax(0,1fr)}}
