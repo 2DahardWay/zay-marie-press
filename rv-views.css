@@ -255,3 +255,5 @@ body.rvr{margin:0;background:radial-gradient(circle at 50% 0,#12213a 0,var(--nav
 .rv-rangelink{font-weight:700}
 
 .rv-vti.rv-ov{border-style:solid}.rv-ovn{font-style:italic}
+.rv-dnote{margin:8px 0 4px;font-size:.8rem}
+.rv-dr-ov .rv-drow{border-left-style:solid}.rv-dr-ov .rv-dx{margin:0 0 4px;font-size:.9rem;line-height:1.5}.rv-dr-ov .rv-dx:last-child{margin-bottom:0}

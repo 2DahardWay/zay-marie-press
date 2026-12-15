@@ -229,7 +229,7 @@
     /* H. differ */
     if (d.differ.length) {
       var dl = h('div', { cls: 'rv-diffs' });
-      d.differ.forEach(function (t) { dl.appendChild(diffCard(t)); });
+      d.differ.forEach(function (t, i) { dl.appendChild(diffCard(t, d.n + ':' + i)); });
       put('differ', panel('Where Interpreters Differ', [h('p', { cls: 'rv-lead', text: 'Each question below is one the sources answer differently. The answers are listed as the sources give them; none is marked as correct.' }), dl], 'rv-differ'));
     }
 
@@ -255,7 +255,39 @@
   }
 
   var SCH_RE = /(Preterist|Historicist|Futurist|Idealist)/;
-  function diffCard(t) {
+  /* verses each "Where Interpreters Differ" question concerns (chapter:index), used to fill missing views from the verse-by-verse overview */
+  var DSPAN = {
+    '2:0':'2:1 2:7','3:0':'3:10','3:1':'3:1','4:0':'4:4','4:1':'4:2-3','4:2':'4:5','4:3':'4:1','4:4':'4:6-8',
+    '6:2':'6:9-11','6:4':'6:15-17','7:2':'7:14','7:3':'7:1-3','8:0':'8:1-2','8:2':'8:3-5','8:3':'8:10-11',
+    '9:1':'9:1-3','9:2':'9:13-19','10:2':'10:5-7','11:0':'11:1-2','11:1':'11:2-3','11:3':'11:7-10',
+    '12:0':'12:1-2','12:2':'12:6','12:3':'12:7-9','12:4':'12:13-17','13:1':'13:3-4','13:3':'13:18',
+    '14:1':'14:1-5','14:2':'14:6-7','14:3':'14:14-20','15:0':'15:1','15:1':'15:1','16:1':'16:1-2','16:2':'16:12-16',
+    '16:3':'16:17-21','17:2':'17:11','17:4':'17:15-18','18:1':'18:4-5','18:2':'18:11-19','18:3':'18:21-24',
+    '19:1':'19:11-13','19:2':'19:19-21','19:3':'19:14-16','20:1':'20:1-3','20:2':'20:4-6','20:3':'20:4-6',
+    '20:4':'20:7-10','20:5':'20:11-13','21:0':'21:1-2','21:2':'21:15-21','21:3':'21:12-14','21:4':'21:22-27',
+    '21:5':'21:1-2','22:0':'22:1-2','22:1':'22:1-2','22:3':'22:12-15','22:4':'22:16-17','22:5':'22:8-9'
+  };
+  function fillDiff(box, key, have) {
+    var sp = DSPAN[key]; if (!sp) return;
+    var n = cur.n, missing = SCHOOLS.filter(function (s) { return have.indexOf(s) < 0; });
+    if (!missing.length) return;
+    function go() {
+      if (!cur || cur.n !== n || !window.RVV || !window.RVV[n]) return;
+      var rows = []; sp.split(' ').forEach(function (p) { ovRows(p).forEach(function (r) { if (rows.indexOf(r) < 0) rows.push(r); }); });
+      if (!rows.length) return;
+      var dl = h('dl', { cls: 'rv-dr rv-dr-ov' });
+      missing.forEach(function (s) {
+        var i = SCHOOLS.indexOf(s), dd = h('dd');
+        rows.forEach(function (r) { if (r.v[i]) dd.appendChild(h('p', { cls: 'rv-dx' }, [rows.length > 1 ? h('b', { text: r.r + ' ' }) : null, r.v[i]])); });
+        dl.appendChild(h('div', { cls: 'rv-drow rv-ovrow rv-s-' + SCLASS[s] }, [h('dt', null, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), s]), dd]));
+      });
+      box.appendChild(h('p', { cls: 'rv-vtm rv-ovn rv-dnote', text: 'Added from the verse-by-verse overview (' + rows.map(function (r) { return r.r; }).join(', ') + '). Not tied to a verified source for this question.' }));
+      box.appendChild(dl);
+    }
+    if (window.RVV && window.RVV[n]) go();
+    else loadAsset('RVV', n, 'assets/rv/vv-' + (n < 10 ? '0' : '') + n + '.js').then(go, function () {});
+  }
+  function diffCard(t, key) {
     var c = h('div', { cls: 'rv-diff' }), ci = t.indexOf(': ');
     var head = ci > 0 ? t.slice(0, ci) : '', body = ci > 0 ? t.slice(ci + 2).replace(/\.$/, '') : '';
     var hm = /^(.+?) (is|are) read in /.exec(head);
@@ -272,10 +304,11 @@
         var dl = h('dl', { cls: 'rv-dr' });
         rows = rows.map(function (r, i) { return [r, i]; }).sort(function (a, b) { return (SCHOOLS.indexOf(a[0][0]) - SCHOOLS.indexOf(b[0][0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
         rows.forEach(function (r) { dl.appendChild(h('div', { cls: 'rv-drow rv-s-' + SCLASS[r[0]] }, [h('dt', null, [h('span', { cls: 'rv-dot', 'aria-hidden': 'true' }), r[0]]), h('dd', { text: r[1] })])); });
-        c.appendChild(dl); return c;
+        c.appendChild(dl); fillDiff(c, key, rows.map(function (r) { return r[0]; })); return c;
       }
     }
-    c.appendChild(h('p', { text: t })); return c;
+    c.appendChild(h('p', { text: t }));
+    fillDiff(c, key, SCHOOLS.filter(function (x) { return t.indexOf(x) >= 0; })); return c;
   }
 
   /* ---------- compare ---------- */
