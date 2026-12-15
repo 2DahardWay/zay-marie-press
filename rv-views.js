@@ -69,6 +69,70 @@
   }
 
   /* ---------- shell ---------- */
+
+  /* topic finder */
+  var TOPICS = null, TOPICS_LOADING = false;
+  function stemW(w) { return w.replace(/(ing|ed|es|s)$/, ''); }
+  function toks(t) { return (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length > 2 || /^\d+$/.test(w); }).map(stemW); }
+  var STOPW = { the: 1, and: 1, how: 1, what: 1, who: 1, are: 1, was: 1, for: 1, did: 1, does: 1, with: 1, that: 1, this: 1, about: 1, read: 1, mean: 1, mea: 1 };
+  function loadTopics(cb) {
+    if (TOPICS) return cb();
+    if (TOPICS_LOADING) { setTimeout(function () { loadTopics(cb); }, 120); return; }
+    TOPICS_LOADING = true;
+    var sc = document.createElement('script'); sc.src = 'assets/rv/topics.js?v=' + (root.getAttribute('data-v') || '');
+    sc.onload = function () { TOPICS = window.RVTOPICS; TOPICS_LOADING = false; cb(); };
+    sc.onerror = function () { TOPICS_LOADING = false; cb(); };
+    document.head.appendChild(sc);
+  }
+  function findTopics(q) {
+    if (!TOPICS) return [];
+    var ql = q.toLowerCase(), extra = '';
+    Object.keys(TOPICS.s).forEach(function (k) { if (ql.indexOf(k) >= 0) extra += ' ' + TOPICS.s[k]; });
+    var qt = toks(q).filter(function (w) { return !STOPW[w]; }), et = toks(extra).filter(function (w) { return !STOPW[w]; });
+    var num = /^\s*(?:rev(?:elation)?\s*)?(\d{1,2})\s*$/i.exec(q);
+    if (!qt.length && !et.length && !num) return [];
+    var res = [];
+    TOPICS.t.forEach(function (e) {
+      var title = toks(e[2]), text = toks(e[3]), sc = 0;
+      qt.forEach(function (w) { if (title.indexOf(w) >= 0) sc += 3; else if (text.indexOf(w) >= 0) sc += 1; });
+      et.forEach(function (w) { if (title.indexOf(w) >= 0) sc += 1.2; else if (text.indexOf(w) >= 0) sc += 0.5; });
+      if (qt.length > 1) { var hit = qt.filter(function (w) { return title.indexOf(w) >= 0 || text.indexOf(w) >= 0; }).length; if (hit < qt.length) sc *= 0.5; }
+      if (num && e[0] === +num[1] && e[1] === 'contains') sc += 2;
+      if (e[1] === 'differ') sc *= 0.9;
+      if (sc > 0) res.push({ e: e, sc: sc });
+    });
+    res.sort(function (a, b) { return b.sc - a.sc || a.e[0] - b.e[0]; });
+    return res.slice(0, 6);
+  }
+  function buildFinder() {
+    var wrap = h('div', { cls: 'rv-find', role: 'search' });
+    var lab = h('label', { cls: 'rv-q', 'for': 'rv-find-in', text: 'Or find a topic' });
+    var inp = h('input', { type: 'search', id: 'rv-find-in', cls: 'rv-find-in', placeholder: 'e.g. 666, millennium, two witnesses, Babylon', autocomplete: 'off', 'aria-controls': 'rv-find-out' });
+    var out = h('ul', { id: 'rv-find-out', cls: 'rv-find-out', 'aria-live': 'polite' });
+    var note = h('p', { cls: 'rv-find-note', id: 'rv-find-note' });
+    wrap.appendChild(lab); wrap.appendChild(inp); wrap.appendChild(note); wrap.appendChild(out);
+    var timer;
+    function run() {
+      out.textContent = ''; note.textContent = '';
+      var q = inp.value.trim(); if (q.length < 2) return;
+      loadTopics(function () {
+        var r = findTopics(q);
+        if (!r.length) { note.textContent = 'No match. Try a chapter number, a symbol such as seals or trumpets, or a name such as Babylon.'; return; }
+        note.textContent = r.length + (r.length === 1 ? ' place' : ' places') + ' to look:';
+        r.forEach(function (x) {
+          var e = x.e, a = h('a', { href: '#revelation-' + e[0] + (e[1] === 'differ' ? '&tab=differ' : ''), text: e[2] });
+          a.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            state.tab = e[1]; go(e[0], { src: a, scroll: true });
+          });
+          out.appendChild(h('li', {}, [a, h('span', { cls: 'rv-find-ch', text: ' Revelation ' + e[0] + (e[1] === 'differ' ? ' · where views differ' : ' · what it contains') })]));
+        });
+      });
+    }
+    inp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 180); });
+    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { inp.value = ''; run(); } });
+    return wrap;
+  }
   function buildShell() {
     root.textContent = '';
     var nav = h('nav', { cls: 'rv-nav', 'aria-label': 'Revelation chapters' });
@@ -83,6 +147,7 @@
     nav.appendChild(h('p', { cls: 'rv-q', id: 'rv-q-ch', text: 'Which chapter?' }));
     nav.appendChild(h('div', { cls: 'rv-navtop' }, [prev, sel, next]));
     nav.appendChild(list);
+    nav.appendChild(buildFinder());
     var status = h('div', { cls: 'rv-sr', id: 'rv-status', role: 'status', 'aria-live': 'polite' });
     var body = h('div', { id: 'rv-body', cls: 'rv-body' });
     root.appendChild(nav); root.appendChild(status);
@@ -122,7 +187,7 @@
       cur = d; render();
       els.body.removeAttribute('aria-busy');
       announce(d.label + ' loaded.');
-      if (o.replace !== false) try { history.replaceState(null, '', '#revelation-' + n); } catch (e) {}
+      if (o.replace !== false) writeHash();
       /* keep keyboard focus; if the control just became disabled, move to its partner */
       if (o.src && o.src.disabled) { (o.src === els.next ? els.prev : els.next).focus(); }
       if (o.focusHeading) { var hd = document.getElementById('rv-ch-h'); if (hd) { hd.focus({ preventScroll: true }); hd.scrollIntoView(); } }
@@ -166,6 +231,13 @@
     var out = { contains: [], insights: [], compare: [], differ: [], conn: [], sources: [] };
     function put(k, node) { if (RES) out[k].push(node); else b.appendChild(node); }
     b.appendChild(h('h3', { id: 'rv-ch-h', cls: 'rv-chh', tabindex: '-1', text: d.label }));
+    var cp = h('button', { type: 'button', cls: 'rv-copy', text: 'Copy link to this view' });
+    cp.addEventListener('click', function () {
+      var u = location.href.split('#')[0] + hashFor(state.ch), done = function () { cp.textContent = 'Link copied'; setTimeout(function () { cp.textContent = 'Copy link to this view'; }, 2200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function () { window.prompt('Copy this link:', u); });
+      else window.prompt('Copy this link:', u);
+    });
+    b.appendChild(h('p', { cls: 'rv-copyp' }, [cp]));
 
     /* B. contains */
     var gl = h('ol', { cls: 'rv-groups' });
@@ -334,7 +406,7 @@
   function controls() {
     var f1 = h('fieldset', { cls: 'rv-fs' }, [h('legend', { text: RES ? 'Which interpretive view?' : 'Compare' })]);
     [['all', 'All Four'], ['Preterist', 'Preterist'], ['Historicist', 'Historicist'], ['Futurist', 'Futurist'], ['Idealist', 'Idealist']].forEach(function (x) {
-      f1.appendChild(radio('rv-view', x[0] === 'all' ? 'all' : x[0].toLowerCase(), x[1], state.view === (x[0] === 'all' ? 'all' : x[0].toLowerCase()), function (v) { state.view = v; renderCards(); renderDrill(); announce('Showing ' + viewName() + ', ' + state.depth + '.'); }));
+      f1.appendChild(radio('rv-view', x[0] === 'all' ? 'all' : x[0].toLowerCase(), x[1], state.view === (x[0] === 'all' ? 'all' : x[0].toLowerCase()), function (v) { state.view = v; writeHash(); renderCards(); renderDrill(); announce('Showing ' + viewName() + ', ' + state.depth + '.'); }));
     });
     var f2 = h('fieldset', { cls: 'rv-fs' }, [h('legend', { text: 'Depth' })]);
     [['overview', 'Overview'], ['detailed', 'Detailed']].forEach(function (x) {
@@ -343,7 +415,7 @@
     return h('div', { cls: 'rv-ctl' }, [f1, f2]);
   }
   function setDepth(v) {
-    state.depth = v;
+    state.depth = v; writeHash();
     var r = root.querySelector('input[name="rv-depth"][value="' + v + '"]'); if (r) r.checked = true;
     renderCards(); renderDrill();
   }
@@ -602,7 +674,7 @@
       panels.appendChild(pn);
     });
     function pick(key, focus) {
-      state.tab = key;
+      state.tab = key; writeHash();
       TABS.forEach(function (t) {
         var tb = bar.querySelector('[data-tab="' + t[0] + '"]'), on = t[0] === key;
         tb.setAttribute('aria-selected', on ? 'true' : 'false'); tb.tabIndex = on ? 0 : -1; tsel.value = key;
@@ -764,15 +836,37 @@
   }
 
   /* ---------- init ---------- */
-  function fromHash() {
-    var m = /^#revelation-(\d{1,2})$/.exec(location.hash || '');
-    return m && +m[1] >= 1 && +m[1] <= TOTAL ? +m[1] : 0;
+  var VIEWS = ['all', 'preterist', 'historicist', 'futurist', 'idealist'], DEPTHS = ['overview', 'detailed'];
+  function parseHash() {
+    var m = /^#revelation-(\d{1,2})((?:&(?:tab|view|depth)=[a-z]+)*)$/.exec(location.hash || '');
+    if (!m || +m[1] < 1 || +m[1] > TOTAL) return null;
+    var r = { n: +m[1] };
+    (m[2] || '').split('&').forEach(function (kv) {
+      if (!kv) return; var p = kv.split('='), v = p[1];
+      if (p[0] === 'tab' && TABS.some(function (t) { return t[0] === v; })) r.tab = v;
+      else if (p[0] === 'view' && VIEWS.indexOf(v) >= 0) r.view = v;
+      else if (p[0] === 'depth' && DEPTHS.indexOf(v) >= 0) r.depth = v;
+    });
+    return r;
+  }
+  function fromHash() { var r = parseHash(); return r ? r.n : 0; }
+  function hashFor(n) {
+    return '#revelation-' + n + (state.tab !== 'contains' ? '&tab=' + state.tab : '') + (state.view !== 'all' ? '&view=' + state.view : '') + (state.depth !== 'overview' ? '&depth=' + state.depth : '');
+  }
+  function writeHash() { try { history.replaceState(null, '', hashFor(state.ch)); } catch (e) {} }
+  function applyHash(r) {
+    if (r.tab) state.tab = r.tab; if (r.view) state.view = r.view; if (r.depth) state.depth = r.depth;
   }
   buildShell();
-  var start = fromHash();
+  var h0 = parseHash(), start = h0 ? h0.n : 0;
+  if (h0) applyHash(h0);
   go(start || 1, { replace: false, scroll: false });
   if (start) setTimeout(function () { var a = document.getElementById(ANCHOR); if (a) a.scrollIntoView(); }, 60);
   window.addEventListener('hashchange', function () {
-    var n = fromHash(); if (n && n !== state.ch) go(n, { replace: false, scroll: true });
+    var r = parseHash(); if (!r) return;
+    var changed = r.n !== state.ch || (r.tab || 'contains') !== state.tab || (r.view || 'all') !== state.view || (r.depth || 'overview') !== state.depth;
+    if (!changed) return;
+    state.tab = r.tab || 'contains'; state.view = r.view || 'all'; state.depth = r.depth || 'overview';
+    go(r.n, { replace: false, scroll: true });
   });
 })();
