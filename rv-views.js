@@ -637,7 +637,8 @@
   function vbvPanel() {
     var n = state.ch, box = h('div', { cls: 'rv-vbv' }, [h('p', { cls: 'rv-lead', text: 'Loading the verse-by-verse overview…' })]);
     var note = h('div', { cls: 'rv-unsrc' }, [h('b', { cls: 'rv-unsrc-k', text: 'An overview, kept apart from the source-checked readings' }),
-      h('p', { text: 'These verse-by-verse summaries describe how each approach is commonly presented, passage by passage. Unlike the Compare the Views tab, they are not tied to individually verified sources, and they do not name interpreters. Use them for orientation, and use Sources & Scope for the source-checked readings. Scripture references are given; read the verses in your own Bible alongside.' })]);
+      h('p', { text: 'These verse-by-verse summaries describe how each approach is commonly presented, passage by passage. Unlike the Compare the Views tab, they are not tied to individually verified sources, and they do not name interpreters. Use them for orientation, and use Sources & Scope for the source-checked readings. Scripture references are given; read the verses in your own Bible alongside.' }),
+      h('p', { cls: 'rv-dlp' }, [h('a', { cls: 'rv-dl', href: 'pdf-viewer.html?f=assets/revelation-four-views-verse-by-verse-overview.pdf', text: 'Download the whole book, all 22 chapters (PDF, 69 pages)' })])]);
     loadAsset('RVV', n, 'assets/rv/vv-' + (n < 10 ? '0' : '') + n + '.js').then(function (rows) {
       box.textContent = '';
       var secNow = null;
