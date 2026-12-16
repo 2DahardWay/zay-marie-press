@@ -5,10 +5,10 @@ import json,html
 D='build-tools/cults-world-religions/'
 data=json.load(open(D+'data.json'))
 DATA=json.dumps(data,ensure_ascii=False).replace('</','<\\/')
-TITLE='Cults and World Religions: 25 Groups Compared with Biblical Christianity | Zay-Marie Press'
-DESC='An interactive side-by-side chart comparing 25 religious groups, cults and world religions with Biblical Christianity on founder, writings, God, Jesus, the Holy Spirit, salvation, death and practice.'
+TITLE='Cults, World Religions & U.S. Denominations: 35 Groups Compared with Biblical Christianity | Zay-Marie Press'
+DESC='An interactive side-by-side chart comparing 35 groups (cults, world religions and the 10 major U.S. Christian denominational families) with Biblical Christianity on founder, writings, God, Jesus, the Holy Spirit, salvation, death and practice.'
 URL='https://zaymariepress.com/cults-and-world-religions.html'
-LD=json.dumps({"@context":"https://schema.org","@type":"WebPage","name":"Cults and World Religions","description":DESC,"url":URL,"isPartOf":{"@type":"WebSite","name":"Zay-Marie Press","url":"https://zaymariepress.com/"},"publisher":{"@type":"Organization","name":"Zay-Marie Press"},"isAccessibleForFree":True,"inLanguage":"en"},ensure_ascii=False)
+LD=json.dumps({"@context":"https://schema.org","@type":"WebPage","name":"Cults, World Religions & U.S. Denominations","description":DESC,"url":URL,"isPartOf":{"@type":"WebSite","name":"Zay-Marie Press","url":"https://zaymariepress.com/"},"publisher":{"@type":"Organization","name":"Zay-Marie Press"},"isAccessibleForFree":True,"inLanguage":"en"},ensure_ascii=False)
 CSS=r'''
 :root{--navy:#0b1628;--panel:#14223a;--gold:#d4af37;--blue:#5aa2ff;--green:#6cc08b;--white:#f7f7f2;--muted:#c4cad4;--line:#32435f}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -47,7 +47,7 @@ section{padding:36px 0}
 .gbtn:hover{background:#1b2b47}.gbtn[aria-pressed="true"]{background:#223352;color:var(--white);border-color:var(--gold)}
 .gbtn[hidden]{display:none}
 #cmpwrap{scroll-margin-top:150px}.tray{position:sticky;top:62px;z-index:12;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#0d1a30;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 16px}.tray[hidden]{display:none}.tray .tl{font-weight:800;color:var(--white);font-size:14px}.tchip{background:#223352;color:var(--white);border:1px solid var(--gold);border-radius:999px;padding:8px 12px;font:700 13px Arial,sans-serif;cursor:pointer;min-height:44px}.tchip b{color:var(--gold);margin-left:4px}.tgo{padding:9px 14px}
-.bld{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:6px 18px}.bld summary{cursor:pointer;padding:12px 0;list-style:none;display:block;min-height:44px}.bld summary::-webkit-details-marker{display:none}.bls{display:block;font:700 26px Georgia,serif;color:var(--white)}.bls::after{content:' \\25BE';color:var(--gold)}.bld[open] .bls::after{content:' \\25B4'}.blh{display:block;color:#8f9bad;font-size:14px;margin-top:4px}.bld .section-sub{margin-top:8px}
+.bld{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:6px 18px}.bld summary{cursor:pointer;padding:12px 0;list-style:none;display:block;min-height:44px}.bld summary::-webkit-details-marker{display:none}.bls{display:block;font:700 26px Georgia,serif;color:var(--white)}.bls::after{content:' \25BE';color:var(--gold)}.bld[open] .bls::after{content:' \25B4'}.blh{display:block;color:#8f9bad;font-size:14px;margin-top:4px}.bld .section-sub{margin-top:8px}
 .hintline{text-align:center;color:var(--white);font-weight:700;font-size:14px;margin:0 0 8px}.quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 14px}.quick .ql{font-weight:800;color:var(--white);font-size:14px}.qbtn{background:transparent;border:1px dashed var(--gold);color:var(--gold);border-radius:999px;padding:8px 13px;font:700 13px Arial,sans-serif;cursor:pointer;min-height:44px}.qbtn:hover{background:#223352}.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#8f9bad;margin:0 0 10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}.jump{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px;font-size:13px}.jump a{color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 11px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}.jump a:hover{border-color:var(--gold);color:var(--white)}.jump .jl{border:0;color:var(--white);font-weight:800}
 .pickhint{text-align:center;color:#8f9bad;font-size:14px;margin:6px 0 16px;min-height:1.5em}
 .cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border-radius:12px;font-size:15px}.cmp thead th{position:sticky;top:128px;z-index:5}.cmp thead th.bl{border-right:3px solid var(--gold)}.cmp td.bl{border-right:3px solid var(--gold)}.cmp thead th .tag{display:block;font:800 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d9c26a;margin-bottom:3px}.cmp tbody tr{scroll-margin-top:250px}
@@ -98,33 +98,34 @@ BODY=r'''
 <a class="backbtn" href="resources.html">&larr; Back to Resources</a></div></header>
 <main>
 <div class="wrap hero"><div class="eyebrow">ZAY-MARIE PRESS · RESOURCES</div>
-<h1>Cults and World Religions</h1>
-<h2>An Interactive Chart: 25 Groups Compared with Biblical Christianity</h2>
+<h1>Cults, World Religions &amp; U.S. Denominations</h1>
+<h2>An Interactive Chart of 35 Groups Compared with Biblical Christianity</h2>
 <p class="intro">Choose up to four groups and see each one set beside Biblical Christianity on eight questions: who founded it, what it treats as authority, who God is, who Jesus is, who the Holy Spirit is, how a person is saved, what happens after death, and what its followers practice. Or pick one question and read every group’s answer in turn. The standard is the Bible alone, rightly divided (2 Timothy 2:15; Acts 17:11).</p>
-<div class="actions"><a class="btn" href="#compare">Explore the Chart</a><a class="btn alt" id="pdfbtn" href="pdf-viewer.html?f=assets/christianity-cults-and-world-religions-chart.pdf" target="_blank" rel="noopener">Download the Chart (PDF)</a><button class="btn alt" type="button" id="printbtn">Print This Comparison</button></div></div>
+<div class="actions"><a class="btn" href="#compare">Explore the Chart</a><a class="btn alt" id="pdfbtn" href="pdf-viewer.html?f=assets/christianity-cults-and-world-religions-chart.pdf" target="_blank" rel="noopener">Download Cults &amp; Religions PDF</a><a class="btn alt" id="pdfbtn2" href="pdf-viewer.html?f=assets/us-christian-denominations-chart.pdf" target="_blank" rel="noopener">Download U.S. Denominations PDF</a><button class="btn alt" type="button" id="printbtn">Print This Comparison</button></div></div>
 
-<section id="baseline"><div class="wrap"><details class="bld"><summary><span class="bls">The Biblical Baseline</span><span class="blh">The standard every group is measured against. Tap to read it in full; it also appears beside every comparison.</span></summary>
+<section id="baseline"><div class="wrap"><details class="bld"><summary><span class="bls">The Biblical Baseline · 2 Tim. 2:15</span><span class="blh">The standard every group is measured against. Tap to read it in full; it also appears beside every comparison.</span></summary>
 <p class="section-sub" id="bltag"></p><div id="bltable"></div></details></div></section>
 
 <section id="compare"><div class="wrap"><h2 class="section-title">Compare the Groups</h2>
-<p class="section-sub">Twenty-five groups in three families. Choose a family to narrow the list, then choose the groups to compare.</p>
+<p class="section-sub">Thirty-five groups in four families. Choose a family to narrow the list, then choose the groups to compare.</p>
 <div class="filterbar no-print"><div class="tabs" id="fam" role="group" aria-label="Filter by family">
-<button class="tab" type="button" data-f="all" aria-pressed="true">All 25</button>
+<button class="tab" type="button" data-f="all" aria-pressed="true">All</button>
 <button class="tab" type="button" data-f="c" aria-pressed="false"><span class="sw" style="background:#d4af37"></span>Christian-professing movements</button>
 <button class="tab" type="button" data-f="w" aria-pressed="false"><span class="sw" style="background:#5aa2ff"></span>World religions</button>
-<button class="tab" type="button" data-f="o" aria-pressed="false"><span class="sw" style="background:#6cc08b"></span>Non-Christian cults &amp; movements</button></div>
+<button class="tab" type="button" data-f="o" aria-pressed="false"><span class="sw" style="background:#6cc08b"></span>Non-Christian cults &amp; movements</button>
+<button class="tab" type="button" data-f="d" aria-pressed="false"><span class="sw" style="background:#e08a5a"></span>U.S. Christian Denominations</button></div>
 <div class="layers"><label><input type="checkbox" id="showbase" checked/> Show Biblical Christianity beside each group</label><input type="search" id="q" placeholder="Search the chart (a group, a word)" aria-label="Search the chart"/><button class="lnk" type="button" id="clear">Clear selection</button></div></div>
 <div class="modes" role="tablist" aria-label="View"><button class="tab" role="tab" type="button" id="m1" data-m="cmp" aria-selected="true">Compare side by side</button><button class="tab" role="tab" type="button" id="m2" data-m="q" aria-selected="false">One question, every group</button></div>
-<div id="v1"><p class="hintline">Tap a group to add it to the comparison.</p><div class="quick" id="quick"><span class="ql">Quick compares:</span></div><div class="legend" aria-hidden="true"><span><i style="background:#d4af37"></i>Christian-professing movement</span><span><i style="background:#5aa2ff"></i>World religion</span><span><i style="background:#6cc08b"></i>Non-Christian cult or movement</span></div><div class="picker" id="picker"></div><p class="pickhint" id="pickhint" role="status" aria-live="polite"></p><div class="tray" id="tray" aria-label="Groups chosen for comparison"></div><div id="cmpwrap"></div></div>
+<div id="v1"><p class="hintline">Tap a group to add it to the comparison.</p><div class="quick" id="quick"><span class="ql">Quick compares:</span></div><div class="legend" aria-hidden="true"><span><i style="background:#d4af37"></i>Christian-professing movement</span><span><i style="background:#5aa2ff"></i>World religion</span><span><i style="background:#6cc08b"></i>Non-Christian cult or movement</span><span><i style="background:#e08a5a"></i>U.S. Christian denomination</span></div><div class="picker" id="picker"></div><p class="pickhint" id="pickhint" role="status" aria-live="polite"></p><div class="tray" id="tray" aria-label="Groups chosen for comparison"></div><div id="cmpwrap"></div></div>
 <div id="v2" hidden><div class="tabs" id="qtabs" role="group" aria-label="Question"></div><p class="count" id="qcount" role="status" aria-live="polite"></p><div class="qlist" id="qlist"></div></div>
 </div></section>
 
 <section id="about"><div class="wrap"><div class="note"><h3>About This Chart</h3>
-<ul><li>The chart compares 25 world religions, non-Christian cults and Christian-professing movements with Biblical Christianity across eight questions.</li>
+<ul><li>The chart compares 35 groups with Biblical Christianity across eight questions: world religions, non-Christian cults, Christian-professing movements and the 10 major U.S. Christian denominational families.</li>
 <li>The baseline is the Bible alone, rightly divided, in the King James Version. Scripture is cited by reference.</li>
 <li>Each group is described as its own founders, writings and teachers describe it. Followers of the same group vary, so the chart states each group’s main teaching, not every individual’s belief.</li>
-<li>Groups are placed in three families to make the list easier to scan: Christian-professing movements, world religions, and non-Christian cults and movements. The family is a finding aid, not a verdict.</li>
-<li>The downloadable PDF holds the same 25 groups, one to a page, each beside the Biblical baseline.</li></ul></div></div></section>
+<li>Groups are placed in four families to make the list easier to scan: Christian-professing movements, world religions, non-Christian cults and movements, and U.S. Christian denominations. The family is a finding aid, not a verdict. The denominational entries also carry a note, marked “Right-Division Contrast,” stating how each family’s teaching differs from the distinction between Israel’s Prophecy Program and Paul’s Mystery Program.</li>
+<li>Two PDFs are offered: the Cults &amp; Religions chart holds the first 25 groups, one to a page beside the Biblical baseline, and the U.S. Denominations chart is a separate comparison of the 10 denominational families.</li></ul></div></div></section>
 
 <section id="studies" class="studies-sec"><div class="wrap"><h2 class="section-title">Go Deeper</h2><p class="section-sub">Studies and resources that take up the questions this chart raises.</p>
 <div class="studies">
@@ -143,7 +144,7 @@ BODY=r'''
 '''
 JS=r'''
 const D=__DATA__;
-const FAMS={c:{n:'Christian-professing movements',col:'#d4af37'},w:{n:'World religions',col:'#5aa2ff'},o:{n:'Non-Christian cults & movements',col:'#6cc08b'}};
+const FAMS={c:{n:'Christian-professing movements',col:'#d4af37'},w:{n:'World religions',col:'#5aa2ff'},o:{n:'Non-Christian cults & movements',col:'#6cc08b'},d:{n:'U.S. Christian Denominations',col:'#e08a5a'}};
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const G=D.groups,C=D.cats,B=D.baseline;
@@ -153,8 +154,8 @@ $('bltag').textContent=B.tag;
 (function(){const t=el('table','blt'),b=el('tbody');t.setAttribute('aria-label','The Biblical baseline');
  const h=el('tr');const th=el('th',null,'Biblical Christianity');th.colSpan=2;th.style.cssText='background:#3a3422;color:#d4af37;width:auto;font:700 18px Georgia,serif';h.appendChild(th);
  C.forEach((c,i)=>{const r=el('tr');r.appendChild(el('th',null,c));r.appendChild(el('td',null,B.cells[i]));b.appendChild(r)});t.appendChild(b);$('bltable').appendChild(t)})();
-[...$('fam').children].forEach(b=>{const f=b.dataset.f;const n=f==='all'?G.length:G.filter(g=>g.fam===f).length;if(f!=='all'){b.appendChild(document.createTextNode(' ('+n+')'))}});
-const QC=[['Catholicism & Orthodoxy',[3,21]],['Mormons & Jehovah\u2019s Witnesses',[2,1]],['Islam & Bah\u00e1\u2019\u00ed',[9,10]],['Hinduism & Buddhism',[11,12]],['Christadelphians & Iglesia ni Cristo',[23,22]]];
+[...$('fam').children].forEach(b=>{const f=b.dataset.f;const n=f==='all'?G.length:G.filter(g=>g.fam===f).length;b.appendChild(document.createTextNode(' ('+n+')'))});
+const QC=[['Catholicism & Orthodoxy',[3,21]],['Mormons & Jehovah\u2019s Witnesses',[2,1]],['Islam & Bah\u00e1\u2019\u00ed',[9,10]],['Hinduism & Buddhism',[11,12]],['Christadelphians & Iglesia ni Cristo',[23,22]],['Baptist & Non-Denominational',[26,34]],['Reformed, Lutheran & Anglican',[29,28,31]],['Pentecostal & Methodist',[30,27]]];
 QC.forEach(([l,ids])=>{const b=el('button','qbtn',l);b.type='button';b.addEventListener('click',()=>{sel=ids.slice();mode='cmp';[...document.querySelectorAll('[data-m]')].forEach(x=>x.setAttribute('aria-selected',x.dataset.m==='cmp'?'true':'false'));$('v1').hidden=false;$('v2').hidden=true;render();save()});$('quick').appendChild(b)});
 // picker
 const picker=$('picker');
@@ -192,7 +193,7 @@ function renderQ(){[...qt.children].forEach((b,i)=>b.setAttribute('aria-pressed'
  const l=$('qlist');l.textContent='';
  const bc=el('div','qcard base');bc.appendChild(el('h3',null,'Biblical Christianity'));bc.appendChild(el('p','org','The baseline · '+C[qi]));const bp=el('p');bp.textContent=B.cells[qi];bc.appendChild(bp);l.appendChild(bc);
  let n=0;G.forEach(g=>{if(!vis(g))return;n++;const c=el('div','qcard');c.style.borderLeftColor=FAMS[g.fam].col;const h=el('h3');const nb=el('span','gbtn-n',g.n);nb.style.cssText='flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 11px Arial,sans-serif;color:#0b1628;background:'+FAMS[g.fam].col;h.appendChild(nb);h.appendChild(document.createTextNode(g.name));c.appendChild(h);c.appendChild(el('p','org',g.org));const p=el('p');hi(p,g.cells[qi]);c.appendChild(p);l.appendChild(c)});
- $('qcount').textContent=`${C[qi]}: ${n} of 25 groups shown${fam!=='all'?' ('+FAMS[fam].n+')':''}${term?' matching “'+term+'”':''}.`}
+ $('qcount').textContent=`${C[qi]}: ${n} of ${G.length} groups shown${fam!=='all'?' ('+FAMS[fam].n+')':''}${term?' matching “'+term+'”':''}.`}
 function render(){renderPicker();renderTray();renderCmp();if(mode==='q')renderQ()}
 // controls
 [...$('fam').children].forEach(b=>b.addEventListener('click',()=>{fam=b.dataset.f;[...$('fam').children].forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render();save()}));
@@ -204,7 +205,7 @@ $('printbtn').addEventListener('click',()=>{if(mode!=='cmp'||!sel.length){sel=se
 // state in the address
 function save(){try{const p=new URLSearchParams();if(sel.length)p.set('g',sel.join(','));if(mode==='q'){p.set('v','q');p.set('c',qi+1)}if(fam!=='all')p.set('f',fam);const s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''))}catch(e){}}
 (function(){let p;try{p=new URLSearchParams(location.search)}catch(e){p=new URLSearchParams()}
- const g=(p.get('g')||'').split(',').map(Number).filter(n=>n>=1&&n<=25).slice(0,MAX);sel=g.length?g:(p.has('v')?[]:[1,2]);
+ const g=(p.get('g')||'').split(',').map(Number).filter(n=>n>=1&&n<=35).slice(0,MAX);sel=g.length?g:(p.has('v')?[]:[1,2]);
  if(['c','w','o'].includes(p.get('f')))fam=p.get('f');[...$('fam').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fam?'true':'false'));
  const c=parseInt(p.get('c'));if(c>=1&&c<=8)qi=c-1;
  if(p.get('v')==='q'){mode='q';$('m1').setAttribute('aria-selected','false');$('m2').setAttribute('aria-selected','true');$('v1').hidden=true;$('v2').hidden=false}

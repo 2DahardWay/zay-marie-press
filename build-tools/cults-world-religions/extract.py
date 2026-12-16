@@ -18,6 +18,8 @@ for i,g in enumerate(r['groups'],1):
     groups.append({'n':i,'name':fx(g['name']),'org':fx(g['org']),'fam':FAM.get(i,'o'),'cells':[fx(c) for c in g['cells']]})
 ex=json.load(open(D+'extra.json'))
 for k,g in enumerate(ex,21): groups.append({'n':k,'name':g['name'],'org':g['org'],'fam':g['fam'],'cells':g['cells']})
-assert len(base['cells'])==8 and all(len(g['cells'])==8 for g in groups) and len(groups)==25
+dn=json.load(open(D+'den.json'))
+for k,g in enumerate(dn,26): groups.append({'n':k,'name':g['name'],'org':g['org'],'fam':'d','cells':g['cells']})
+assert len(base['cells'])==8 and all(len(g['cells'])==8 for g in groups) and len(groups)==35
 json.dump({'baseline':base,'cats':r['cats'],'groups':groups},open(D+'data.json','w'),ensure_ascii=False,indent=1)
 print('ok',base['tag'])
