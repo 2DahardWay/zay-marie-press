@@ -16,6 +16,8 @@ FAM={1:'c',2:'c',3:'c',4:'c',5:'c',6:'c',7:'c',18:'c',19:'c',9:'w',10:'w',11:'w'
 groups=[]
 for i,g in enumerate(r['groups'],1):
     groups.append({'n':i,'name':fx(g['name']),'org':fx(g['org']),'fam':FAM.get(i,'o'),'cells':[fx(c) for c in g['cells']]})
-assert len(base['cells'])==8 and all(len(g['cells'])==8 for g in groups) and len(groups)==20
+ex=json.load(open(D+'extra.json'))
+for k,g in enumerate(ex,21): groups.append({'n':k,'name':g['name'],'org':g['org'],'fam':g['fam'],'cells':g['cells']})
+assert len(base['cells'])==8 and all(len(g['cells'])==8 for g in groups) and len(groups)==25
 json.dump({'baseline':base,'cats':r['cats'],'groups':groups},open(D+'data.json','w'),ensure_ascii=False,indent=1)
 print('ok',base['tag'])
