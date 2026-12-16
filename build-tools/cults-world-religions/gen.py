@@ -47,8 +47,10 @@ section{padding:36px 0}
 .gbtn:hover{background:#1b2b47}.gbtn[aria-pressed="true"]{background:#223352;color:var(--white);border-color:var(--gold)}
 .gbtn[hidden]{display:none}
 #cmpwrap{scroll-margin-top:150px}.tray{position:sticky;top:62px;z-index:12;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#0d1a30;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 16px}.tray[hidden]{display:none}.tray .tl{font-weight:800;color:var(--white);font-size:14px}.tchip{background:#223352;color:var(--white);border:1px solid var(--gold);border-radius:999px;padding:8px 12px;font:700 13px Arial,sans-serif;cursor:pointer;min-height:44px}.tchip b{color:var(--gold);margin-left:4px}.tgo{padding:9px 14px}
+.bld{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:6px 18px}.bld summary{cursor:pointer;padding:12px 0;list-style:none;display:block;min-height:44px}.bld summary::-webkit-details-marker{display:none}.bls{display:block;font:700 26px Georgia,serif;color:var(--white)}.bls::after{content:' \\25BE';color:var(--gold)}.bld[open] .bls::after{content:' \\25B4'}.blh{display:block;color:#8f9bad;font-size:14px;margin-top:4px}.bld .section-sub{margin-top:8px}
+.hintline{text-align:center;color:var(--white);font-weight:700;font-size:14px;margin:0 0 8px}.quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 14px}.quick .ql{font-weight:800;color:var(--white);font-size:14px}.qbtn{background:transparent;border:1px dashed var(--gold);color:var(--gold);border-radius:999px;padding:8px 13px;font:700 13px Arial,sans-serif;cursor:pointer;min-height:44px}.qbtn:hover{background:#223352}.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:13px;color:#8f9bad;margin:0 0 10px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}.jump{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 12px;font-size:13px}.jump a{color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 11px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}.jump a:hover{border-color:var(--gold);color:var(--white)}.jump .jl{border:0;color:var(--white);font-weight:800}
 .pickhint{text-align:center;color:#8f9bad;font-size:14px;margin:6px 0 16px;min-height:1.5em}
-.cmp{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:15px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border-radius:12px;font-size:15px}.cmp thead th{position:sticky;top:128px;z-index:5}.cmp thead th.bl{border-right:3px solid var(--gold)}.cmp td.bl{border-right:3px solid var(--gold)}.cmp thead th .tag{display:block;font:800 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d9c26a;margin-bottom:3px}.cmp tbody tr{scroll-margin-top:250px}
 .cmp th,.cmp td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .cmp thead th{background:#1b2b47;color:var(--white);font:700 16px Georgia,serif;vertical-align:bottom}
 .cmp thead th small{display:block;font:400 12px Arial,sans-serif;color:#9aa6b8;margin-top:3px}
@@ -101,8 +103,8 @@ BODY=r'''
 <p class="intro">Choose up to four groups and see each one set beside Biblical Christianity on eight questions: who founded it, what it treats as authority, who God is, who Jesus is, who the Holy Spirit is, how a person is saved, what happens after death, and what its followers practice. Or pick one question and read every group’s answer in turn. The standard is the Bible alone, rightly divided (2 Timothy 2:15; Acts 17:11).</p>
 <div class="actions"><a class="btn" href="#compare">Explore the Chart</a><a class="btn alt" id="pdfbtn" href="pdf-viewer.html?f=assets/christianity-cults-and-world-religions-chart.pdf" target="_blank" rel="noopener">Download the Chart (PDF)</a><button class="btn alt" type="button" id="printbtn">Print This Comparison</button></div></div>
 
-<section id="baseline"><div class="wrap"><h2 class="section-title">The Biblical Baseline</h2>
-<p class="section-sub" id="bltag"></p><div id="bltable"></div></div></section>
+<section id="baseline"><div class="wrap"><details class="bld"><summary><span class="bls">The Biblical Baseline</span><span class="blh">The standard every group is measured against. Tap to read it in full; it also appears beside every comparison.</span></summary>
+<p class="section-sub" id="bltag"></p><div id="bltable"></div></details></div></section>
 
 <section id="compare"><div class="wrap"><h2 class="section-title">Compare the Groups</h2>
 <p class="section-sub">Twenty-five groups in three families. Choose a family to narrow the list, then choose the groups to compare.</p>
@@ -113,7 +115,7 @@ BODY=r'''
 <button class="tab" type="button" data-f="o" aria-pressed="false"><span class="sw" style="background:#6cc08b"></span>Non-Christian cults &amp; movements</button></div>
 <div class="layers"><label><input type="checkbox" id="showbase" checked/> Show Biblical Christianity beside each group</label><input type="search" id="q" placeholder="Search the chart (a group, a word)" aria-label="Search the chart"/><button class="lnk" type="button" id="clear">Clear selection</button></div></div>
 <div class="modes" role="tablist" aria-label="View"><button class="tab" role="tab" type="button" id="m1" data-m="cmp" aria-selected="true">Compare side by side</button><button class="tab" role="tab" type="button" id="m2" data-m="q" aria-selected="false">One question, every group</button></div>
-<div id="v1"><div class="picker" id="picker"></div><p class="pickhint" id="pickhint" role="status" aria-live="polite"></p><div class="tray" id="tray" aria-label="Groups chosen for comparison"></div><div id="cmpwrap"></div></div>
+<div id="v1"><p class="hintline">Tap a group to add it to the comparison.</p><div class="quick" id="quick"><span class="ql">Quick compares:</span></div><div class="legend" aria-hidden="true"><span><i style="background:#d4af37"></i>Christian-professing movement</span><span><i style="background:#5aa2ff"></i>World religion</span><span><i style="background:#6cc08b"></i>Non-Christian cult or movement</span></div><div class="picker" id="picker"></div><p class="pickhint" id="pickhint" role="status" aria-live="polite"></p><div class="tray" id="tray" aria-label="Groups chosen for comparison"></div><div id="cmpwrap"></div></div>
 <div id="v2" hidden><div class="tabs" id="qtabs" role="group" aria-label="Question"></div><p class="count" id="qcount" role="status" aria-live="polite"></p><div class="qlist" id="qlist"></div></div>
 </div></section>
 
@@ -122,17 +124,17 @@ BODY=r'''
 <li>The baseline is the Bible alone, rightly divided, in the King James Version. Scripture is cited by reference.</li>
 <li>Each group is described as its own founders, writings and teachers describe it. Followers of the same group vary, so the chart states each group’s main teaching, not every individual’s belief.</li>
 <li>Groups are placed in three families to make the list easier to scan: Christian-professing movements, world religions, and non-Christian cults and movements. The family is a finding aid, not a verdict.</li>
-<li>The downloadable PDF is the original 20-group chart; Eastern Orthodoxy, Iglesia ni Cristo, Christadelphians, Spiritualism and Swedenborgianism are on this page only.</li></ul></div></div></section>
+<li>The downloadable PDF holds the same 25 groups, one to a page, each beside the Biblical baseline.</li></ul></div></div></section>
 
 <section id="studies" class="studies-sec"><div class="wrap"><h2 class="section-title">Go Deeper</h2><p class="section-sub">Studies and resources that take up the questions this chart raises.</p>
 <div class="studies">
-<a href="study-54-justification.html"><b>Study 54: Justification</b><span>What Scripture says about being declared righteous, the question behind “How to Be Saved.”</span></a>
-<a href="study-79-the-realms-of-the-dead.html"><b>Study 79: The Realms of the Dead</b><span>The words Scripture uses for the unseen world, read where each stands.</span></a>
-<a href="commentary-end-of-the-lost.html"><b>The End of the Lost</b><span>A commentary volume on destruction, eternal punishment and annihilationism.</span></a>
-<a href="study-42-one-baptism.html"><b>Study 42: One Baptism</b><span>The baptism passages, read in their own settings.</span></a>
-<a href="study-78-the-sabbath-and-its-meanings.html"><b>Study 78: The Sabbath and Its Meanings</b><span>Sabbath passages read for sign, rest and day.</span></a>
-<a href="study-59-the-laws-jurisdiction-and-the-body-of-christ.html"><b>Study 59: The Law’s Jurisdiction and the Body of Christ</b><span>Who the Law was given to, and what Scripture says about its reach.</span></a>
-<a href="resources.html?open=4"><b>Doctrines Every Christian Should Know</b><span>A free resource on the doctrines the baseline column states.</span></a>
+<a href="study-54-justification.html"><b>Study 54: Justification</b><span>What Scripture says about being declared righteous before God, the question behind the “How to Be Saved” row.</span></a>
+<a href="study-79-the-realms-of-the-dead.html"><b>Study 79: The Realms of the Dead</b><span>The words Scripture uses for the unseen world, read where each stands, behind the “What Happens After Death?” row.</span></a>
+<a href="commentary-end-of-the-lost.html"><b>The End of the Lost</b><span>A commentary volume on destruction, eternal punishment and annihilationism, for groups that teach soul sleep or annihilation.</span></a>
+<a href="study-42-one-baptism.html"><b>Study 42: One Baptism</b><span>The baptism passages, read one at a time in their own settings, for the groups that make baptism part of salvation.</span></a>
+<a href="study-78-the-sabbath-and-its-meanings.html"><b>Study 78: The Sabbath and Its Meanings</b><span>The Sabbath passages read for sign, rest and day, a point for Adventists and Hebrew Roots.</span></a>
+<a href="study-59-the-laws-jurisdiction-and-the-body-of-christ.html"><b>Study 59: The Law’s Jurisdiction and the Body of Christ</b><span>Who the Law was given to and what Scripture says about its reach, a point for Hebrew Roots.</span></a>
+<a href="resources.html?open=4"><b>Doctrines Every Christian Should Know</b><span>A free guide to the core doctrines the Biblical baseline column draws on.</span></a>
 </div></div></section>
 </main>
 <footer class="footer"><strong>© Zay-Marie Press</strong><br/>Cults and World Religions · A free resource in the Zay-Marie Press Resources library.</footer>
@@ -149,6 +151,9 @@ $('bltag').textContent=B.tag;
 (function(){const t=el('table','blt'),b=el('tbody');t.setAttribute('aria-label','The Biblical baseline');
  const h=el('tr');const th=el('th',null,'Biblical Christianity');th.colSpan=2;th.style.cssText='background:#3a3422;color:#d4af37;width:auto;font:700 18px Georgia,serif';h.appendChild(th);
  C.forEach((c,i)=>{const r=el('tr');r.appendChild(el('th',null,c));r.appendChild(el('td',null,B.cells[i]));b.appendChild(r)});t.appendChild(b);$('bltable').appendChild(t)})();
+[...$('fam').children].forEach(b=>{const f=b.dataset.f;const n=f==='all'?G.length:G.filter(g=>g.fam===f).length;if(f!=='all'){b.appendChild(document.createTextNode(' ('+n+')'))}});
+const QC=[['Catholicism & Orthodoxy',[3,21]],['Mormons & Jehovah\u2019s Witnesses',[2,1]],['Islam & Bah\u00e1\u2019\u00ed',[9,10]],['Hinduism & Buddhism',[11,12]],['Christadelphians & Iglesia ni Cristo',[23,22]]];
+QC.forEach(([l,ids])=>{const b=el('button','qbtn',l);b.type='button';b.addEventListener('click',()=>{sel=ids.slice();mode='cmp';[...document.querySelectorAll('[data-m]')].forEach(x=>x.setAttribute('aria-selected',x.dataset.m==='cmp'?'true':'false'));$('v1').hidden=false;$('v2').hidden=true;render();save()});$('quick').appendChild(b)});
 // picker
 const picker=$('picker');
 G.forEach(g=>{const b=el('button','gbtn');b.type='button';b.dataset.n=g.n;b.setAttribute('aria-pressed','false');
@@ -167,11 +172,12 @@ function renderTray(){const t=$('tray');t.textContent='';if(!sel.length){t.hidde
 function renderCmp(){const w=$('cmpwrap');w.textContent='';
  if(!sel.length){w.appendChild(el('p','pickhint','Nothing chosen yet.'));return}
  const gs=sel.map(n=>G[n-1]),showB=$('showbase').checked;
+ const jr=el('div','jump');jr.appendChild(el('span','jl','Jump to:'));C.forEach((c,i)=>{const a=el('a',null,c);a.href='#q'+i;a.addEventListener('click',e=>{e.preventDefault();const r=document.getElementById('q'+i);if(r){r.scrollIntoView({behavior:'smooth',block:'start'})}});jr.appendChild(a)});w.appendChild(jr);
  const t=el('table','cmp'),th=el('thead'),hr=el('tr');hr.appendChild(el('th',null,'Question'));
- if(showB){const h=el('th','bl',B.name.replace(/ \(Rightly.*/,''));h.appendChild(el('small',null,'The baseline'));hr.appendChild(h)}
+ if(showB){const h=el('th','bl',B.name.replace(/ \(Rightly.*/,''));const tg=el('span','tag','Biblical standard');h.insertBefore(tg,h.firstChild);h.appendChild(el('small',null,'The baseline'));hr.appendChild(h)}
  gs.forEach(g=>{const h=el('th',null,g.name);h.style.borderTop='3px solid '+FAMS[g.fam].col;h.appendChild(el('small',null,g.org));hr.appendChild(h)});
  th.appendChild(hr);t.appendChild(th);const tb=el('tbody');
- C.forEach((c,i)=>{const r=el('tr');r.appendChild(el('th',null,c));r.firstChild.scope='row';
+ C.forEach((c,i)=>{const r=el('tr');r.id='q'+i;r.appendChild(el('th',null,c));r.firstChild.scope='row';
   if(showB){const d=el('td','bl',B.cells[i]);d.dataset.l='Biblical Christianity';r.appendChild(d)}
   gs.forEach(g=>{const d=el('td',null,g.cells[i]);d.dataset.l=g.name;r.appendChild(d)});tb.appendChild(r)});
  t.appendChild(tb);w.appendChild(t)}
