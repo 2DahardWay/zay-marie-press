@@ -31,7 +31,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 section{padding:36px 0}
 .section-title{text-align:center;font:700 32px Georgia,serif;color:var(--white);margin:0 0 8px}
 .section-sub{text-align:center;color:#8f9bad;margin:0 auto 24px;max-width:820px}
-.filterbar{position:sticky;top:62px;z-index:15;background:rgba(8,17,32,.96);padding:14px 0 6px;margin-bottom:4px}
+.filterbar{background:#081120;padding:14px 0 6px;margin-bottom:4px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
 .tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-family:inherit}
 .tab .sw{width:12px;height:12px;border-radius:50%;display:inline-block}
@@ -42,10 +42,11 @@ section{padding:36px 0}
 .layers button.lnk{background:transparent;border:1px solid var(--line);color:var(--white);border-radius:6px;padding:8px 12px;font-weight:700;cursor:pointer;min-height:44px;font-family:inherit}
 .modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 18px}
 .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:0 0 8px}
-.gbtn{display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:9px 12px;cursor:pointer;font:700 14px Arial,sans-serif;min-height:44px}
+.cmp td{min-width:0}.gbtn{display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:9px 12px;cursor:pointer;font:700 14px Arial,sans-serif;min-height:44px}
 .gbtn .n{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 11px Arial,sans-serif;color:#0b1628}
 .gbtn:hover{background:#1b2b47}.gbtn[aria-pressed="true"]{background:#223352;color:var(--white);border-color:var(--gold)}
 .gbtn[hidden]{display:none}
+#cmpwrap{scroll-margin-top:150px}.tray{position:sticky;top:62px;z-index:12;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#0d1a30;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 16px}.tray[hidden]{display:none}.tray .tl{font-weight:800;color:var(--white);font-size:14px}.tchip{background:#223352;color:var(--white);border:1px solid var(--gold);border-radius:999px;padding:8px 12px;font:700 13px Arial,sans-serif;cursor:pointer;min-height:44px}.tchip b{color:var(--gold);margin-left:4px}.tgo{padding:9px 14px}
 .pickhint{text-align:center;color:#8f9bad;font-size:14px;margin:6px 0 16px;min-height:1.5em}
 .cmp{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:15px}
 .cmp th,.cmp td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -82,7 +83,7 @@ section{padding:36px 0}
  .cmp td{border-bottom:1px solid var(--line)}.cmp td:last-child{border-bottom:0}
  .cmp td::before{content:attr(data-l);display:block;font:800 12px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
  .blt,.blt tbody,.blt tr,.blt td,.blt th{display:block;width:100%}.blt tr{border-bottom:1px solid var(--line)}.blt th{background:#1b2b47}.blt td,.blt th{border-bottom:0}}
-@media print{
+@media print{.tray{display:none!important}
  .top,.actions,.filterbar,.no-print,.studies-sec,.btt-float,.picker,.pickhint,.modes{display:none!important}
  body{background:#fff;color:#222;font-size:9.5pt;line-height:1.4}.hero{padding:0 0 8px}.hero h1,.eyebrow{color:#8a620f!important}.hero h1{font-size:26pt}.hero h2,.section-title{color:#111!important}
  section{padding:8px 0}.cmp,.blt,.note,.qcard{background:#fff!important;color:#222!important;border-color:#aaa}
@@ -99,7 +100,7 @@ section{padding:36px 0}
 <div class="wrap hero"><div class="eyebrow">ZAY-MARIE PRESS · RESOURCES</div>
 <h1>Cults and World Religions</h1>
 <h2>An Interactive Chart: 25 Groups Compared with Biblical Christianity</h2>
-<p class="intro">Choose up to three groups and see each one set beside Biblical Christianity on eight questions: who founded it, what it treats as authority, who God is, who Jesus is, who the Holy Spirit is, how a person is saved, what happens after death, and what its followers practice. Or pick one question and read every group’s answer in turn. The standard is the Bible alone, rightly divided (2 Timothy 2:15; Acts 17:11).</p>
+<p class="intro">Choose up to four groups and see each one set beside Biblical Christianity on eight questions: who founded it, what it treats as authority, who God is, who Jesus is, who the Holy Spirit is, how a person is saved, what happens after death, and what its followers practice. Or pick one question and read every group’s answer in turn. The standard is the Bible alone, rightly divided (2 Timothy 2:15; Acts 17:11).</p>
 <div class="actions"><a class="btn" href="#compare">Explore the Chart</a><a class="btn alt" id="pdfbtn" href="pdf-viewer.html?f=assets/christianity-cults-and-world-religions-chart.pdf" target="_blank" rel="noopener">Download the Chart (PDF)</a><button class="btn alt" type="button" id="printbtn">Print This Comparison</button></div></div>
 
 <section id="baseline"><div class="wrap"><h2 class="section-title">The Biblical Baseline</h2>
@@ -114,7 +115,7 @@ section{padding:36px 0}
 <button class="tab" type="button" data-f="o" aria-pressed="false"><span class="sw" style="background:#6cc08b"></span>Non-Christian cults &amp; movements</button></div>
 <div class="layers"><label><input type="checkbox" id="showbase" checked/> Show Biblical Christianity beside each group</label><input type="search" id="q" placeholder="Search the chart (a group, a word)" aria-label="Search the chart"/><button class="lnk" type="button" id="clear">Clear selection</button></div></div>
 <div class="modes" role="tablist" aria-label="View"><button class="tab" role="tab" type="button" id="m1" data-m="cmp" aria-selected="true">Compare side by side</button><button class="tab" role="tab" type="button" id="m2" data-m="q" aria-selected="false">One question, every group</button></div>
-<div id="v1"><div class="picker" id="picker"></div><p class="pickhint" id="pickhint" role="status" aria-live="polite"></p><div id="cmpwrap"></div></div>
+<div id="v1"><div class="picker" id="picker"></div><p class="pickhint" id="pickhint" role="status" aria-live="polite"></p><div class="tray" id="tray" aria-label="Groups chosen for comparison"></div><div id="cmpwrap"></div></div>
 <div id="v2" hidden><div class="tabs" id="qtabs" role="group" aria-label="Question"></div><p class="count" id="qcount" role="status" aria-live="polite"></p><div class="qlist" id="qlist"></div></div>
 </div></section>
 
@@ -144,7 +145,7 @@ const FAMS={c:{n:'Christian-professing movements',col:'#d4af37'},w:{n:'World rel
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const G=D.groups,C=D.cats,B=D.baseline;
-let fam='all',sel=[],mode='cmp',qi=0,term='';
+const MAX=4;let fam='all',sel=[],mode='cmp',qi=0,term='';
 // baseline
 $('bltag').textContent=B.tag;
 (function(){const t=el('table','blt'),b=el('tbody');t.setAttribute('aria-label','The Biblical baseline');
@@ -155,12 +156,16 @@ const picker=$('picker');
 G.forEach(g=>{const b=el('button','gbtn');b.type='button';b.dataset.n=g.n;b.setAttribute('aria-pressed','false');
  const n=el('span','n',g.n);n.style.background=FAMS[g.fam].col;n.setAttribute('aria-hidden','true');b.appendChild(n);b.appendChild(el('span',null,g.name));
  b.addEventListener('click',()=>toggle(g.n));picker.appendChild(b)});
-function toggle(n){const i=sel.indexOf(n);if(i>=0)sel.splice(i,1);else{if(sel.length>=3){sel.shift()}sel.push(n)}render();save()}
+function toggle(n){const i=sel.indexOf(n);if(i>=0)sel.splice(i,1);else{if(sel.length>=MAX){sel.shift()}sel.push(n)}render();save()}
 function match(g){if(!term)return true;const s=(g.name+' '+g.org+' '+g.cells.join(' ')).toLowerCase();return term.split(/\s+/).every(w=>s.includes(w))}
 function vis(g){return(fam==='all'||g.fam===fam)&&match(g)}
 function renderPicker(){let shown=0;[...picker.children].forEach((b,i)=>{const g=G[i],v=(fam==='all'||g.fam===fam)&&(!term||g.name.toLowerCase().includes(term)||match(g));b.hidden=!v;if(v)shown++;b.setAttribute('aria-pressed',sel.includes(g.n)?'true':'false')});
- $('pickhint').textContent=sel.length?`${sel.length} of up to 3 chosen. Choosing a fourth replaces the first.`:'Choose up to three groups to compare. Biblical Christianity is shown beside them.';
+ $('pickhint').textContent=sel.length?`${sel.length} of up to ${MAX} chosen. Choosing another beyond ${MAX} replaces the first.`:`Tap groups to add them (up to ${MAX}). They appear side by side below, with Biblical Christianity.`;
  if(!shown)$('pickhint').textContent='No group matches. Clear the search or choose another family.'}
+function renderTray(){const t=$('tray');t.textContent='';if(!sel.length){t.hidden=true;return}t.hidden=false;
+ const l=el('span','tl','Comparing:');t.appendChild(l);
+ sel.forEach(n=>{const g=G[n-1];const c=el('button','tchip');c.type='button';c.setAttribute('aria-label','Remove '+g.name);c.style.borderColor=FAMS[g.fam].col;c.appendChild(document.createTextNode(g.name+' '));c.appendChild(el('b',null,'\u00d7'));c.addEventListener('click',()=>toggle(n));t.appendChild(c)});
+ const go=el('button','btn tgo','View side by side \u2193');go.type='button';go.addEventListener('click',()=>{const w=$('cmpwrap');w.scrollIntoView({behavior:'smooth',block:'start'});const h=w.querySelector('table,p');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}});t.appendChild(go)}
 function renderCmp(){const w=$('cmpwrap');w.textContent='';
  if(!sel.length){w.appendChild(el('p','pickhint','Nothing chosen yet.'));return}
  const gs=sel.map(n=>G[n-1]),showB=$('showbase').checked;
@@ -182,7 +187,7 @@ function renderQ(){[...qt.children].forEach((b,i)=>b.setAttribute('aria-pressed'
  const bc=el('div','qcard base');bc.appendChild(el('h3',null,'Biblical Christianity'));bc.appendChild(el('p','org','The baseline · '+C[qi]));const bp=el('p');bp.textContent=B.cells[qi];bc.appendChild(bp);l.appendChild(bc);
  let n=0;G.forEach(g=>{if(!vis(g))return;n++;const c=el('div','qcard');c.style.borderLeftColor=FAMS[g.fam].col;const h=el('h3');const nb=el('span','gbtn-n',g.n);nb.style.cssText='flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 11px Arial,sans-serif;color:#0b1628;background:'+FAMS[g.fam].col;h.appendChild(nb);h.appendChild(document.createTextNode(g.name));c.appendChild(h);c.appendChild(el('p','org',g.org));const p=el('p');hi(p,g.cells[qi]);c.appendChild(p);l.appendChild(c)});
  $('qcount').textContent=`${C[qi]}: ${n} of 25 groups shown${fam!=='all'?' ('+FAMS[fam].n+')':''}${term?' matching “'+term+'”':''}.`}
-function render(){renderPicker();renderCmp();if(mode==='q')renderQ()}
+function render(){renderPicker();renderTray();renderCmp();if(mode==='q')renderQ()}
 // controls
 [...$('fam').children].forEach(b=>b.addEventListener('click',()=>{fam=b.dataset.f;[...$('fam').children].forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));render();save()}));
 [...document.querySelectorAll('[data-m]')].forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;[...document.querySelectorAll('[data-m]')].forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));$('v1').hidden=mode!=='cmp';$('v2').hidden=mode!=='q';render();save()}));
@@ -193,7 +198,7 @@ $('printbtn').addEventListener('click',()=>{if(mode!=='cmp'||!sel.length){sel=se
 // state in the address
 function save(){try{const p=new URLSearchParams();if(sel.length)p.set('g',sel.join(','));if(mode==='q'){p.set('v','q');p.set('c',qi+1)}if(fam!=='all')p.set('f',fam);const s=p.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''))}catch(e){}}
 (function(){let p;try{p=new URLSearchParams(location.search)}catch(e){p=new URLSearchParams()}
- const g=(p.get('g')||'').split(',').map(Number).filter(n=>n>=1&&n<=25).slice(0,3);sel=g.length?g:(p.has('v')?[]:[1,2]);
+ const g=(p.get('g')||'').split(',').map(Number).filter(n=>n>=1&&n<=25).slice(0,MAX);sel=g.length?g:(p.has('v')?[]:[1,2]);
  if(['c','w','o'].includes(p.get('f')))fam=p.get('f');[...$('fam').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fam?'true':'false'));
  const c=parseInt(p.get('c'));if(c>=1&&c<=8)qi=c-1;
  if(p.get('v')==='q'){mode='q';$('m1').setAttribute('aria-selected','false');$('m2').setAttribute('aria-selected','true');$('v1').hidden=true;$('v2').hidden=false}
