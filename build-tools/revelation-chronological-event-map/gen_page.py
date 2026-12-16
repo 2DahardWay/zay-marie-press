@@ -31,7 +31,7 @@ figcaption{font-size:14px;color:#9aa6b8;margin:10px 0 0;text-align:center}
 .dlnote{text-align:center;font-size:14px;color:#9aa6b8;max-width:760px;margin:12px auto 0}
 section.txt{max-width:820px;margin:40px auto 0}h2{font:700 26px Georgia,serif;color:var(--white);margin:0 0 10px}
 details{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:14px 18px}summary{cursor:pointer;font-weight:700;color:var(--white)}summary:focus-visible{outline:2px solid var(--gold)}
-details ul{padding-left:20px}.walk details{margin:0 0 8px}.walk summary{font-size:17px}.walk details p{margin:12px 0 0}.walkback{margin:16px 0 0}.loc{margin:12px 0 0!important}.btn.sm{padding:8px 14px;font-size:14px;min-height:44px}.orient ul,.orient ol{padding-left:22px}.orient li{margin:0 0 6px}details h3{color:var(--white);font-size:17px;margin:16px 0 4px}
+details ul{padding-left:20px}.walk details{margin:0 0 8px}.walk summary{font-size:17px}.walk details p{margin:12px 0 0}.walkback{margin:16px 0 0}.loc{margin:12px 0 0!important}.noteref{display:inline;position:relative;background:none;border:0;padding:0 1px;margin:0;font:inherit;line-height:inherit;color:var(--gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.noteref::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:44px;transform:translateY(-50%)}.noteref:focus-visible,.noteref:hover{outline:2px solid var(--white);outline-offset:2px;border-radius:2px}.btn.sm{padding:8px 14px;font-size:14px;min-height:44px}.orient ul,.orient ol{padding-left:22px}.orient li{margin:0 0 6px}details h3{color:var(--white);font-size:17px;margin:16px 0 4px}
 .rel{max-width:820px;margin:34px auto 60px;font-size:15px}
 /* viewer */
 dialog#v{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#050b16;color:var(--white)}
@@ -50,7 +50,8 @@ dialog#v::backdrop{background:#050b16}
 <header class="top"><div class="wrap nav"><a class="brand" href="resources.html">Zay-Marie Press</a><a class="back" href="eschatology.html">← Eschatology overview</a><a class="closex" id="x" href="eschatology.html" aria-label="Close this page and return to where you were" title="Close and go back">&times;</a></div></header>
 <main id="main"><div class="wrap">
 <div class="hero"><div class="eyebrow">ZAY-MARIE PRESS · RESOURCES</div><h1>The Book of Revelation: Chronological Event Map</h1>
-<p class="intro">A panoramic visual map of Revelation 1–22 that follows the book’s order while marking where chronological relationships are established, alongside judgment sequences, explanatory sections and recurring figures.</p></div>
+<p class="intro">A panoramic visual map of Revelation 1–22 that follows the book’s order while marking where chronological relationships are established, alongside judgment sequences, explanatory sections and recurring figures.</p>
+<p class="intro">Designed for personal Bible study, group discussion, and teaching, this map helps readers distinguish Revelation’s stated chronology from the book’s literary order and the chart’s interpretive conclusions.</p></div>
 <figure class="preview" style="margin-bottom:0"><button type="button" id="open1" aria-haspopup="dialog" aria-label="Open the full-screen viewer for the Revelation Chronological Event Map"><picture><source srcset="assets/revelation-map/preview-2400x480.webp" type="image/webp"/><img src="assets/revelation-map/preview-2400x480.jpg" width="2400" height="480" decoding="async" alt="Panoramic chart of Revelation chapters 1 to 22 in order, with the seals, trumpets and bowls as three separate sequences and arrows marking the order the text sets in the later chapters."/></picture></button>
 <figcaption>Revelation 1–22 on one panoramic chart, shown here in full. Too small to read at page width; open the viewer to examine it.</figcaption></figure>
 <div class="actions"><button type="button" class="btn" id="open2" aria-haspopup="dialog">Open Full-Screen Viewer</button><a class="btn alt" href="assets/zay-marie-press-revelation-chronological-event-map-22500x4500.jpg" download>Download High-Resolution Map</a></div>
@@ -89,12 +90,12 @@ function draw(){if(!meta||!d.open)return;cancelAnimationFrame(raf);raf=requestAn
  layer(0,vx0,vy0,vx1,vy1);if(l>0)layer(l,vx0,vy0,vx1,vy1)})}
 function zoomAt(f,cx,cy){var n=Math.min(1,Math.max(fit,s*f));if(n===s)return;tx=cx-(cx-tx)*n/s;ty=cy-(cy-ty)*n/s;s=n;clamp();draw();say('Zoom '+Math.round(s/fit*100)+'%')}
 function reset(){s=fit;tx=ty=0;clamp();draw();say('Showing the whole chart')}
-function focusR(r,name){var b=cv.getBoundingClientRect(),w=r[2]-r[0],h=r[3]-r[1];s=Math.min(1,Math.max(fit,Math.min(b.width/w,b.height/h)));tx=b.width/2-(r[0]+w/2)*s;ty=b.height/2-(r[1]+h/2)*s;clamp();draw();say('Showing '+name+'. Zoom '+Math.round(s/fit*100)+'%')}
-function open(from,r,name){opener=from;d.showModal();size();s=fit;clamp();say('Loading the map…');load().then(function(){if(r)focusR(r,name);else reset();say((r?'Showing '+name+'. ':'Showing the whole chart. ')+'Drag to pan · scroll or pinch to zoom · + − 0 and arrow keys');cv.focus()})}
+function focusR(r,name,mn){var b=cv.getBoundingClientRect(),w=r[2]-r[0],h=r[3]-r[1];s=Math.min(1,Math.max(fit,Math.min(b.width/w,b.height/h)));tx=b.width/2-(r[0]+w/2)*s;ty=b.height/2-(r[1]+h/2)*s;if(mn&&s<mn){s=mn;tx=16-r[0]*s;ty=b.height/2-(r[1]+h/2)*s}clamp();draw();say('Showing '+name+'. Zoom '+Math.round(s/fit*100)+'%')}
+function open(from,r,name,mn){opener=from;d.showModal();size();s=fit;clamp();say('Loading the map…');load().then(function(){if(r)focusR(r,name,mn);else reset();say((r?'Showing '+name+'. ':'Showing the whole chart. ')+'Drag to pan · scroll or pinch to zoom · + − 0 and arrow keys');if(r&&mn)requestAnimationFrame(function(){size();focusR(r,name,mn);say('Showing '+name+'. Drag to pan · scroll or pinch to zoom · + − 0 and arrow keys')});cv.focus()})}
 function close(){d.close()}
 d.addEventListener('close',function(){if(opener)opener.focus()});
 document.getElementById('open1').onclick=function(){open(this)};document.getElementById('open2').onclick=function(){open(this)};var o3=document.getElementById('open3');if(o3)o3.onclick=function(){open(this)};
-var lb=document.querySelectorAll('.locate');for(var i=0;i<lb.length;i++)lb[i].addEventListener('click',function(){open(this,this.getAttribute('data-r').split(',').map(Number),this.getAttribute('data-n'))});
+var lb=document.querySelectorAll('.locate');for(var i=0;i<lb.length;i++)lb[i].addEventListener('click',function(){open(this,this.getAttribute('data-r').split(',').map(Number),this.getAttribute('data-n'),parseFloat(this.getAttribute('data-min'))||0)});
 document.getElementById('cx').onclick=close;
 function cen(){var r=cv.getBoundingClientRect();return[r.width/2,r.height/2]}
 document.getElementById('zi').onclick=function(){var c=cen();zoomAt(1.5,c[0],c[1])};

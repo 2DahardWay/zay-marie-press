@@ -1,3 +1,4 @@
+import re
 INTRO = "This walkthrough follows the major movements shown on the map, from Revelation 1 through Revelation 22. It is a guide to the chart, not a verse-by-verse commentary. Open the section you are studying, then select Locate on Map to view its position and relationships on the chart."
 M = [
 ("1. The Opening Vision — Revelation 1", [
@@ -48,6 +49,15 @@ _D=[(20,130,485,1250),(505,773,1121,1257),(1106,182,1757,1081),(1765,106,2600,99
 def region(i):
     a,b,c,d=_D[i]; p=36
     return [max(0,a*3-p),max(0,b*3-p),min(22500,c*3+p),min(4500,d*3+p)]
+# Interpretive notes at the foot of the chart, master pixels (22500x4500), measured on the approved chart (2026-12-15).
+NOTE_BOX={'①':(16085,3968,17917,4060),'②':(16085,4042,18245,4133),'③':(16085,4116,18413,4207),'④':(16085,4190,19151,4346),'⑤':(16085,4332,18728,4424),
+'⑥':(19270,3968,21217,4060),'⑦':(19270,4042,21097,4133),'⑧':(19270,4118,22280,4275),'⑨':(19270,4258,22366,4420)}
+GL='①②③④⑤⑥⑦⑧⑨'
+def noterefs(t):
+    def f(m):
+        g=m.group(1);n=GL.index(g)+1;r=NOTE_BOX[g]
+        return 'note <button type="button" class="noteref locate" data-r="%d,%d,%d,%d" data-n="interpretive note %d" data-min="0.35" aria-haspopup="dialog" aria-label="View interpretive note %d">%s</button>'%(r+(n,n,g))
+    return re.sub('note ([①-⑨])',f,t)
 LOC_NAMES=["the Opening Vision","the Seven Messages","the Throne and the Scroll","the Seals and Revelation 7","the Trumpets, the Little Book and the Witnesses","the Woman, the Dragon and the Beasts","Revelation 14","the Seven Bowls","Babylon","the Marriage and the Return","the Thousand Years and the Great White Throne","the New Creation and the City","the Epilogue"]
 ORIENT = """<section class="txt orient" aria-labelledby="o"><h2 id="o">Three Kinds of Relationship</h2>
 <ul><li><b>Explicit order.</b> The text itself states the relationship: that one thing follows another, or how long something lasts.</li><li><b>Literary order.</b> Revelation presents its visions one after another. The order in which they appear is the order of the book; by itself it does not say that the events happen in that sequence.</li><li><b>The chart’s readings.</b> Connections proposed through interpretation. These are numbered ①–⑨ and explained in the notes at the foot of the chart, each with the verses it rests on.</li></ul>
@@ -59,6 +69,6 @@ def section():
     for i,(t,ps) in enumerate(M):
         r=region(i)
         btn='<p class="loc"><button type="button" class="btn alt sm locate" data-r="%d,%d,%d,%d" data-n="%s" aria-haspopup="dialog">Locate on Map</button></p>'%(r[0],r[1],r[2],r[3],LOC_NAMES[i])
-        out+='<details><summary>'+t+'</summary>'+btn+''.join('<p>'+p+'</p>' for p in ps)+'</details>'
+        out+='<details><summary>'+t+'</summary>'+btn+''.join('<p>'+noterefs(p)+'</p>' for p in ps)+'</details>'
     out+='<p class="walkback"><button type="button" class="btn alt" id="open3" aria-haspopup="dialog" aria-label="Return to the map: open the full-screen viewer">Return to the Map</button></p></section>'
     return out
