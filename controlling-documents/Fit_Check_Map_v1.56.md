@@ -1,4 +1,4 @@
-# Fit Check Map v1.55
+# Fit Check Map v1.56
 
 Version 1.55. Internal editorial record, approved by the publisher 2026-10-17. Replaces the Digital Studies Relationship Map (v1.54, carried forward whole in the Appendix). Standing rule: this map is consulted first, as the opening step of every topic check (Approval Checkpoint 1), before any study, commentary volume, parable, reader question, companion, resource, map or book is proposed, outlined or drafted: check the passage, the one narrower question, the series arc and the neighbours, and state the verdict. A new product is added to the map in the same pass as its website package.
 ## 1. How to use it
@@ -20,8 +20,8 @@ Depth grades come from counts in the publisher's PDFs (argued = named 4+ times, 
 | Commentary Volume | 49 | PDF |
 | Parable Study | 35 | Word file |
 | Bible Character Study (free) | 42 | PDF |
-| Free Resource (library) | 22 | library entry |
-| Free Resource | 21 | page |
+| Free Resource (library) | 23 | library entry |
+| Free Resource | 22 | page |
 | Reader Questions Volume | 10 | PDF |
 | Interactive Map | 5 | page |
 | Course | 1 | page |
@@ -440,6 +440,7 @@ A 90-Study guided journal (248 pages, 8 × 10 in, paperback, ISBN 979-8-9978856-
 | R-cults-and-world-religions | Free Resource | Cults, World Religions & U.S. Denominations (an interactive chart comparing Biblical Christianity with 35 groups, 25 religious groups and 10 U.S. Christian denominational families, on eight questions, with a side-by-side comparison of up to four groups, a one-question view, eight quick compares, a 27-page free PDF and a 6-page free U.S. Denominations PDF; page `cults-and-world-religions.html`; Resource Library card 42) |  | 0 |
 | R-who-do-you-say-that-i-am | Free Resource | Who Do You Say That I Am? (a free 20-page monograph arguing the deity of Christ from the Lord's own claims in John and the Synoptic Gospels, what those who knew Him said and did, Hebrews 1 and the prophets, each claim marked Stated, Shown by the context or Inferred, with what the passages do not say; page `who-do-you-say-that-i-am.html`; Resource Library card 43) |  | 0 |
 | R-one-god-three-persons | Free Resource | One God, Three Persons (a free 21-page monograph arguing the Trinity from Scripture: one God, the Father, the Son and the Spirit each called God and distinct, the Spirit as a person, five statements, what the text does not say and six objections answered; page `one-god-three-persons.html`; Resource Library card 44) |  | 0 |
+| R-synoptic-gospels | Free Resource | The Synoptic Gospels: How Matthew, Mark, and Luke Relate (a free companion to the Harmony of the Gospels: 90 entries in five tables on what the three share, what only two share, what each has alone, same teaching in different settings and wording differences, with a neutral summary of how readers have explained the relationship; references only, no Scripture quoted; page `synoptic-gospels.html`; Resource Library card 45) |  | 0 |
 | R-revelation-four-views | Free Resource | How the Four Views Read Revelation (an interactive chapter-by-chapter comparison of the Preterist, Historicist, Futurist and Idealist readings of Revelation 1–22, beginning each chapter with what the text contains, with a Where Interpreters Differ view, a reference library, a symbol dictionary and three free PDFs of 10, 45 and 69 pages; page `revelation-four-views.html`; Resource Library card 41) |  | 0 |
 | R-new-testament-use-of-old-testament | Free Resource | The New Testament's Use of the Old Testament |  | 0 |
 | R-ot-in-nt-quotations | Free Resource | Search the New Testament's Use of the Old Testament |  | 0 |
@@ -879,6 +880,7 @@ Related Reading links by product family (rows link to columns):
 | 1.53 | 2026-12-15 | Records the extension of the free interactive chart Cults and World Religions to Cults, World Religions & U.S. Denominations (35 groups: the earlier 25 plus 10 U.S. Christian denominational families; Master Standard v1.235). Registry row retitled and its description updated. Narrower question unchanged (how each group answers the same eight questions beside the biblical baseline); the denominations add no passages argued, so the passage tool's data and grading were not changed (the chart stays capped at cited), and `render_map.py` was not re-run. The denominations PDF (6 pages, the publisher's file) is not graded. No new Fit Check conflict: no product treats denominational comparison. |
 | 1.54 | 2026-12-15 | Records nine refinements to the free interactive chart Cults, World Religions & U.S. Denominations (family notes, copy link, phone picker collapse, Go Deeper now 12 cards, the 10-family PDF rebuilt from the page data, Roboto-only PDFs; Master Standard v1.236). Version-log row only: no product added and no narrower question or count changed. |
 | 1.55 | 2026-12-16 | Adds the free monograph One God, Three Persons (Resource Library card 44; Free Resource library count 22; page count 21; Master Standard v1.241). Fit Check verdict: fit by narrower question (the passages on one God, the plural speech and the three named together; Who Do You Say That I Am? and Pauline Doctrine Series Volume 3 are the neighbours). Registry row added; passage tables and PDF grading not re-run. |
+| 1.56 | 2026-12-16 | Adds the free resource The Synoptic Gospels (Resource Library card 45; Free Resource library count 23; 90 entries). Fit Check verdict: overlap on the whole subject, fit by narrower question (what the three Gospels share and where they differ, and the views readers hold, reported without a position; Harmony of the Gospels, Gospel Commentary Volumes 1 to 5 and the Matthew, Mark and Luke companions are the neighbours; the Synoptic problem itself was untreated). Registry row added; passage tables and PDF grading not re-run. Master Standard v1.243. |
 
 ## Appendix. Digital Studies Relationship Map v1.54 (carried forward whole)
 

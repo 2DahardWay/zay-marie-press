@@ -53,7 +53,7 @@ if (toggle && nav) {
       group.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setGroup(false); btn.focus(); } });
       group.addEventListener('focusout', (e) => { if (!group.contains(e.relatedTarget)) setGroup(false); });
       const here = (window.location.pathname.split('/').pop() || '').replace(/\.html$/, '').toLowerCase();
-      if (['resources','start-here','eschatology','questions','acts-overlap-visual-guide','second-coming-map','jesus-ministry-map','bible-lands-atlas','harmony-of-the-gospels','read-the-text','cults-and-world-religions','new-testament-use-of-old-testament'].includes(here) || /^reader-questions-/.test(here)) btn.classList.add('current-group');
+      if (['resources','start-here','eschatology','questions','acts-overlap-visual-guide','second-coming-map','jesus-ministry-map','bible-lands-atlas','harmony-of-the-gospels','synoptic-gospels','read-the-text','cults-and-world-religions','new-testament-use-of-old-testament'].includes(here) || /^reader-questions-/.test(here)) btn.classList.add('current-group');
     }
   }
   const sizeMenu = () => { if (!nav.classList.contains('open')) { nav.style.height = ''; return; } const hd = document.querySelector('.site-header'); const top = hd ? hd.getBoundingClientRect().bottom : 96; nav.style.height = Math.ceil(Math.max(200, window.innerHeight - top)) + 1 + 'px'; };
