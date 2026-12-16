@@ -128,6 +128,8 @@ BODY=r'''
 
 <section id="studies" class="studies-sec"><div class="wrap"><h2 class="section-title">Go Deeper</h2><p class="section-sub">Studies and resources that take up the questions this chart raises.</p>
 <div class="studies">
+<a href="who-do-you-say-that-i-am.html"><b>Who Do You Say That I Am?</b><span>A free monograph arguing from John, the Synoptic Gospels, Hebrews and the prophets that Jesus Christ is God.</span></a>
+<a href="commentary-pauline-03-the-person-of-christ-in-paul.html"><b>The Person of Christ in Paul</b><span>A commentary volume arguing from Paul’s letters that Christ is God and became man, for the groups that deny His deity.</span></a>
 <a href="study-54-justification.html"><b>Study 54: Justification</b><span>What Scripture says about being declared righteous before God, the question behind the “How to Be Saved” row.</span></a>
 <a href="study-79-the-realms-of-the-dead.html"><b>Study 79: The Realms of the Dead</b><span>The words Scripture uses for the unseen world, read where each stands, behind the “What Happens After Death?” row.</span></a>
 <a href="commentary-end-of-the-lost.html"><b>The End of the Lost</b><span>A commentary volume on destruction, eternal punishment and annihilationism, for groups that teach soul sleep or annihilation.</span></a>
