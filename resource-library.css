@@ -143,3 +143,4 @@ mark{background:#f6e3a8;color:inherit;padding:0 1px}
 @media(max-width:600px){.rl-ff .sf-inner{padding:16px}.rl-ff .sf-go,.rl-ff .sf-clear{flex:1 1 40%}}
 .rl-row{grid-template-columns:230px auto;justify-content:start}
 @media(max-width:900px){.rl-row{grid-template-columns:104px;justify-content:start}}
+.rl-closing{border-left-width:7px}.rl-closing p{font-size:1.2em;color:#0b4278}
