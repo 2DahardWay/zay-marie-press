@@ -31,7 +31,7 @@ figcaption{font-size:14px;color:#9aa6b8;margin:10px 0 0;text-align:center}
 .dlnote{text-align:center;font-size:14px;color:#9aa6b8;max-width:760px;margin:12px auto 0}
 section.txt{max-width:820px;margin:40px auto 0}h2{font:700 26px Georgia,serif;color:var(--white);margin:0 0 10px}
 details{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:14px 18px}summary{cursor:pointer;font-weight:700;color:var(--white)}summary:focus-visible{outline:2px solid var(--gold)}
-details ul{padding-left:20px}.walk details{margin:0 0 8px}.walk summary{font-size:17px}.walk details p{margin:12px 0 0}.walkback{margin:16px 0 0}.loc{margin:12px 0 0!important}.btn.sm{padding:8px 14px;font-size:14px;min-height:40px}.orient ul,.orient ol{padding-left:22px}.orient li{margin:0 0 6px}details h3{color:var(--white);font-size:17px;margin:16px 0 4px}
+details ul{padding-left:20px}.walk details{margin:0 0 8px}.walk summary{font-size:17px}.walk details p{margin:12px 0 0}.walkback{margin:16px 0 0}.loc{margin:12px 0 0!important}.btn.sm{padding:8px 14px;font-size:14px;min-height:44px}.orient ul,.orient ol{padding-left:22px}.orient li{margin:0 0 6px}details h3{color:var(--white);font-size:17px;margin:16px 0 4px}
 .rel{max-width:820px;margin:34px auto 60px;font-size:15px}
 /* viewer */
 dialog#v{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:#050b16;color:var(--white)}
