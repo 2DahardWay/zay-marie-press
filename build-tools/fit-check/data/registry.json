@@ -6291,6 +6291,21 @@
   "n": 89
  },
  {
+  "id": "S90",
+  "type": "Digital Study",
+  "mode": 1,
+  "series": "Digital Studies",
+  "n": 90,
+  "title": "The First Day",
+  "subtitle": "What the Sources Record from Paul to the Fourth Century",
+  "slug": "study-90-the-first-day.html",
+  "pages": 15,
+  "price": "$5.99",
+  "question": "What do the surviving sources record about the first day of the week, from the New Testament and the churches Paul founded to the fourth century, and what does each say about gathering, rest and the Sabbath? Each source is dated three ways (event, composition, manuscript); Study 78 keeps the Sabbath passages (Romans 14, Galatians 4, Colossians 2), Study 47 the teaching on giving, and Study 38 when an event in Acts becomes a rule.",
+  "source": "page",
+  "key_passages": 13
+ },
+ {
   "id": "V-end-of-the-lost",
   "type": "Commentary Volume",
   "price": "",

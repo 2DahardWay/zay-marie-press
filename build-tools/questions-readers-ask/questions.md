@@ -1,4 +1,4 @@
-# Questions Readers Ask — source list (89 questions, grouped by catalog category)
+# Questions Readers Ask — source list (90 questions, grouped by catalog category)
 
 Each question is worded as a reader would ask it, without stating the study's answer. Format: `N. question → study number title`. One line per study, in catalog-category order. Edit this file, then run build_qra.py.
 
@@ -100,3 +100,4 @@ Each question is worded as a reader would ask it, without stating the study's an
 87. What does Scripture mean by praying in the Spirit, and is praying in tongues the same thing? → 81 Praying in the Spirit
 88. What did the law require of a kinsman-redeemer, and where does Scripture say each requirement was met? → 82 The Kinsman-Redeemer
 89. What does Scripture mean by "the last days," and do all the passages that use the phrase mean the same time? → 87 The Last Days
+90. What do the earliest sources say about the day Christians gathered, about rest on it, and about the Sabbath? → 90 The First Day

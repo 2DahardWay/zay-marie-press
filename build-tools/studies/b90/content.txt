@@ -1,0 +1,263 @@
+#! What You Will Learn in This Study
+
+By the end of this study, you should be able to:
+
+- Separate four claims that are easily run together: a first-day gathering, Sunday observance, Sunday rest and a claim that the Sabbath was transferred.
+- Read Paul's synagogue reasoning, his recorded personal practices, his churches' gatherings and his instructions to Gentile churches as four different kinds of evidence.
+- Date each source three ways: when the event occurred, when the source was composed and when its earliest manuscript was produced.
+- Weigh a source's wording, translation and textual history before treating it as evidence for a day.
+- Compare what each writer explicitly says with the reason he gives and with what he leaves unsaid.
+- Test a proposed origin of Sunday worship against the sources without adding a cause they do not state.
+
+::: callout STUDY GOAL
+To set the New Testament texts and the earliest writers side by side so that you can say what each source records about a day of gathering, rest or Sabbath, how securely it can be dated, what reason its author gives, and what it leaves unsaid.
+:::
+
+## Study Outline
+
+1. Paul and the Churches
+2. The First Day in the Rest of the New Testament
+3. The Earliest Witnesses, to About AD 150
+4. The Second and Third Centuries
+5. The Fourth Century
+6. The Sources Compared
+
+# Introduction
+
+Christians gather on Sunday, and many readers assume that Scripture says why. Two questions are usually answered as one: what the New Testament records about the first day of the week, and how and when Sunday became the day on which Christians regularly gathered. This study separates them. It reports what each surviving source says, when it was written, what reason its author gives, and what the source leaves unsaid.
+
+Four claims are easily run together, and the study keeps them apart. A **first-day gathering** is a record that believers met on the first day of the week. **Sunday observance** is the regular keeping of that day. **Sunday rest** is abstaining from work or business on it. A **claim of Sabbath transfer** is a statement that the duties or meaning of the Sabbath passed to another day. A source may speak to one of these and say nothing of the others.
+
+Every source is dated three ways wherever the evidence allows. The **event** is when the practice or occurrence took place. The **composition** is when the source was written. The **manuscript** is when the earliest surviving copy was made. These can differ by decades or centuries, and the study says so. Each witness is also labelled: **documented** (a contemporary statement), **reported later** (a later writer describing earlier practice) or **disputed** (its text or date is contested).
+
+Four boundaries govern the reading:
+
+1. **Each source is read in its own setting first.** A writer's words are compared with another's only after his own purpose is clear.
+2. **A reason is a reason only where the author states it.** Where he gives none, the study says so.
+3. **Testimony is attributed to its author.** A later writer's claim about apostolic practice is that writer's claim, and it is not reported as an established apostolic fact. His terms, such as "Sabbath," "Lord's day" and "transfer," are reported as his terms.
+4. **No single origin is assumed.** Where the sources give several reasons at different dates, the study reports each and ranks none.
+
+Study 78, *The Sabbath and Its Meanings*, reads the Sabbath passages of Scripture, including Romans 14, Galatians 4 and Colossians 2. This study does not read them again. It asks a narrower question: what do the surviving sources record about the first day? It reports the gatherings and does not treat the Lord's Supper itself. Quotations from ancient writers are short phrases from public-domain English translations, and Greek or Latin wording is given only where it decides a question.
+
+::: callout READ FIRST
+Keep four columns as you read: Gathering, Observance, Rest and Sabbath transfer. Mark a source in a column only if its own words support it, and leave the other columns blank.
+:::
+
+# 1. Paul and the Churches
+
+Four questions are answered in order: what Paul personally practiced, what the churches he founded demonstrably practiced, whether he prescribed a weekly worship day, and what the surviving evidence cannot establish. Four kinds of evidence are kept apart: Paul's personal Jewish practices, his evangelistic activity in synagogues, the congregational assemblies of his churches, and instructions given to Gentile churches. The KJV is quoted below.
+
+### 1.1 What Paul personally practiced
+
+Luke records Paul entering synagogues and reasoning on the sabbath in several cities. Luke also records personal practices: Paul circumcised Timothy, took a vow, and joined four men in a vow and purification in Jerusalem. Paul himself writes about being "as a Jew." The study reports these passages and does not say how Paul understood them beyond what he and Luke state.
+
+Paul's commission never changes: he is the apostle of the Gentiles, and his own gospel is the gospel of the grace of God. When he reasons in the synagogues from Israel's Scriptures, he proclaims Israel's Messiah and kingdom hope to Israel, whose prophetic program remained operative until its national suspension at Acts 28. That is audience-specific proclamation, not a second gospel and not a change of commission; it does not make Paul a Prophecy apostle, and it does not make his hearers members of the Body by that message. The study reports the vow and the purification as Luke records them, with the elders' stated purpose and Paul's own words, and gives no verdict on whether they were law-keeping.
+
+::: table 3,7,6
+| Verse | KJV text | What to observe |
+| Acts 13:14 | went into the synagogue on the sabbath day, and sat down. | Pisidian Antioch. Paul enters the synagogue on the sabbath day. |
+| Acts 17:2 | Paul, as his manner was, went in unto them, and three sabbath days reasoned with them out of the scriptures, | Thessalonica. A custom of reasoning, from Israel's Scriptures. |
+| Acts 18:4 | he reasoned in the synagogue every sabbath, and persuaded the Jews and the Greeks. | Corinth. Jews and Greeks are both in the synagogue. |
+| Acts 16:3 | took and circumcised him because of the Jews which were in those quarters | Timothy's circumcision. Luke gives the reason. |
+| Acts 18:18 | having shorn his head in Cenchrea: for he had a vow. | A vow. Luke gives no further reason. |
+| Acts 21:24 | that thou thyself also walkest orderly, and keepest the law. | The elders' stated purpose for the Jerusalem vow (21:23-26). |
+| 1 Cor 9:20 | unto the Jews I became as a Jew, that I might gain the Jews | Paul's own stated aim. |
+:::
+
+### 1.2 What the Pauline congregations demonstrably practiced
+
+The record of the churches' own gatherings is smaller than the record of Paul's synagogue work.
+
+::: table 3,7,6
+| Verse | KJV text | What to observe |
+| Acts 20:7 | upon the first day of the week, when the disciples came together to break bread, Paul preached unto them, ready to depart on the morrow | Troas. A gathering, on a named day, during a seven-day stay (20:6). |
+| 1 Cor 16:2 | Upon the first day of the week let every one of you lay by him in store | An instruction to set something aside. It does not say "come together." |
+| 1 Cor 11:18 | when ye come together in the church | The Corinthians assemble. No day is named. |
+| 1 Cor 14:26 | when ye come together, every one of you hath a psalm | The order of a gathering. No day is named. |
+| Acts 19:9 | disputing daily in the school of one Tyrannus. | Ephesus. Daily teaching, not a weekly day. |
+:::
+
+At Troas, Luke names the first day and says the disciples came together to break bread. Whether Luke counts the day from sunset or from midnight is not stated, and commentators divide: a UBS translation handbook finds the weight of evidence for "Saturday evening," and others argue for Sunday evening. The text records one gathering during Paul's stay and does not say whether it was usual. In 1 Corinthians 16:1 Paul says he gave the same order to the churches of Galatia. The Greek of 16:2 (*par' heautō tithetō thēsaurizōn*) is translated "at home" by some and "for the common treasury" by one translation; the verse does not say which. At Philippi, Luke places Paul by a river on the sabbath, where prayer was customary (Acts 16:13), and records that Paul and Silas saw and comforted the brethren in Lydia's house (16:40). At Corinth Paul moved to Justus' house next to the synagogue (18:7). These passages name no day for the believers' own meetings.
+
+### 1.3 Did Paul prescribe a weekly worship day?
+
+No text this study reads records Paul prescribing one. The only instruction that names a day, 1 Corinthians 16:2, concerns setting something aside. The Jerusalem letter that Paul and his companions delivered to the churches (Acts 16:4), and that James and the elders repeat in Acts 21:25, names four abstentions for Gentile believers and no day. That is a report of what these passages contain. Romans 14, Galatians 4 and Colossians 2 are the ground of Study 78.
+
+### 1.4 What cannot be established
+
+The four kinds of evidence, kept apart:
+
+::: table 5,5,6,6
+| Kind of evidence | Passages | What it shows | What it does not show |
+| Personal Jewish practices | Acts 16:3; 18:18; 21:23-26; 1 Cor 9:20 | Luke records Paul acting as a Jew; Paul states his aim | Whether the acts were law-keeping; any rule for believers |
+| Evangelistic activity | Acts 13:14-44; 16:13; 17:2; 18:4; 19:8-10 | Paul reasoning with Jews and Greeks on the sabbath and daily | A congregation's own day; Gentile sabbath-keeping |
+| Congregational assembly | Acts 16:40; 20:6-12; 1 Cor 11:18; 14:26 | Churches came together; one first-day gathering at Troas | A regular schedule |
+| Instructions to Gentile churches | 1 Cor 16:1-2; Acts 15:28-29; 21:25 | A first-day setting aside; four abstentions | An order to assemble; a weekly worship day |
+:::
+
+::: callout KEEP APART
+A sabbath synagogue visit is evangelistic. A first-day gathering at Troas is one recorded occasion. A named day for setting aside is not an order to assemble. None of the three is a prescribed schedule.
+:::
+
+- A regular weekly day, Saturday or Sunday, for any congregation Paul founded.
+- Whether the Troas gathering was usual or special, and how Luke reckons the day.
+- Whether the Corinthian setting aside happened at home or in a common store.
+- Whether any Gentile congregation kept the sabbath or the first day because Paul did.
+- Why Luke names the day at Troas.
+
+# 2. The First Day in the Rest of the New Testament
+
+Three other passages bear on the day, and each is reported as written.
+
+::: table 3,7,6
+| Verse | KJV text | What to observe |
+| John 20:19 | Then the same day at evening, being the first day of the week | The first day is stated. |
+| John 20:26 | And after eight days again his disciples were within | "After eight days." The weekday is inferred by counting, not stated. |
+| Rev 1:10 | I was in the Spirit on the Lord's day | The text does not say which day this is. |
+| Heb 10:25 | Not forsaking the assembling of ourselves together | An assembling. No day is named. |
+:::
+
+John states that the disciples were assembled on the first day of the week when Jesus came (20:19). He says only "after eight days" for the second appearance. Counting inclusively gives the same weekday, but John does not say so. Revelation 1:10 uses the expression "the Lord's day" once, and the verse does not identify the day. Later writers use the expression for the first day of the week, and the sections below report each of them in its own words. Hebrews 10:25 speaks of assembling and names no day.
+
+# 3. The Earliest Witnesses, to About AD 150
+
+::: callout THREE DATES
+For each source ask three questions: when did the practice occur, when was the source written, and when was the earliest surviving copy made? A source can be early in the first and late in the third.
+:::
+
+**The Didache (chapter 14).** The Greek reads *kata kyriakēn de kyriou synachthentes*, "on the Lord's of the Lord, having gathered," with no noun; translators supply "day." The gathering is to break bread and give thanks after confessing transgressions, "that your sacrifice may be pure," and a person at odds with another is not to join until reconciled. The text cites Malachi 1:11 and 1:14 as the Lord's word about a pure sacrifice in every place. The date is disputed, from about AD 50 to 120 or later; the one complete Greek manuscript was copied in 1056. The chapter names no day of the week, gives no reason tied to the resurrection and does not mention the Sabbath. *Disputed.*
+
+**Pliny, Epistles 10.96.** Pliny, governor of Bithynia, writing about AD 110 to 112 to Trajan, reports that Christians told him they were accustomed to meet "on a fixed day before dawn" (*stato die ante lucem*) and sing to Christ as to a god. He is reporting what accused Christians said. The letter does not name the day. The text of Book 10 rests on a lost fifth-century manuscript known through early printed editions. *Documented; the day is not named.*
+
+**Ignatius, Magnesians 9.** Ignatius wrote on the road to Rome; tradition places his martyrdom under Trajan (AD 98 to 117), and some argue 135 to 145. The only Greek manuscript of this letter is from the eleventh century. The Greek clause is *mēketi sabbatizontes, alla kata kyriakēn zōntes*, "no longer sabbatizing, but living according to the Lord's ...," and it continues "on which our life arose." The printed Greek has no noun after *kyriakēn*; Fritz Guy reports that the Medicean manuscript reads *zōēn*, "life," and that the Latin and Armenian read differently. Lightfoot translates "the Lord's day," and "day" is the translator's supply. Guy concludes that the sentence cannot be cited for or against Sunday observance. The noun "day" appears in the longer recension, a later expansion. *Disputed.*
+
+**The Epistle of Barnabas (chapter 15).** The author rejects the present Sabbaths, reads the seventh day as a rest still to come after the world's six thousand years, and writes that Christians "keep the eighth day with joyfulness," the day on which Jesus rose from the dead (15:9, from English translations; the Greek of 15:9 was not checked for this study). The date lies after AD 70 and before Hadrian's rebuilding of Jerusalem after 132 to 135, and two readings of the letter's temple language give 96 to 98 or 130 to 132. The eighth day is identified by the author's own description, the day of Jesus' rising. The Gospels place the resurrection on the first day of the week (Luke 24:1; John 20:1), so the identification rests on the Gospels and not on Barnabas's wording. The text does not state what keeping the day involves, does not call it Sunday and does not call it a Sabbath. It is complete in Codex Sinaiticus (fourth century). *Disputed as to date.*
+
+**Justin, First Apology 67.** Justin, writing at Rome about AD 150 to 155, describes a gathering "on the day called Sunday" of those who live in cities or in the country: the writings of the apostles or the prophets are read, the president instructs, they pray, bread is brought with thanksgiving, and those who are able give for the orphans, widows, sick, prisoners and strangers. His stated reasons are that this is the first day on which God made the world and the day on which Jesus Christ rose from the dead. Chapter 67 mentions no rest from work and does not speak of the Sabbath. All of Justin survives in one copy made in 1364, plus a fourth-century fragment of six lines. *Documented.* In the *Dialogue with Trypho* Justin ties the "eighth day" and "the first day after the Sabbath" to the day Christ rose, through the circumcision of the eighth day (chapter 41) and Noah's eight (chapter 138). He tells Trypho that the sabbaths were given to Israel and that Christians keep a "perpetual sabbath." Those are Justin's claims.
+
+# 4. The Second and Third Centuries
+
+**Dionysius of Corinth (about AD 170).** In a letter to Soter, bishop of Rome, Dionysius says they have passed "the Lord's holy day" and on it read Soter's letter. The letter survives only in Eusebius, *Church History* 4.23.11. The day is not identified as Sunday and the statement does not say it is weekly. *Documented; day not identified.*
+
+**Tertullian (about AD 197 to 212).** Writing at Carthage, Tertullian answers a charge of sun-worship by saying that Christians give Sunday to rejoicing for a different reason (*Apology* 16). He says Christians do not kneel on "the day of the Lord's resurrection" and defer even business so as to give no place to the devil, and that some abstain from kneeling on the Sabbath, a matter in dispute before the churches (*On Prayer* 23). He calls the Lord's day a festival "every eighth day" (*On Idolatry* 14) and says Christians count fasting or kneeling on the Lord's day unlawful (*De Corona* 3). Strand dates *On Prayer*, the *Apology* and *Answer to the Jews* before Tertullian's Montanism; *De Corona* is later. In *Answer to the Jews* 4 he argues that the precept of the Sabbath was temporary and that an eternal sabbath is foretold; the unity of that work has been questioned, and the study reports it with that flag. *Documented.*
+
+**Clement of Alexandria (about AD 200).** In *Stromata* 7.12 the true Gnostic "keeps the Lord's day" by abandoning an evil disposition and glorifying the Lord's resurrection in himself. The sense is inward, and the chapter names no weekly day. A claim that Clement is the first Father to use "Lord's day" of Sunday is disputed; Cairus argues that *Stromata* 5.14 does not bear it out. *Documented; sense inward.*
+
+**Origen (about AD 248).** In *Against Celsus* 8.22 Origen answers an objection that Christians observe days. He says Christians observe the Lord's day, the Preparation, the Passover and Pentecost, and that the perfect Christian "is always keeping the Lord's day." The sense is spiritual, and Sunday is not named. All manuscripts descend from a thirteenth-century copy. *Documented.*
+
+**Eusebius on the Ebionites.** Writing in the fourth century, Eusebius reports that the Ebionites kept the Sabbath and other Jewish customs and on the Lord's days celebrated as Christians do, in memory of the resurrection (*Church History* 3.27.5). This is a later report describing earlier practice, not the Ebionites' own testimony. *Reported later.*
+
+# 5. The Fourth Century
+
+**The council of Elvira, canon 21 (Spain).** The canon provides that a person in a city who does not attend church for three Sundays is excluded for a short time. The date is disputed, between about 300 and 312, and Meigne argues that only the first 21 canons were issued at Elvira. The text is known through the Spanish canon collection, and Osius cites the canon at Serdica in 343. *Disputed as to date.*
+
+**Constantine's legislation.** A constitution preserved in Justinian's Code (3.12.2), dated 3 March 321 and addressed to Helpidius, directs judges, townspeople and the trades to rest on "the venerable day of the sun" and permits farm work. Another law (Theodosian Code 2.8.1), dated 3 July 321, allows manumission on that day. The 2026 reassessment by Andrea Bernier argues that Constantine's certain measure was a ban on judicial activity on Sunday and that a general rest came later, with Leo's law of 469; the article treats Eusebius's account as weak support for a general rest. That is a current argument, and the study does not report it as settled. The text calls the day *dies solis* and states no Christian purpose. *Disputed.*
+
+**Eusebius on Constantine.** In the *Life of Constantine* 4.18, written after Constantine's death in 337, Eusebius says the emperor enjoined all his subjects to observe the Lord's day as a day of rest and honoured the day before the Sabbath. *Reported later.*
+
+**The council of Nicaea, canon 20 (AD 325).** Because some knelt on the Lord's day and at Pentecost, the council directs that prayer be made standing. The canon says nothing of rest or attendance. *Documented.*
+
+**Eusebius on Psalm 91.** A Greek sentence attributed to Eusebius's *Commentary on the Psalms* (*PG* 23:1172) reads *tauta hēmeis en tē Kyriakē metatetheikamen*, "these things we have transposed to the Lord's Day," concerning what was to be done on the Sabbath. The Greek is relayed from a search of an ancient-text database and has not been read in an edition for this study. The page that relays it does not identify "we," and the date of the commentary is not established. *Reported later; second-hand.*
+
+**The council of Laodicea, canon 29.** The canon directs that Christians not rest on the Sabbath as Jews do but work that day, and honour the Lord's day, resting then if they are able; those who judaize are to be anathema. The council is dated between 343 and 381. *Documented, late.*
+
+# 6. The Sources Compared
+
+The table sets each source beside the others by composition date, with the reason its author gives and what the source does not establish. It ranks no reason. The study stops at the sources named above: it does not treat the *Didascalia* and the *Apostolic Constitutions*, the second-century controversy over the date of Easter, or writers after the council of Laodicea, and it does not decide any question those sources would raise.
+
+::: table 4,4,6,4,5
+| Source | Date | What it says about the day | Reason given | Does not establish |
+| 1 Cor 16:2 | c. AD 55 | Setting aside on the first day | The collection | A gathering |
+| Acts 20:7 | event c. 57; Acts disputed | Gathering to break bread, first day | None | A regular schedule |
+| Didache 14 | c. 50-120 | Gather, break bread, "Lord's" (noun supplied) | A pure sacrifice | The day |
+| Pliny | c. 110-112 | A fixed day, before dawn | Not stated | The day |
+| Ignatius | after 98 (to 145 on a later dating) | A clause with no noun after "Lord's" | Life arose on it | A noun for day |
+| Barnabas 15 | 96-98 or 130-132 | Keeps the eighth day | New world; Jesus rose | What keeping means |
+| Justin | c. 150-155 | A Sunday assembly described | First day of creation; resurrection | Rest from work |
+| Tertullian | c. 197-212 | Lord's day: joy, no kneeling, business deferred | Resurrection | The Sabbath was transferred |
+| Origen | c. 248 | Lord's days among days observed | Spiritual keeping | A weekly Sunday |
+| Constantine | 321 | Rest on the sun's day | Not stated | A Christian purpose |
+| Eusebius | Ps 91 undated; Life after 337 | Sabbath duties transposed (Ps 91); rest (Life of Const.) | Not stated | Who "we" is |
+| Laodicea 29 | 343-381 | Work on the Sabbath; honour the Lord's day | Not stated | Date |
+:::
+
+::: callout TRACE
+Choose any three sources from the table. For each, write the three dates, whether the source names Sunday, the first day, the eighth day or the Lord's day, the reason its author gives, and one thing it does not say.
+:::
+
+# Conclusion
+
+The sources record a first-day gathering and a first-day setting aside in Paul's lifetime, the eighth day and the day called Sunday as the day of a described assembly by the middle of the second century, and rest and Sabbath-transfer claims in the fourth. Luke records Paul in synagogues on the sabbath, one first-day gathering at Troas and Paul's instruction to set something aside on the first day, and no passage records him prescribing a weekly worship day or a regular schedule for any church he founded. Barnabas identifies the day it keeps as the day Jesus rose, though its date is disputed, and Justin names Sunday and gives the first day of creation and the resurrection as his reasons. Tertullian, about AD 200, documents rejoicing, standing prayer and deferred business on the Lord's day. The law of 321 transmitted under Constantine's name directs judges, townspeople and the trades to rest on the day of the sun, and a 2026 reassessment argues that his certain measure was a ban on judicial activity; Eusebius says the Sabbath's duties were transposed to the Lord's day, and the council of Laodicea forbids resting on the Sabbath and directs honour to the Lord's day. The Didache, Ignatius and the date of Barnabas remain disputed, and the conclusion above does not depend on resolving them. Taken together, these sources show a first-day gathering recorded from Paul's time, Sunday named as the day of a regular assembly by about AD 150, and rest and transfer language belonging to later writers and laws, each with its own stated reason.
+
+# Key Distinctions to Retain
+
+::: table 4,9
+| Distinction | In these sources |
+| Gathering and schedule | Acts 20:7 records one first-day gathering. It does not record a weekly schedule. |
+| Observance, rest and transfer | Sunday observance is a regular keeping of the day, Sunday rest is abstaining from work, and Sabbath transfer is a claim that its duties passed to another day. Justin speaks to assembly; Constantine's law to rest; Eusebius to transfer. |
+| Four kinds of Paul evidence | His personal practices (a vow, a purification) are reported without a verdict. His synagogue reasoning is evangelistic. His churches' meetings name no day except Troas. Only 1 Corinthians 16:2 names a day in an instruction to Gentile churches, and it names the first day for setting something aside. None of these passages prescribes a day of worship or assembly; the two are different instructions. |
+| Event, composition, manuscript | Acts 20:7 was about AD 57, Acts was written later, and the manuscripts are later still. The Didache is dated 50 to 120 and survives in a copy of 1056. |
+| Contemporary and later | Tertullian describes what he and others do. Eusebius, writing later, reports what the Ebionites did and says what "we" have done. |
+| Reason and cause | Justin gives reasons for keeping the day. The sources do not say what first led any church to meet on it. |
+:::
+
+# Scripture-Tracing Exercise
+
+Open your Bible and read each passage in its chapter before you fill its row. Record what the text states, whether it names a day, whether it describes a gathering, and what it leaves unsaid.
+
+::: table 5,4,9 tall
+| Passage | Where to read | Your findings |
+| Troas | Acts 20:6-12 | |
+| Setting aside | 1 Corinthians 16:1-2 | |
+| The synagogue and the Gentiles | Acts 13:14-16, 42-44 | |
+| The first day and the eighth day | John 20:19-26 | |
+| The Lord's day | Revelation 1:10 | |
+:::
+
+# Review and Discussion Questions
+
+1. What does Luke record Paul doing in the synagogues, and what does he record at Troas?
+2. Which words of 1 Corinthians 16:2 say where the contribution is set aside? What do translators and commentators propose, and what does the verse itself leave unsaid?
+3. What does John 20:19 state, and what does John 20:26 leave to be inferred?
+4. What three dates should you ask of any source? Give one source whose dates differ widely.
+5. In what ways do the Didache and Ignatius leave the day unnamed?
+6. What does Barnabas 15 say about the eighth day, and what does it leave unsaid?
+7. What does Justin name, and what reasons does he give?
+8. What is the difference between Sunday assembly, Sunday rest and a claim of Sabbath transfer? Which sources speak to each?
+
+# Teaching Outline
+
+**I. Paul and the Churches:** what Paul practiced; what his churches practiced; whether he prescribed a day; what cannot be established
+
+**II. The First Day in the New Testament:** John 20:19, 26; Revelation 1:10; Hebrews 10:25
+
+**III. The Earliest Witnesses:** the Didache, Pliny, Ignatius, Barnabas, Justin
+
+**IV. The Second and Third Centuries:** Dionysius, Tertullian, Clement, Origen, Eusebius on the Ebionites
+
+**V. The Fourth Century:** Elvira, Constantine, Nicaea, Eusebius, Laodicea; the three dates and the four claims
+
+# Guided Further Study
+
+Read each passage in its chapter before you answer. In each group, observe what is assigned, compare what you found with what this study reports, and record a short conclusion in your own words.
+
+**Observe**
+
+1. Read Acts 13:14-16 and 13:42-44. Note where Paul is, who is present and what the Gentiles ask.
+2. Read Acts 20:6-12. List what Luke states about the day, the gathering and Paul's plans.
+3. Read 1 Corinthians 16:1-4. Note who is addressed, what day is named and what the verse does not say about a gathering.
+4. Read John 20:19-26. Mark the words that state a day and the words that count days.
+
+**Compare**
+
+5. Compare Acts 17:2, 18:4 and 19:8-10. Which passages name the sabbath and which name another time?
+6. Compare 1 Corinthians 11:17-22 with 14:23-26. What do both say about the church's meetings, and what day do they name?
+7. Compare Acts 21:23-26 with 1 Corinthians 9:19-22. What does each state about Paul's aim?
+8. Compare Acts 15:28-29 with Acts 21:25. What do they ask of Gentile believers?
+
+**Conclude**
+
+9. Write one sentence saying what the New Testament passages record about the first day.
+10. Write one sentence saying what no passage you read records Paul as prescribing.
+11. Write one sentence naming a source whose date or text is disputed and one whose reason is stated.
+12. State, from the sources only, the difference between a first-day gathering and a claim of Sabbath transfer.

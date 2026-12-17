@@ -1,9 +1,9 @@
 # Digital Studies — Catalog Category Standard
 
-Version 1.19 — publisher directive, 2026-10-01 (assignments through Study 89). Governs how every Digital Study is classified into one of the five primary catalog categories, and the cover label each category uses. Applies to all current studies and every new study. Each study has exactly one primary category, assigned by its controlling subject. Collections and bundles are separate and unaffected.
+Version 1.20 — publisher directive, 2026-10-01 (assignments through Study 90). Governs how every Digital Study is classified into one of the five primary catalog categories, and the cover label each category uses. Applies to all current studies and every new study. Each study has exactly one primary category, assigned by its controlling subject. Collections and bundles are separate and unaffected.
 
 ## Binding force (settled; do not re-ask)
-This Standard is final and in force. The 89 assignments below are fixed rulings, not proposals. Claude does not ask the publisher where a study belongs, and does not reopen an assigned study, unless the publisher himself changes it. For a new study, Claude classifies it by the procedure below, places the card and cover label accordingly, and states the category and the one-line reason in its delivery message so the publisher can overrule. Changes to a ruling come only from the publisher, and are logged here with a version bump.
+This Standard is final and in force. The 90 assignments below are fixed rulings, not proposals. Claude does not ask the publisher where a study belongs, and does not reopen an assigned study, unless the publisher himself changes it. For a new study, Claude classifies it by the procedure below, places the card and cover label accordingly, and states the category and the one-line reason in its delivery message so the publisher can overrule. Changes to a ruling come only from the publisher, and are logged here with a version bump.
 
 ## Decision procedure for a new study
 Apply the tests in order. The first test that fits decides the category.
@@ -19,7 +19,7 @@ If two tests fit, the earlier test wins, except that a study titled by a bare pa
 - **Kingdom, covenants, Israel's identity, prophecy, Revelation's program, Messiah's credentials** → Israel & Prophecy: 2, 7, 9, 10, 12, 13, 17, 21, 23, 26, 27, 35, 40, 41, 61, 64, 71, 73, 74.
 - **Mystery, Body identity, beginning, standing, hope, instruction** → Body of Christ: 3, 5, 6, 8, 11, 14, 16, 22, 30, 37, 43, 47, 48, 59.
 - **Single-passage walks** → Passages: 15, 19, 20, 24, 25, 28, 29, 62, 63, 65, 66, 67, 70, 76, 77, 83, 84, 85, 86.
-- **One doctrine or term across passages and programs, including the believer's walk, sanctification and security (44, 45, 46)** → Doctrinal Themes: 1, 31, 33, 34, 42, 44, 45, 46, 49, 50, 51, 52, 53, 54, 55, 56, 57, 60, 68, 69, 72, 75, 78, 79, 80, 81, 82.
+- **One doctrine or term across passages and programs, including the believer's walk, sanctification and security (44, 45, 46)** → Doctrinal Themes: 1, 31, 33, 34, 42, 44, 45, 46, 49, 50, 51, 52, 53, 54, 55, 56, 57, 60, 68, 69, 72, 75, 78, 79, 80, 81, 82, 90.
 
 ## Steps whenever a study is added or its category changes
 1. Set the category by the procedure and state it (with one-line reason) in the delivery message.
@@ -63,7 +63,7 @@ Note: the small eyebrow on a card ("Digital Study" or "Biblical Doctrine") is co
 - Covenant methodology = Foundations; covenant content = Israel & Prophecy.
 - Studies 44 (Walking in the Spirit), 45 (Sanctification Under Grace) and 46 (Secure in Christ) are Doctrinal Themes, kept by explicit ruling even though grace instruction and "Pauline commands" also appear in the Body rule.
 
-## Current assignments (89 studies)
+## Current assignments (90 studies)
 
 | Category | Studies | Count |
 |---|---|---|
@@ -71,7 +71,7 @@ Note: the small eyebrow on a card ("Digital Study" or "Biblical Doctrine") is co
 | Israel & Prophecy | 2, 7, 9, 10, 12, 13, 17, 21, 23, 26, 27, 35, 40, 41, 61, 64, 71, 73, 74, 89 | 20 |
 | Body of Christ | 3, 5, 6, 8, 11, 14, 16, 22, 30, 37, 43, 47, 48, 59 | 14 |
 | Passages | 15, 19, 20, 24, 25, 28, 29, 62, 63, 65, 66, 67, 70, 76, 77, 83, 84, 85, 86, 88 | 20 |
-| Doctrinal Themes | 1, 31, 33, 34, 42, 44, 45, 46, 49, 50, 51, 52, 53, 54, 55, 56, 57, 60, 68, 69, 72, 75, 78, 79, 80, 81, 82, 87 | 28 |
+| Doctrinal Themes | 1, 31, 33, 34, 42, 44, 45, 46, 49, 50, 51, 52, 53, 54, 55, 56, 57, 60, 68, 69, 72, 75, 78, 79, 80, 81, 82, 87, 90 | 29 |
 
 Publisher rulings of 2026-10-01 applied in this version: 1 Bride of Christ → Doctrinal Themes; 6 and 11 → Body of Christ; 18 Peter and Paul → Foundations; 41 Kingdom of God or Kingdom of Heaven → Israel & Prophecy; 34 Filled Again → Doctrinal Themes; 36 Jews, Gentiles and the Church of God → Foundations; 60 Churches Named in Scripture → Doctrinal Themes; 37 New Creation → Body of Christ (unchanged); 43 Gospel of the Grace of God → Body of Christ; 57 Eternal Purpose of God → Doctrinal Themes (unchanged); 44–46 → Doctrinal Themes; 58 → Foundations; 59 → Body of Christ.
 
@@ -106,4 +106,5 @@ When a study changes category, re-letter its cover in the cover's own style (sam
 - v1.16 (2026-10-11): Study 86 (The Servant in Isaiah) added to Passages by the decision procedure (one tight cluster, the servant passages of Isaiah 41–53 walked in the order Isaiah gave them, with the New Testament quotations read in their own chapters; it does not trace a doctrine or term across both programs). No existing ruling changed. Counts: Passages 19; 86 studies in all. Cover label PASSAGES.
 - v1.18 (2026-10-25): Study 88 (Unequally Yoked) added to Passages by the decision procedure (test 5: one tight passage, 2 Corinthians 6:14–7:1, walked in the order Paul wrote it, with the quoted lines read in their own chapters; it does not trace a doctrine or term across both programs). No existing ruling changed. Counts: Passages 20; 88 studies in all. Cover label PASSAGES (the supplied cover carries no category label; the publisher approved it as supplied).
 - v1.19 (2026-12-12): Study 89 (The Twelve Tribes) added to Israel & Prophecy by the decision procedure (test 3: the identity and tribal structure of Israel, with the Bible’s lists of the twelve tribes compared and each difference tested against the text; precedent Study 71; no other test fits earlier). Cover label ISRAEL & PROPHECY. Counts: 20 in Israel & Prophecy; 89 studies.
+- v1.20 (2026-12-17): Study 90 (The First Day) added to Doctrinal Themes by the decision procedure (test 2: the first day and the expression “Lord’s day” traced across passages and across both programs, with the early sources reported beside the passages; precedents Studies 78 and 87; tests 3 to 5 do not fit, and the Standard does not mention post-biblical sources, so the placement is subject to the publisher’s ruling). No existing ruling changed. Counts: Doctrinal Themes 29; 90 studies in all. Cover label DOCTRINAL THEMES (the supplied cover art is lettered by Claude in its own style and was approved by the publisher on 2026-12-17).
 - v1.17 (2026-10-16): Study 87 (The Last Days) added to Doctrinal Themes by the decision procedure (test 2: the phrase “the last days” and its near wordings traced across passages and across both programs; not a single-passage walk, so test 5 does not apply). No existing ruling changed. Counts: Doctrinal Themes 28; 87 studies in all. Cover label DOCTRINAL THEMES.

@@ -1,6 +1,6 @@
-# Fit Check Map v1.56
+# Fit Check Map v1.57
 
-Version 1.55. Internal editorial record, approved by the publisher 2026-10-17. Replaces the Digital Studies Relationship Map (v1.54, carried forward whole in the Appendix). Standing rule: this map is consulted first, as the opening step of every topic check (Approval Checkpoint 1), before any study, commentary volume, parable, reader question, companion, resource, map or book is proposed, outlined or drafted: check the passage, the one narrower question, the series arc and the neighbours, and state the verdict. A new product is added to the map in the same pass as its website package.
+Version 1.57. Internal editorial record, approved by the publisher 2026-10-17. Replaces the Digital Studies Relationship Map (v1.54, carried forward whole in the Appendix). Standing rule: this map is consulted first, as the opening step of every topic check (Approval Checkpoint 1), before any study, commentary volume, parable, reader question, companion, resource, map or book is proposed, outlined or drafted: check the passage, the one narrower question, the series arc and the neighbours, and state the verdict. A new product is added to the map in the same pass as its website package.
 ## 1. How to use it
 
 1. Name the passage(s) and the one narrower question. 2. Run `python3 -I build-tools/fit-check/fitcheck.py "<passage>"` and read Sections 5 and 6 below. 3. Read the neighbours' own question in Section 4 (and the PDF when the grade is argued). 4. State the verdict: clear, fit by mode, fit by narrower question, overlap (needs a different question), or duplicate. 5. Check the series arc (Section 3) if a volume is proposed.
@@ -13,7 +13,7 @@ Depth grades come from counts in the publisher's PDFs (argued = named 4+ times, 
 
 | Product family | Items | Source of depth grade |
 |---|---|---|
-| Digital Study | 88 | PDF |
+| Digital Study | 90 | PDF |
 | Bible Book Companion | 66 | PDF |
 | Bible Book Summary (free) | 66 | page |
 | Reader Question | 100 | page |
@@ -291,6 +291,7 @@ A 90-Study guided journal (248 pages, 8 × 10 in, paperback, ISBN 979-8-9978856-
 | S87 | Digital Study | The Last Days | 16 | 5 |
 | S88 | Digital Study | Unequally Yoked | 16 | 6 |
 | S89 | Digital Study | The Twelve Tribes | 21 | 6 |
+| S90 | Digital Study | The First Day | 15 | 6 |
 | P01 | Parable Study | The Growing Seed |  | 4 |
 | P02 | Parable Study | The Mustard Seed and the Leaven |  | 6 |
 | P03 | Parable Study | The Wheat and the Weeds |  | 4 |
@@ -551,6 +552,7 @@ A 90-Study guided journal (248 pages, 8 × 10 in, paperback, ISBN 979-8-9978856-
 | S86 | The Servant in Isaiah | where Isaiah 41–53 says “my servant,” whom does each passage name, what does it say the servant does or suffers, and what does each New Testament quotation say and leave unsaid? | **stated** |
 | S87 | The Last Days | 28–32 beside Acts 2:16–21 for the sake of Acts 2:38, while this study reports only the opening phrase of Acts 2:17; Study 74 reports the final-ruler passages, and this study reads 1 John 2:18 only for the words “the last time”; Study 80 reads 1 Peter 1:20 among the passages on the foundation of the  | **stated** |
 | S89 | The Twelve Tribes | How do the Bible’s lists of Israel’s twelve tribes differ from one another, and what does the text itself say about why? Names, order and number are compared across Genesis 29–49, Exodus 1, Numbers 1, 2, 13, 26 and 34, Deuteronomy 27 and 33, Joshua 14, Judges 5, 1 Chronicles 2–8 and 27, Ezekiel 48 and Revelation 7, without arguing identity: Study 23 keeps who the sealed are, Study 87 the phrase “the last days,” Study 71 the lines of descent. | **stated** |
+| S90 | The First Day | What do the surviving sources record about the first day of the week, from the New Testament and the churches Paul founded to the fourth century, and what does each say about gathering, rest and the Sabbath? Each source is dated three ways (event, composition, manuscript); Study 78 keeps the Sabbath passages (Romans 14, Galatians 4, Colossians 2), Study 47 the teaching on giving, and Study 38 when an event in Acts becomes a rule. | **stated** |
 | P01 | The Growing Seed | What does Jesus teach when a man sows, knows little of how the seed grows, and harvests when it is ripe (Mark 4:26–29)? | *drafted, for review* |
 | P02 | The Mustard Seed and the Leaven | What do the small beginning and large outcome of the mustard seed and the leaven teach about the Kingdom, without assigning meanings the text does not give? | *drafted, for review* |
 | P03 | The Wheat and the Weeds | Why does the Son of Man permit wheat and weeds to grow together until harvest, and what happens when the appointed separation arrives? | *drafted, for review* |
@@ -881,6 +883,7 @@ Related Reading links by product family (rows link to columns):
 | 1.54 | 2026-12-15 | Records nine refinements to the free interactive chart Cults, World Religions & U.S. Denominations (family notes, copy link, phone picker collapse, Go Deeper now 12 cards, the 10-family PDF rebuilt from the page data, Roboto-only PDFs; Master Standard v1.236). Version-log row only: no product added and no narrower question or count changed. |
 | 1.55 | 2026-12-16 | Adds the free monograph One God, Three Persons (Resource Library card 44; Free Resource library count 22; page count 21; Master Standard v1.241). Fit Check verdict: fit by narrower question (the passages on one God, the plural speech and the three named together; Who Do You Say That I Am? and Pauline Doctrine Series Volume 3 are the neighbours). Registry row added; passage tables and PDF grading not re-run. |
 | 1.56 | 2026-12-16 | Adds the free resource The Synoptic Gospels (Resource Library card 45; Free Resource library count 23; 90 entries). Fit Check verdict: overlap on the whole subject, fit by narrower question (what the three Gospels share and where they differ, and the views readers hold, reported without a position; Harmony of the Gospels, Gospel Commentary Volumes 1 to 5 and the Matthew, Mark and Luke companions are the neighbours; the Synoptic problem itself was untreated). Registry row added; passage tables and PDF grading not re-run. Master Standard v1.243. |
+| 1.57 | 2026-12-17 | Adds Digital Study 90, The First Day: What the Sources Record from Paul to the Fourth Century (15 pages with the cover; Doctrinal Themes, test 2: the first day and the expression “Lord’s day” traced across Scripture and the early sources; Master Standard v1.244). Fit Check verdict: overlap on Acts 20:7 and Acts 13–21 (crowded), fit by narrower question (what the sources record about the first day, dated three ways, with a first-day gathering, Sunday rest and a claim of Sabbath transfer kept apart; Study 78 is the main boundary and keeps the Sabbath passages; Study 47 argues 1 Corinthians 16:1–2 as giving and this study reads only the day it names; Study 38 tests when an event in Acts becomes a rule). Neighbours linked: Studies 78, 47, 38, Acts Commentary Volumes 3 and 5 and Pauline Doctrine Series Volume 4; no reciprocal link added because each already carries three Digital Studies links (Study 38 four). Registry row, the page’s key-passage rows and its related-reading edges added; the PDF grading of the study was not run. |
 
 ## Appendix. Digital Studies Relationship Map v1.54 (carried forward whole)
 
