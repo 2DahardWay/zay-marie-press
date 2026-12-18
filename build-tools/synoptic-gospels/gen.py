@@ -1,9 +1,10 @@
-# Generates synoptic-gospels.html (review copy) using the Harmony page's styles and start-here.html's head, header, footer.
+# Generates synoptic-gospels.html. Presentation: build-tools/synoptic-gospels/override.css (CLAUDE.md v1.246). Review copy using the Harmony page's styles and start-here.html's head, header, footer.
 # Run from the repo root:  python3 build-tools/synoptic-gospels/gen.py
 import re, sys, html
 sys.path.insert(0, 'build-tools/synoptic-gospels')
 from data import SECTIONS
 hg = open('build-tools/harmony-of-the-gospels/gen.py', encoding='utf-8').read()
+OVERRIDE = open('build-tools/synoptic-gospels/override.css', encoding='utf-8').read()
 CSS = hg[hg.index("CSS = '''")+len("CSS = '''"):hg.index("</style>'''")+len("</style>")]
 src = open('start-here.html', encoding='utf-8').read()
 head = src[:src.index('<style>')]; tail = src[src.index('<footer'):]
@@ -21,7 +22,7 @@ def cell(label, ref):
     if not ref: return '<td class="none" data-l="%s"><span class="dash" aria-hidden="true">—</span><span class="nr">Not recorded</span></td>' % label
     return '<td class="ref" data-l="%s">%s</td>' % (label, html.escape(ref, quote=False))
 def section(num, title, key, desc, rows):
-    o = ['<details class="hg-sec" id="%s"><summary>%s. %s<small>%d entries</small></summary><div class="in"><p class="d">%s</p>' % (key, num, html.escape(title), len(rows), esc(desc))]
+    o = ['<details class="hg-sec" id="%s"><summary><span class="num">%s.</span> <span class="ttl">%s</span> <small class="cnt">%d entries</small><span class="tog" aria-hidden="true"></span></summary><div class="in"><p class="d">%s</p>' % (key, num, html.escape(title), len(rows), esc(desc))]
     o.append('<table class="hg-table"><caption class="nr">%s: Matthew, Mark and Luke compared</caption><thead><tr><th class="ev" scope="col">Event or teaching</th><th scope="col">Matthew</th><th scope="col">Mark</th><th scope="col">Luke</th></tr></thead><tbody>' % html.escape(title))
     for i, (t, m, mk, l, kind, note) in enumerate(rows, 1):
         o.append('<tr class="ent" id="%s-%02d"><th class="ev" scope="row">%s</th>%s%s%s</tr>' % (key, i, html.escape(t), cell('Matthew', m), cell('Mark', mk), cell('Luke', l)))
@@ -43,7 +44,7 @@ VIEWS = [
 vh = ''.join('<li><strong>%s.</strong> %s <em>The strongest point made for it:</em> %s</li>' % (html.escape(a), html.escape(b), html.escape(c)) for a, b, c in VIEWS)
 MAIN = '''<main>
 <section class="hg-hero"><div class="wrap"><div class="hg-pill">Free · Study Resource</div><h1>The Synoptic Gospels</h1><p class="st">How Matthew, Mark, and Luke Relate</p><p>A companion to the <a href="harmony-of-the-gospels.html">Harmony of the Gospels</a>. See what the first three Gospels share, what only two share, what each has alone, and the main ways readers have explained the relationship.</p>
-<ul class="hg-jump"><li><a href="#what-is">What “Synoptic” means</a></li><li><a href="#triple">What the three share</a></li><li><a href="#double">What only two share</a></li><li><a href="#alone">What each has alone</a></li><li><a href="#settings">Different settings</a></li><li><a href="#wording">Wording differences</a></li><li><a href="#views">How readers explain it</a></li><li><a href="#observe">How to read the three together</a></li><li><a href="#next">Where to go next</a></li></ul></div></section>
+<nav class="sg-nav" aria-label="On this page"><div class="sg-grp"><p class="sg-gh" id="ng1">Understanding the Gospels</p><ul class="hg-jump" aria-labelledby="ng1"><li><a href="#what-is"><b>1</b> What “Synoptic” means</a></li><li><a href="#views"><b>7</b> How readers explain it</a></li></ul></div><div class="sg-grp"><p class="sg-gh" id="ng2">Comparing the Accounts</p><ul class="hg-jump" aria-labelledby="ng2"><li><a href="#triple"><b>2</b> What the three share</a></li><li><a href="#double"><b>3</b> What only two share</a></li><li><a href="#alone"><b>4</b> What each has alone</a></li><li><a href="#settings"><b>5</b> Different settings</a></li><li><a href="#wording"><b>6</b> Wording differences</a></li></ul></div><div class="sg-grp"><p class="sg-gh" id="ng3">Studying Further</p><ul class="hg-jump" aria-labelledby="ng3"><li><a href="#observe"><b>8</b> How to read the three together</a></li><li><a href="#next"><b>9</b> Where to go next</a></li></ul></div></nav></div></section></div></section>
 
 <section class="hg" id="what-is"><div class="wrap"><h2>1. What “Synoptic” Means</h2>
 <p class="sub">“Synoptic” comes from a Greek word meaning “seeing together.” It is a label readers use for Matthew, Mark and Luke, because the three can be set side by side and seen as one view of the Lord’s ministry. John is usually studied apart, because most of what it records is found only in John.</p>
@@ -53,9 +54,10 @@ MAIN = '''<main>
 <p class="sub" style="margin-top:18px">Matthew, Mark and Luke are compared here by reference, not by quotation. Open each passage and read it in its own context. The <a href="harmony-of-the-gospels.html">Harmony of the Gospels</a> shows all four Gospels side by side and carries Comparison Notes on related passages.</p></div></section>
 
 <section class="hg alt" id="tables"><div class="wrap"><h2>The Comparison</h2><p class="sub">%d entries in five sections. Open a section to compare the three accounts. Where a Gospel has no corresponding account, the cell says so. The order inside a section is a convenience, not a claim about chronology.</p>
+<p class="sg-instr">Select any category below to compare the Gospel accounts by Scripture reference.</p>
 <div class="hg-bar"><button type="button" id="hg-open">Expand all sections</button><button type="button" id="hg-close">Collapse all sections</button></div>
 <div class="hg-key"><span><span class="hg-note">Note</span> what the text itself shows</span><span><span class="hg-flag">&#9873; Comparison Note</span> apparently related passages where the page does not silently settle a question of identification, sequence or wording (%d marked)</span></div>
-<ul class="hg-jump" style="margin:0 0 22px">%s</ul>
+<nav aria-label="Comparison categories"><ul class="hg-jump sg-catjump" style="margin:0 0 22px">%s</ul></nav>
 %s</div></section>
 
 <section class="hg" id="views"><div class="wrap"><h2>7. How Readers Have Explained the Relationship</h2>
@@ -69,14 +71,14 @@ MAIN = '''<main>
 
 <section class="hg" id="next"><div class="wrap"><h2>9. Where to Go Next</h2><p class="sub">These free and paid resources take up the Gospels from other directions.</p>
 <ul class="hg-rel">
-<li><a href="harmony-of-the-gospels.html">Harmony of the Gospels<span>All four Gospels side by side, with Comparison Notes.</span></a></li>
-<li><a href="commentary-gospel-01-the-sermon-on-the-mount.html">The Sermon on the Mount | Gospel Commentary Series<span>Section 5 in depth.</span></a></li>
-<li><a href="commentary-gospel-03-the-olivet-discourse.html">The Olivet Discourse | Gospel Commentary Series<span>The Olivet passages in depth.</span></a></li>
-<li><a href="packet-matthew.html">Bible Book Companion: Matthew<span>The book through its key passages.</span></a></li>
-<li><a href="packet-mark.html">Bible Book Companion: Mark<span>The book through its key passages.</span></a></li>
-<li><a href="packet-luke.html">Bible Book Companion: Luke<span>The book through its key passages.</span></a></li>
-<li><a href="jesus-ministry-map.html">The Lord’s Ministry Route Map<span>Where the ministry took place.</span></a></li>
-<li><a href="parables.html">Parable Studies<span>The parables, one study each.</span></a></li>
+<li><a href="harmony-of-the-gospels.html">Harmony of the Gospels<span>All four Gospels side by side, with Comparison Notes.</span><em class="tag free">Free resource</em></a></li>
+<li><a href="commentary-gospel-01-the-sermon-on-the-mount.html">The Sermon on the Mount | Gospel Commentary Series<span>Section 5 in depth.</span><em class="tag paid">Paid commentary volume</em></a></li>
+<li><a href="commentary-gospel-03-the-olivet-discourse.html">The Olivet Discourse | Gospel Commentary Series<span>The Olivet passages in depth.</span><em class="tag paid">Paid commentary volume</em></a></li>
+<li><a href="packet-matthew.html">Bible Book Companion: Matthew<span>The book through its key passages.</span><em class="tag paid">Paid companion</em></a></li>
+<li><a href="packet-mark.html">Bible Book Companion: Mark<span>The book through its key passages.</span><em class="tag paid">Paid companion</em></a></li>
+<li><a href="packet-luke.html">Bible Book Companion: Luke<span>The book through its key passages.</span><em class="tag paid">Paid companion</em></a></li>
+<li><a href="jesus-ministry-map.html">The Lord’s Ministry Route Map<span>Where the ministry took place.</span><em class="tag free">Free resource</em></a></li>
+<li><a href="parables.html">Parable Studies<span>The parables, one study each.</span><em class="tag paid">Paid parable studies</em></a></li>
 </ul></div></section>
 <script>
 (function(){var s=document.querySelectorAll('details.hg-sec');
@@ -89,7 +91,7 @@ var j=document.querySelectorAll('.hg-jump a[href^="#"]');for(var i=0;i<j.length;
 })();
 </script>
 </main>''' % (total, flags, jump, tables, vh)
-out = head + CSS + '</head><body>'
+out = head + CSS + OVERRIDE + '</head><body>'
 hs = src.index('<header'); me = src.index('<main')
 out += src[hs:me] + MAIN + tail
 open('synoptic-gospels.html', 'w', encoding='utf-8').write(out)
