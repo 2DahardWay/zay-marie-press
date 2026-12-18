@@ -144,3 +144,51 @@ mark{background:#f6e3a8;color:inherit;padding:0 1px}
 .rl-row{grid-template-columns:230px auto;justify-content:start}
 @media(max-width:900px){.rl-row{grid-template-columns:104px;justify-content:start}}
 .rl-closing{border-left-width:7px}.rl-closing p{font-size:1.2em;color:#0b4278}
+
+/* ===== Resources page improvement pass (staging, 2026-12-17) ===== */
+.rl-ff h2{margin:0 0 6px;font:700 1.55rem Georgia,serif;color:#1b3350;letter-spacing:0;text-transform:none}
+.rl-browse-eyebrow{font:700 .78rem 'Montserrat',Arial,sans-serif;letter-spacing:.14em;color:#176536;margin:0 0 10px}
+.rl-grid{gap:24px}
+.rl-card{min-height:0;padding:26px 26px 24px;border-radius:6px;box-shadow:0 2px 8px rgba(29,37,32,.06);height:100%;box-sizing:border-box;text-decoration:none;color:inherit}
+.rl-card:hover,.rl-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(29,37,32,.12)}
+.rl-card:focus-visible{outline:3px solid #0b4278;outline-offset:3px}
+.rl-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.rl-meta .rl-category{margin:0;display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--rl-accent,#176536);color:#143823;background:#fff;font:700 .68rem 'Montserrat',Arial,sans-serif;letter-spacing:.07em}
+.rl-meta .rl-new{margin:0}
+.rl-card h3{font-size:1.7rem;line-height:1.12;margin:0 0 10px;color:#0f3320}
+.rl-fmts{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0}
+.rl-fmt{display:inline-flex;align-items:center;padding:3px 9px;border-radius:4px;background:#0b2748;color:#fff;font:700 .66rem 'Montserrat',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.rl-fmt-pdf{background:#fff;color:#0b2748;border:1px solid #0b2748}
+.rl-card p{font-size:1rem;line-height:1.62;color:#3f4b44;margin:0 0 18px}
+.rl-tags{margin-top:auto;margin-bottom:20px}
+.rl-tag{background:#eef3ed;color:#33433a;font-size:.72rem;padding:4px 9px}
+.rl-open{display:flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;padding:10px 16px;border-radius:4px;background:#176536;color:#fff;font:800 .78rem 'Montserrat',Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:background .15s}
+.rl-card:hover .rl-open,.rl-card:focus-visible .rl-open{background:#0f4f29}
+.rl-filter{min-height:44px;padding:9px 16px;font-size:.8rem}
+.rl-filter.active:before{content:"✓";margin-right:7px;font-weight:800}
+.rl-filter.active{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--chip-accent)}
+.rl-catdesc{margin:6px 0 8px;padding:10px 14px;border-left:4px solid #176536;background:#fff;color:#26342d;font:500 .95rem/1.5 'Montserrat',Arial,sans-serif}
+.rl-catdesc[hidden]{display:none}
+.rl-qlink a,.rl-start a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){.rl-card{padding:22px 20px}.rl-card h3{font-size:1.5rem}.rl-filter{font-size:.78rem}}
+.rl-chip-n{opacity:1}
+.rl-new{background:#8a6414}
+.rl-filter:not(.active) .rl-chip-n{color:#3d4c43}
+.sf-go,.sf-clear{min-height:44px}
+div.rl-card[role="button"]{display:flex}
+.rl-ff input[type=search]{min-height:44px;box-sizing:border-box}
+
+/* Finder suggestion chips: larger effective touch target without changing visual size */
+.rl-ff .sf-try button{position:relative}
+.rl-ff .sf-try button:after{content:"";position:absolute;left:-2px;right:-2px;top:-10px;bottom:-10px}
+.rl-ff .sf-try .sf-shuf{position:relative}
+.rl-ff .sf-try .sf-shuf:after{top:-14px;bottom:-14px;left:-6px;right:-6px}
+.rl-ff .sf-try .sf-row{margin-bottom:20px!important}
+/* Acts Overlap chart: fit the width; larger view on request */
+@media(max-width:620px){.resource-timeline svg{min-width:0!important}}
+.rl-ff .sf-try .sf-row{row-gap:18px!important}
+
+.rl-ff .sf-match{display:inline-block;margin:4px 0 0;padding:2px 9px;border-radius:999px;font:700 .72rem/1.4 Montserrat,Arial,sans-serif;letter-spacing:.02em}
+.rl-ff .sf-cites{background:#e4f1e8;color:#0f4f29;border:1px solid #176536}
+.rl-ff .sf-topic{background:#fff;color:#26342d;border:1px dashed #6b7a70}
+.rl-ff .sf-try .sf-tl{display:block;margin-bottom:22px}
