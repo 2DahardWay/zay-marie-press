@@ -4,7 +4,7 @@ import re
 S=open('start-here.html',encoding='utf-8').read()
 head=S[:S.index('<style')]
 URL='https://zaymariepress.com/read-the-text.html'
-TITLE='Read the Text: A Free Bible Reading Game | Zay-Marie Press'
+TITLE='How Well Do You Read In Context: A Free Bible Reading Game | Zay-Marie Press'
 DESC='Five questions a day, plus unlimited practice, that test how carefully you read what a Bible passage says, leaves unsaid, and states in its surrounding context. Free, no account, with a link to the full Reader Question behind each.'
 head=re.sub(r'<title>.*?</title>','<title>'+TITLE+'</title>',head)
 head=re.sub(r'(<meta name="description" content=")[^"]*','\\1'+DESC,head)
@@ -13,7 +13,7 @@ head=re.sub(r'(<meta name="twitter:title" content=")[^"]*','\\1'+TITLE,head)
 head=re.sub(r'(<meta property="og:description" content=")[^"]*','\\1'+DESC,head)
 head=re.sub(r'(<meta name="twitter:description" content=")[^"]*','\\1'+DESC,head)
 head=head.replace('https://zaymariepress.com/start-here.html',URL)
-ld='{"@context":"https://schema.org","@type":"WebApplication","name":"Read the Text","description":"'+DESC+'","url":"'+URL+'","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Zay-Marie Press"}}'
+ld='{"@context":"https://schema.org","@type":"WebApplication","name":"How Well Do You Read In Context","description":"'+DESC+'","url":"'+URL+'","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Zay-Marie Press"}}'
 head+='<script type="application/ld+json">'+ld+'</script>'
 hdr=S[S.index('</style></head><body>')+len('</style></head><body>'):S.index('<main')]
 ftr=S[S.index('</main>')+len('</main>'):]
@@ -54,7 +54,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 @media(prefers-reduced-motion:no-preference){.rtt-bar span{transition:width .3s}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 '''
 BODY='''<main>
-<section class="rtt-hero"><div class="wrap"><div class="rtt-pill">Free Resource · Reader Questions</div><h1>Read the Text</h1><p class="rtt-sub">How carefully do you read what Scripture actually says?</p><p>Each question asks you to look closely at Scripture: what a passage says, what it leaves unsaid, what the surrounding verses state, or who is speaking to whom. The passage is one tap away, and opening it never costs you anything. This is a game of careful reading, not memory.</p></div></section>
+<section class="rtt-hero"><div class="wrap"><div class="rtt-pill">Free Resource · Reader Questions</div><h1>How Well Do You Read In Context</h1><p class="rtt-sub">How carefully do you read what Scripture actually says?</p><p>Each question asks you to look closely at Scripture: what a passage says, what it leaves unsaid, what the surrounding verses state, or who is speaking to whom. The passage is one tap away, and opening it never costs you anything. This is a game of careful reading, not memory.</p></div></section>
 <section class="rtt-main"><div class="rtt-wrap">
 <p class="rtt-nostore" id="rtt-nostore" hidden>Your browser is not saving progress, so your streak and today’s answers will be kept only until you close this page.</p>
 <div class="rtt-tabs" role="tablist" aria-label="Game mode"><button class="rtt-tab" id="rtt-tab-daily" role="tab" aria-selected="true" aria-controls="rtt-daily" type="button">Today’s Five</button><button class="rtt-tab" id="rtt-tab-practice" role="tab" aria-selected="false" aria-controls="rtt-practice" tabindex="-1" type="button">Practice</button></div>
@@ -65,7 +65,7 @@ BODY='''<main>
 <div id="rtt-live" class="rtt-sr" role="status" aria-live="assertive"></div>
 <div class="rtt-how"><h2>How it works</h2><p>Today’s Five is the same five questions for everyone each day, with no timer, no speed bonus and no account. Practice draws from the same questions without limit. Every correct answer is established by the words of the passage itself.</p><ul><li>Open the passage whenever you like. It costs nothing.</li><li>After you answer, the passage and a short note on what to notice appear.</li><li>Each question comes from a free Reader Question. Where the Reader Question takes the interpretation further, a link takes you to the full answer.</li></ul><p>Your progress is saved only in this browser. Nothing is sent to a server. Scripture is quoted from the King James Version. <a href="questions.html">Browse all the Reader Questions →</a></p></div>
 </div></section></main>'''
-tail='<script src="read-the-text-data.js?v=20261212-rt2"></script><script src="read-the-text.js?v=20261212-rt3"></script>'
+tail='<script src="read-the-text-data.js?v=20261212-rt2"></script><script src="read-the-text.js?v=20261218-rt4"></script>'
 html=head+'<style>'+CSS+'</style></head><body>'+hdr+BODY+ftr
 html=html.replace('<script src="site.js"></script>','<script src="site.js"></script>'+tail,1)
 open('read-the-text.html','w',encoding='utf-8').write(html)

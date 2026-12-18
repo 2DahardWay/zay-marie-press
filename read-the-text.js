@@ -139,7 +139,7 @@ function renderDailyDone(rec){
   var score=rec.answers.filter(function(x){return x.ok;}).length;
   $('#rtt-progress').innerHTML='<span class="rtt-pn">Today’s Five complete</span>';
   var sym=rec.answers.map(function(x){return x.ok?'🟩':'⬜';}).join('');
-  var share='Read the Text · '+today+'\n'+score+'/5 '+sym+'\n'+SITE;
+  var share='How Well Do You Read In Context · '+today+'\n'+score+'/5 '+sym+'\n'+SITE;
   var box=el('div','rtt-done');
   box.innerHTML='<h3>Your score: <span class="rtt-score">'+score+' out of 5</span></h3><p class="rtt-syms" aria-label="Results in order: '+rec.answers.map(function(x){return x.ok?'correct':'not quite';}).join(', ')+'">'+rec.answers.map(function(x,i){return'<span class="rtt-sym '+(x.ok?'ok':'no')+'"><span class="rtt-symn">'+(i+1)+'</span>'+(x.ok?'✓':'✕')+'</span>';}).join('')+'</p>'
    +'<p>Streak: <b>'+currentStreak()+'</b> day'+(currentStreak()===1?'':'s')+'. A perfect score is not needed to keep it. Come back tomorrow for a new five.</p>';
