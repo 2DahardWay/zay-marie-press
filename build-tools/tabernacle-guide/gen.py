@@ -2,7 +2,7 @@
 """Generates tabernacle-types-and-shadows.html. Run from the repo root:
    python3 -I build-tools/tabernacle-guide/gen.py
 Edit data.py (content), svgs.py (art) or this file (page); never edit the generated HTML."""
-import sys,html,json
+import sys,html,json,re
 sys.path.insert(0,'build-tools/tabernacle-guide')
 import data,svgs
 from data import *
@@ -33,7 +33,7 @@ def hs(i,x,y,name):
             '<circle class="hit" cx="%d" cy="%d" r="22" fill="transparent"/><circle class="dot" cx="%d" cy="%d" r="14"/>'
             '<text x="%d" y="%d" text-anchor="middle" dominant-baseline="central">%d</text></g>')%(i,i,E(name),i,E(name),x,y,x,y,x,y,i)
 N={i[0]:i[1] for i in ITEMS}
-def plan(base=''):
+def plan(base='',split=False):
     S=780/1536.0
     A=lambda x,y:(round(x*S),round(y*S))
     s=[]
@@ -53,6 +53,7 @@ def plan(base=''):
     pos={0:(40,225),1:(75,470),2:(560,268),3:(405,510),4:(418,408),5:(668,458),6:(905,318),7:(1010,545),8:(960,468),9:(965,372),10:(1058,440),
          11:(1138,420),12:(1330,470),13:(1235,448),14:(1238,392),15:(1130,262)}
     for i,(x,y) in pos.items(): s.append(hs(i,*A(x,y),N[i]))
+    nc=len(s)
     # priest panel
     s.append('<rect x="798" y="6" width="296" height="518" rx="8" fill="#14223a" stroke="#32435f"/><text x="946" y="28" text-anchor="middle" font-size="12" fill="#e8c547" font-family="Arial" letter-spacing="2">THE HIGH PRIEST</text>')
     s.append('<image href="%sassets/tabernacle-photo-21-high-priest.webp" x="810" y="40" width="272" height="408" preserveAspectRatio="xMidYMid slice"/>'%base)
@@ -60,8 +61,12 @@ def plan(base=''):
     Pt=lambda x,y:(round(810+x*P),round(40+y*P))
     for i,(x,y,w,h) in {17:(470,60,200,70),18:(600,240,170,110),19:(490,350,200,200),21:(410,540,300,90),20:(330,1200,490,130),16:(270,380,150,300),22:(255,950,130,230)}.items():
         s.append('<rect class="part gar" data-id="%d" x="%d" y="%d" width="%d" height="%d" rx="6" fill="transparent"/>'%(i,*Pt(x,y),round(w*P),round(h*P)))
-    for i,(x,y) in {17:(545,100),18:(690,300),19:(585,455),21:(520,588),20:(580,1265),16:(330,470),22:(300,1030)}.items(): s.append(hs(i,*Pt(x,y),N[i]))
+    for i,(x,y) in sorted({17:(545,100),18:(690,300),19:(585,455),21:(520,588),20:(580,1265),16:(330,470),22:(300,1030)}.items()): s.append(hs(i,*Pt(x,y),N[i]))
     s.append('<text x="946" y="470" text-anchor="middle" font-size="11" fill="#c4cad4" font-family="Arial">Aerial view and portrait: AI-generated</text><text x="946" y="488" text-anchor="middle" font-size="11" fill="#c4cad4" font-family="Arial">artist\u2019s renderings; not to scale.</text>')
+    if split:
+        court=''.join(s[:nc]); pri=''.join(s[nc:])
+        return ('<svg id="plan" viewBox="0 0 780 520" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive floor plan of the tabernacle court and tent. Numbered points 0 to 15 open the matching card below.">'+court+'</svg>',
+                '<svg id="planp" viewBox="794 0 304 530" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="The high priest, with numbered points 16 to 22 for his garments and censer. Each opens the matching card below.">'+pri+'</svg>')
     return '<svg id="plan" viewBox="0 0 1100 530" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive floor plan of the tabernacle court and the high priest. Numbered points open the matching card below.">'+''.join(s)+'</svg>'
 
 def zone_of(i): return [x for x in ITEMS if x[0]==i][0][2]
@@ -75,14 +80,32 @@ def photo(i):
     tall=(i==21)
     return ('<figure class="ph%s"><img src="assets/%s.webp" alt="%s, artist\u2019s rendering" loading="lazy" decoding="async" width="%d" height="%d"/>'
             '<figcaption>%s</figcaption></figure>')%(' tall' if tall else '',f,E(nm),800 if tall else 1200,1200 if tall else 800,E(cap))
+OTB={'Gen','Exod','Lev','Num','Deut','Josh','Judg','Ruth','1 Sam','2 Sam','1 Kgs','2 Kgs','1 Chr','2 Chr','Ps','Prov','Isa','Jer','Ezek','Dan','Hos','Joel','Amos','Zech','Mal'}
+NTB={'Matt','Mark','Luke','John','Acts','Rom','1 Cor','2 Cor','Gal','Eph','Phil','Col','1 Thess','2 Thess','1 Tim','2 Tim','Titus','Heb','Jas','1 Pet','2 Pet','1 John','Rev'}
+def split_refs(refs):
+    ot=[];nt=[];cur=None
+    for seg in [x.strip() for x in refs.split(';') if x.strip()]:
+        m=re.match(r'^((?:[123] )?[A-Z][a-z]+)\.? ',seg)
+        if m and (m.group(1) in OTB or m.group(1) in NTB): cur=m.group(1)
+        elif re.match(r'^\d',seg) and cur: pass
+        else: return None
+        (ot if cur in OTB else nt).append(seg)
+    return ot,nt
+def refs_html(refs):
+    r=split_refs(refs)
+    if not r: return E(refs)
+    ot,nt=r;o=[]
+    if ot:o.append('<b>Old Testament:</b> '+E('; '.join(ot)))
+    if nt:o.append('<b>New Testament:</b> '+E('; '.join(nt)))
+    return ' \u00b7 '.join(o)
 def card(it):
     i,name,z,dims,refs,typ,ful,tg,ak=it
     pr=' \u00b7 '.join([E(dims),E(refs)])
     return ('<details class="card" id="item-%d" data-id="%d" data-zone="%s"><summary><span class="num">%d</span><span class="ttl">%s<small>%s</small></span>'
       '<span class="zb z-%s">%s</span><span class="tg t-%s">%s</span></summary><div class="cbody"><div class="cart">%s%s</div><div class="ctext">'
-      '<h4>Dimensions &amp; Scripture</h4><p>%s. <span class="refs">%s</span></p><h4>Old Testament Type / Shadow</h4><p>%s</p>'
-      '<h4>New Testament Fulfillment in Jesus Christ</h4><p>%s</p><p class="acts"><button type="button" class="showmap">Show on the map</button><span class="tagnote">Evidence: <b>%s</b></span></p></div></div></details>')%(
-      i,i,z,i,E(name),E(dims),z,ZNAME[z],tg,TAGN[tg],photo(i),'',E(dims),E(refs),E(typ),E(ful),TAGN[tg])
+      '<h4>Dimensions &amp; Relevant Scripture</h4><p>%s. <span class="refs">%s</span></p><h4>What It Was and How It Served Under the Law</h4><p>%s</p>'
+      '<h4>Its Relationship to Christ</h4><p>%s</p><p class="acts"><button type="button" class="showmap">Show on the map</button><span class="tagnote">How this is known: <b>%s</b></span></p></div></div></details>')%(
+      i,i,z,i,E(name),E(dims),z,ZNAME[z],tg,TAGN[tg],photo(i),'',E(dims),refs_html(refs),E(typ),E(ful),TAGN[tg])
 
 CSS=r'''
 :root{--navy:#0b1628;--panel:#14223a;--gold:#d4af37;--gold2:#e8c547;--white:#f7f7f2;--parch:#f3efe2;--muted:#c4cad4;--line:#32435f}
@@ -164,10 +187,39 @@ section{padding:34px 0}
 .gd a:hover{border-color:var(--gold)}.gd b{color:var(--white);font:700 17px Georgia,serif}.gd span{font-size:14px}.gd img{width:70px;height:auto;border-radius:6px;border:1px solid var(--line)}
 .gd .free{color:var(--gold2);font-weight:700;font-size:12px;letter-spacing:.08em}
 .footer{text-align:center;padding:30px 12px 40px;color:#8f9bb0;font-size:14px;border-top:1px solid #1d2a40;margin-top:20px}
+
+.skip{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--gold2);font-weight:700;font-size:14px}
+.planrow{display:flex;gap:10px;align-items:flex-start}.planrow #plan{flex:780 1 0;min-width:0;width:auto}.planrow #planp{flex:304 1 0;min-width:0;width:auto;height:auto}
+.viewbig{display:none;margin:10px auto 0;min-height:44px}
+.dlg{border:1px solid var(--gold);border-radius:12px;background:#0f1c33;color:var(--muted);padding:0;width:min(96vw,1560px);max-height:94vh}
+.dlg::backdrop{background:rgba(5,10,20,.8)}
+.dlg header{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;justify-content:space-between;background:#081120;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dlg header p{margin:0;font-size:14px}
+.dlgbody{overflow:auto;max-height:calc(94vh - 70px);padding:10px}
+.dlgplan{display:flex;gap:10px;align-items:flex-start;width:1500px}.dlgplan svg{height:auto}.dlgplan #plan2{flex:780 1 0}.dlgplan #planp2{flex:304 1 0}
+.start{max-width:940px;margin:0 auto}.start h2{margin-bottom:14px}
+.start dl{margin:0;display:grid;grid-template-columns:200px 1fr;gap:12px 20px}.start dt{color:var(--gold2);font:700 13px Arial;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}.start dd{margin:0;font-size:16px}
+.boxp{background:#0f1c33;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:18px 22px}
+.keyb{max-width:940px;margin:0 auto 18px}.keyb ul{list-style:none;margin:8px 0 0;padding:0}.keyb li{margin:0 0 8px;font-size:15.5px}.keyb b{color:var(--white)}
+.teach{max-width:940px;margin:0 auto;padding:0;list-style:none;counter-reset:t}.teach li{counter-increment:t;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px 58px;margin:0 0 10px}
+.teach li::before{content:counter(t);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#091426;font:800 14px Arial;display:flex;align-items:center;justify-content:center}
+.teach h3{margin:0 0 6px;font:700 18px Georgia,serif;color:var(--white)}.teach p{margin:0 0 6px;font-size:15.5px}.teach .how{font-size:13px;color:#aab4c4;margin:6px 0 0}.teach .how b{color:var(--gold2)}
+.acc td,.acc th{font-size:15px}
+@media(max-width:600px){
+ .planrow{flex-direction:column;align-items:stretch}.planrow #planp{width:min(440px,100%);margin:0 auto;flex:none}
+ .planrow #plan{flex:none;width:100%}.hs .dot{r:18px}.hs .hit{r:28px}.hs text{font-size:17px}.planrow #planp .hs .dot{r:14px}.planrow #planp .hs .hit{r:22px}.planrow #planp .hs text{font-size:13px}
+ .start dl{grid-template-columns:1fr;gap:4px}.start dt{margin-top:8px}
+ .tw{overflow:visible}.tw .cmp{min-width:0;background:none}.cmp thead{position:absolute;left:-9999px}
+ .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp th{display:block;width:100%}.cmp tbody th{width:100%;background:#1b2b47;border-radius:10px 10px 0 0}
+ .cmp tr{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden}.cmp td{border-bottom:1px solid var(--line)}.cmp tr td:last-child{border-bottom:0}
+ .cmp td::before{content:attr(data-label);display:block;font:700 12px Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin-bottom:3px}
+ .teach li{padding-left:18px;padding-top:54px}
+}
+@media(max-width:820px){.viewbig{display:inline-flex}.dlg{width:100vw;max-height:100vh;height:100vh;border-radius:0}.dlgbody{max-height:calc(100vh - 70px)}}
 @media(min-width:821px){.cbody{grid-template-columns:minmax(300px,440px) 1fr}}
 @media(max-width:820px){.navlinks{display:none}.cbody{grid-template-columns:1fr}.keygrid{grid-template-columns:1fr}.card summary{flex-wrap:wrap}.zb{order:5}.tg{order:6}.ttl{flex-basis:calc(100% - 60px)}.hero{padding-top:44px}.card summary::after{margin-left:0}}
 @media print{
- body{background:#fff;color:#111;font-size:11pt}.top,.actions,.tabs,.quick,.hintline,.walk,.tools,.mapbox .maptip,.chips,.showmap,.footer,#mapwrap .chips,.noprint{display:none!important}
+ body{background:#fff;color:#111;font-size:11pt}.top,.actions,.tabs,.quick,.hintline,.walk,.tools,.viewbig,.skip,.dlg,.mapbox .maptip,.chips,.showmap,.footer,#mapwrap .chips,.noprint{display:none!important}
  .hero h1,.section-title,.ttl,.ctext h4,.refs{color:#111}.hero h2{color:#222}.hero{padding:10px 0}.eyebrow{color:#7a5f0a}
  section{padding:12px 0}.mapbox{background:#fff;border:1px solid #999}.card{background:#fff;border:1px solid #888;break-inside:avoid;page-break-inside:avoid;margin-bottom:8px}
  .card summary::after{display:none}.num{background:#d4af37}.zb,.tg{color:#333;border-color:#888}.ctext p,.note,.cmp td,.cmp th{color:#111}.note{background:#f6f2e4;border-color:#d4af37}
@@ -178,17 +230,17 @@ section{padding:34px 0}
 JS=r'''
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var cards=$$('.card'),hots=$$('.hs'),parts=$$('.part'),chips=$$('.chip'),cur=null,zone='all',walk=null,wi=0;
+var cards=$$('.card'),chips=$$('.chip'),cur=null,zone='all',walk=null,wi=0;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var names={};cards.forEach(function(c){names[c.dataset.id]=$('.ttl',c).childNodes[0].textContent});
 function inZone(id){var c=$('#item-'+id);return zone==='all'||c.dataset.zone===zone}
 function mark(){
- hots.concat(parts,chips).forEach(function(e){var id=e.dataset.id;e.classList.toggle('active',String(id)===String(cur));e.classList.toggle('dim',!inZone(id));
-  e.classList.toggle('inwalk',!!walk&&walk.ids.indexOf(+id)>-1)});
+ $$('.hs').concat($$('.part'),chips).forEach(function(e){var id=e.dataset.id;e.classList.toggle('active',String(id)===String(cur));e.classList.toggle('dim',!inZone(id));
+  e.classList.toggle('inwalk',!!walk&&walk.all.indexOf(+id)>-1)});
  chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.id)===String(cur))});
  cards.forEach(function(c){c.classList.toggle('active',c.dataset.id===String(cur))});
 }
-function select(id,opt){opt=opt||{};id=+id;
+function select(id,opt){opt=opt||{};id=+id;if(dlg&&dlg.open){dlg.close()}
  if(!inZone(id)){setZone('all')}
  cur=id;var c=$('#item-'+id);c.open=true;mark();
  if(opt.scroll!==false){c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
@@ -202,11 +254,23 @@ function setZone(z){zone=z;$$('.tab').forEach(function(t){t.setAttribute('aria-p
  mark();
 }
 function endWalk(){walk=null;$('#walkbar').classList.remove('on');$$('.q').forEach(function(q){q.setAttribute('aria-pressed','false')});mark()}
-function step(){var id=walk.ids[wi];$('#ws').textContent='Step '+(wi+1)+' of '+walk.ids.length+': '+id+'. '+names[id];$('#wd').textContent=walk.desc;
- $('#wprev').disabled=wi===0;$('#wnext').disabled=wi===walk.ids.length-1;select(id)}
+function step(){var st=walk.stops[wi];var id=st.ids[0];
+ $('#ws').textContent=walk.byStop?('Stop '+(wi+1)+' of '+walk.stops.length+': '+st.title+' ('+(st.ids.length>1?'items ':'item ')+st.ids.join(', ')+')'):('Step '+(wi+1)+' of '+walk.stops.length+': '+id+'. '+names[id]);
+ $('#wd').textContent=st.desc;
+ $('#wprev').disabled=wi===0;$('#wnext').disabled=wi===walk.stops.length-1;select(id)}
 function startWalk(k){var p=PRESETS[k];if(walk&&walk.k===k){endWalk();return}
- walk={k:k,ids:p.ids,desc:p.desc};wi=0;$$('.q').forEach(function(q,i){q.setAttribute('aria-pressed',String(i===k))});$('#walkbar').classList.add('on');step()}
+ var stops=p.stops||p.ids.map(function(i){return {ids:[i],title:names[i],desc:p.desc}});
+ walk={k:k,all:p.ids,stops:stops,byStop:!!p.stops};wi=0;$$('.q').forEach(function(q,i){q.setAttribute('aria-pressed',String(i===k))});$('#walkbar').classList.add('on');step()}
 var PRESETS=__PRESETS__;
+var dlg=$('#dlg'),opener=null;
+function openBig(btn){opener=btn;var b=$('#dlgplan');b.innerHTML='';
+ ['plan','planp'].forEach(function(id,i){var c=document.getElementById(id).cloneNode(true);c.id=id+'2';var d=c.querySelector('defs');if(d)d.parentNode.removeChild(d);b.appendChild(c)});
+ dlg.showModal();mark()}
+var vb=$('#viewbig');if(vb)vb.addEventListener('click',function(){openBig(vb)});
+if(dlg){dlg.addEventListener('close',function(){$('#dlgplan').innerHTML='';if(opener){opener.focus();opener=null}});
+ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+ $('#dlgclose').addEventListener('click',function(){dlg.close()})}
+var sk=$('#skipcomp');if(sk)sk.addEventListener('click',function(e){e.preventDefault();var h=$('#comph');h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});h.focus({preventScroll:true})});
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-id]');
  if(t&&(t.classList.contains('hs')||t.classList.contains('part')||t.classList.contains('chip'))){select(t.dataset.id);return}
@@ -214,20 +278,54 @@ document.addEventListener('click',function(e){
  var tb=e.target.closest('.tab');if(tb){setZone(tb.dataset.zone);return}
  var q=e.target.closest('.q');if(q){startWalk(+q.dataset.k);return}
  if(e.target.id==='wprev'&&wi>0){wi--;step()}
- if(e.target.id==='wnext'&&wi<walk.ids.length-1){wi++;step()}
+ if(e.target.id==='wnext'&&wi<walk.stops.length-1){wi++;step()}
  if(e.target.id==='wend')endWalk();
  if(e.target.id==='expall'){cards.forEach(function(c){if(!c.hidden)c.open=true})}
  if(e.target.id==='colall'){cards.forEach(function(c){c.open=false})}
 });
 document.addEventListener('keydown',function(e){var h=e.target.closest&&e.target.closest('.hs');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(h.dataset.id)}});
 function tip(e){var h=e.target.closest&&e.target.closest('.hs,.part');$('#maptip').textContent=h?h.dataset.id+'. '+names[h.dataset.id]:'Select a numbered point or a part of the plan.'}
-$('#plan').addEventListener('mouseover',tip);$('#plan').addEventListener('focusin',tip);$('#plan').addEventListener('mouseleave',function(){$('#maptip').textContent='Select a numbered point or a part of the plan.'});
+var pb=$('.planrow');pb.addEventListener('mouseover',tip);pb.addEventListener('focusin',tip);pb.addEventListener('mouseleave',function(){$('#maptip').textContent='Select a numbered point or a part of the plan.'});
 var was=null;window.addEventListener('beforeprint',function(){was=cards.map(function(c){return c.open});cards.forEach(function(c){c.open=true})});
 window.addEventListener('afterprint',function(){if(was)cards.forEach(function(c,i){c.open=was[i]})});
 setZone('all');
 var m=/#item-(\d+)/.exec(location.hash);if(m&&$('#item-'+m[1])){setTimeout(function(){select(m[1])},50)}
 })();
 '''
+
+_cnt={k:sum(1 for x in ITEMS if x[7]==k) for k in 'SCI'}
+START=('<section id="start"><div class="wrap"><div class="start boxp"><h2 class="section-title" style="text-align:left;font-size:26px">Start Here</h2><dl>'
+ '<dt>What it was</dt><dd>The tabernacle was the portable tent, with its walled court, that Israel made in the wilderness as a sanctuary where God would dwell among them (Exod. 25:8; 40:34\u201335).</dd>'
+ '<dt>Why God had it made</dt><dd>God told Moses to make it after the pattern shown him in the mount (Exod. 25:40). Hebrews calls its service \u201cthe example and shadow of heavenly things\u201d (Heb. 8:5).</dd>'
+ '<dt>How Hebrews reads it</dt><dd>Hebrews says Christ did not enter \u201cthe holy places made with hands\u201d but \u201cheaven itself\u201d (Heb. 9:24). Hebrews speaks within Israel\u2019s setting: it names the house of Israel and the house of Judah as the parties of the new covenant (Heb. 8:8).</dd>'
+ '<dt>How to use this guide</dt><dd>Select a numbered point on the plan, or a number below it, to open that item\u2019s card. Each card gives what Scripture describes, what the New Testament says about it and how firmly that link is stated. You can also follow the seven-stop walk, \u201cStudy in Order,\u201d under Quick walks.</dd></dl></div></div></section>')
+KEY=('<div class="keyb boxp"><b style="color:#f7f7f2;font:700 18px Georgia,serif">How to read the marks</b><ul>'
+ '<li><b>Stated</b> (%d of 23 cards): a New Testament passage itself names Christ or heaven as what the part points to.</li>'
+ '<li><b>Shown by the context</b> (%d of 23): the passage does not name the part, but its own argument leads to the link.</li>'
+ '<li><b>Inferred</b> (%d of 23): a pattern reading set beside the text. The Bible does not state it.</li></ul>'
+ '<p style="font-size:14.5px;margin:10px 0 0;color:#aab4c4">Only a Stated link is a statement of Scripture. The other two are this guide\u2019s readings of the passages, and each card says which applies. Not every component has a stated New Testament fulfillment.</p></div>')%(_cnt['S'],_cnt['C'],_cnt['I'])
+def _row(who,where,text,tag):
+    return '<tr><th>%s</th><td data-label="Where">%s</td><td data-label="What the text says">%s</td><td data-label="How this is known">%s</td></tr>'%(who,where,text,tag)
+ACCESS=('<h3 class="hintline" style="font-size:18px">Who Could Come Near, and Where</h3><div class="tw"><table class="cmp acc"><thead><tr><th>Who</th><th>Where</th><th>What the text says</th><th>How this is known</th></tr></thead><tbody>'
+ +_row('Israelite offerers','At the door of the tent, in the court','An offerer brought his offering \u201cat the door of the tabernacle of the congregation before the LORD\u201d (Lev. 1:3\u20135). A \u201cstranger\u201d who came near the priests\u2019 service was to be put to death (Num. 3:10), and the Levites joined to Aaron were to keep the charge of the tabernacle, so that \u201ca stranger shall not come nigh\u201d (Num. 18:4). Scripture does not describe how much of the court the people could enter.','Shown by the context')
+ +_row('The priests, Aaron\u2019s sons','The holy place','\u201cThe priests went always into the first tabernacle, accomplishing the service of God\u201d (Heb. 9:6). Aaron burned incense there every morning and evening (Exod. 30:7\u20138).','Stated')
+ +_row('The high priest alone','The most holy place','\u201cInto the second went the high priest alone once every year, not without blood\u201d (Heb. 9:7). He was not to come \u201cat all times\u201d within the vail (Lev. 16:2), and the atonement was \u201conce a year\u201d (Lev. 16:34).','Stated')
+ +_row('Hebrews\u2019 contrast, in its own setting','Christ\u2019s priesthood','Aaron\u2019s priests were many because death stopped them; Christ \u201ccontinueth ever\u201d (Heb. 7:23\u201324). He did not need to offer daily, for he offered himself once (Heb. 7:27), and he entered \u201cby his own blood\u201d (Heb. 9:12). He sprang out of Juda, a tribe of which Moses said nothing about priesthood (Heb. 7:13\u201314). Hebrews says this to its own readers; it does not say who may enter the holiest today.','Stated')
+ +'</tbody></table></div>')
+def _t(n,h,ps,how): return '<li><h3>%s</h3>%s<p class="how"><b>How this is known:</b> %s</p></li>'%(h,''.join('<p>%s</p>'%x for x in ps),how)
+TEACH=('<ol class="teach">'
+ +_t(1,'God\u2019s presence among Israel',['God asked Israel for a sanctuary so that he might dwell among them (Exod. 25:8), and the glory of the LORD filled the tabernacle (Exod. 40:34\u201335).'],'Stated.')
+ +_t(2,'Sacrifice and priestly mediation',['The offerer put his hand on the offering and killed it before the LORD, and the priests, Aaron\u2019s sons, brought the blood and sprinkled it on the altar (Lev. 1:4\u20135).'],'Stated.')
+ +_t(3,'Holiness and restricted access',['The vail divided the holy place from the most holy (Exod. 26:33). Only the high priest went into the second, once every year, not without blood (Heb. 9:7; Lev. 16:2, 34).'],'Stated.')
+ +_t(4,'Christ\u2019s priesthood and sacrifice',['Hebrews says Christ entered \u201cby his own blood\u201d and \u201cinto heaven itself\u201d (Heb. 9:12, 24), and \u201cafter he had offered one sacrifice for sins for ever, sat down on the right hand of God\u201d (Heb. 10:12). Hebrews speaks to its own readers in Israel\u2019s setting.'],'Stated, within Hebrews\u2019 own setting.')
+ +'<li><h3>Israel\u2019s Worship and the Body\u2019s Standing</h3>'
+ '<p>The Tabernacle was established for Israel under the Mosaic Law (Exodus 25:8; Hebrews 8:5).</p>'
+ '<p>Paul teaches that observances associated with the Law are shadows, while the substance belongs to Christ (Colossians 2:16\u201317).</p>'
+ '<p>He also teaches that believers are seated in the heavenly places in Christ and have access to the Father through one Spirit (Ephesians 2:6, 18).</p>'
+ '<p>Paul describes the Body using its own temple language (1 Corinthians 3:16; Ephesians 2:21\u201322).</p>'
+ '<p>These passages distinguish Israel\u2019s sanctuary worship from Paul\u2019s teaching concerning the Body of Christ. They do not, by themselves, establish that every Tabernacle detail has a corresponding fulfillment in the Body.</p>'
+ '<p class="how"><b>How this is known:</b> the individual statements are Stated: Exodus 25:8 (the sanctuary); Colossians 2:16\u201317 (shadow and body); Ephesians 2:6, 18 (seated, access); 1 Corinthians 3:16 and Ephesians 2:21\u201322 (the Body\u2019s temple language). That the sanctuary was Israel\u2019s under the Law is shown by the context (Hebrews 8:4\u20135). The closing sentences are a doctrinal synthesis of these passages, not a quotation or a proposition stated by any single passage.</p></li></ol>')
+
 def build():
     cards_a=''.join(card(i) for i in ITEMS if i[0]<=15)
     cards_b=''.join(card(i) for i in ITEMS if i[0]>=16)
@@ -237,7 +335,7 @@ def build():
     colors=''.join('<li><span class="sw" style="background:%s"></span><span><b style="color:#f7f7f2">%s</b>: %s</span></li>'%(c,E(n),E(m)) for n,m,c in COLORS)
     mats=''.join('<li><span class="sw" style="background:%s"></span><span><b style="color:#f7f7f2">%s</b>: %s</span></li>'%(c,E(n),E(m)) for (n,m),c in zip(MATERIALS,('#8b5a2b','#d4af37','#c9ced6','#b87333')))
     ld=json.dumps({"@context":"https://schema.org","@type":"WebPage","name":"The Tabernacle: Types, Shadows & Fulfillment in Christ","description":DESC,"url":URL,"isAccessibleForFree":True,"isPartOf":{"@type":"WebSite","name":"Zay-Marie Press","url":"https://zaymariepress.com/"},"author":{"@type":"Person","name":"Alexander S. Marien"},"publisher":{"@type":"Organization","name":"Zay-Marie Press"}},ensure_ascii=False)
-    pres=json.dumps([{'ids':p[1],'desc':p[2]} for p in PRESETS],ensure_ascii=False)
+    pres=json.dumps([dict({'ids':p[1],'desc':p[2]},**({'stops':[{'title':t,'ids':i,'desc':d} for t,i,d in p[3]]} if len(p)>3 else {})) for p in PRESETS],ensure_ascii=False)
     js=JS.replace('__PRESETS__',pres)
     comp=('<div class="tw"><table class="cmp"><thead><tr><th></th><th>Aaron\u2019s Levitical priesthood</th><th>Jesus Christ, after the order of Melchizedek</th></tr></thead><tbody>'
      '<tr><th>Tribe</th><td>From Levi (Exod. 28:1; Heb. 7:11)</td><td>\u201cOur Lord sprang out of Juda\u201d (Heb. 7:14)</td></tr>'
@@ -245,6 +343,12 @@ def build():
      '<tr><th>Duration</th><td>Many priests, \u201cnot suffered to continue by reason of death\u201d (Heb. 7:23)</td><td>\u201cBecause he continueth ever, hath an unchangeable priesthood\u201d (Heb. 7:24)</td></tr>'
      '<tr><th>Offering</th><td>First for his own sins, then the people\u2019s (Lev. 16:11\u201317; Heb. 7:27)</td><td>\u201cThis he did once, when he offered up himself\u201d (Heb. 7:27)</td></tr>'
      '<tr><th>Sanctuary</th><td>The holy place made with hands, a pattern (Heb. 9:1\u20132, 24)</td><td>Heaven itself, \u201cnow to appear in the presence of God for us\u201d (Heb. 9:24)</td></tr></tbody></table></div>')
+    def _lab(m):
+        tds=re.findall(r'<td>.*?</td>',m.group(0))
+        r=m.group(0)
+        for t,l in zip(tds,('Aaron\u2019s Levitical priesthood','Jesus Christ, after the order of Melchizedek')): r=r.replace(t,t.replace('<td>','<td data-label="%s">'%l,1),1)
+        return r
+    comp=re.sub(r'<tr><th>[^<]+</th><td>.*?</tr>',_lab,comp)
     gd=('<div class="gd">'
      '<a href="commentary-typology-01-tabernacle-and-temple-typology.html"><img src="assets/typology-01-cover-v2-thumb.jpg" alt="Cover of Typology Commentary Volume 1" loading="lazy" decoding="async" width="70" height="105"/><b>Tabernacle &amp; Temple Typology</b><span>Typology Commentary Series, Volume 1. The argued case for the pattern, its fulfilment in Christ and where it does not pass to the Body.</span></a>'
      '<a href="commentary-typology-03-priesthood-typology.html"><b>Priesthood Typology: Aaron, Melchizedek &amp; Christ</b><span>Typology Commentary Series, Volume 3. Aaron\u2019s call, garments and day of atonement, set against the order of Melchizedek.</span></a>'
@@ -278,17 +382,22 @@ def build():
 <div class="actions"><a class="btn" href="#mapwrap">Explore the Visual Map</a><a class="btn alt" href="%(PV)s" target="_blank" rel="noopener" onclick="if(window.open(this.href,'_blank')){return false}">Download Study Guide PDF (6 pages)</a></div>
 <div class="note" style="text-align:left"><b>How to read the cards.</b> Each card gives the object\u2019s Old Testament type and the New Testament passages that speak of its fulfillment in Jesus Christ, in the King James Version. The mark under each card shows the kind of support: <b>Stated</b> (a New Testament passage names Christ or heaven as the fulfillment), <b>Shown by the context</b> (it follows from the passage\u2019s own argument) or <b>Inferred</b> (a pattern reading set beside the text that the Bible does not state). Hebrews and the Gospels are read in their own settings. The Body\u2019s own temple language (1 Corinthians 3:16; Ephesians 2:21\u201322) is a separate matter and is not a transfer of Israel\u2019s types.</div></div>
 
+%(START)s
+
 <section id="mapwrap"><div class="wrap"><h2 class="section-title">The Tabernacle Floor Plan</h2>
 <p class="section-sub">The court (100 \u00d7 50 cubits) faces east; the tent (30 \u00d7 10 cubits) stands at the west. Select any numbered point, or a part of the plan, to light it up and open its card. Objects are not drawn to scale.</p>
-<div class="mapbox">%(PLAN)s</div><p class="maptip" id="maptip" aria-live="polite">Select a numbered point or a part of the plan.</p>
+<p style="text-align:center;margin:0 0 6px"><a class="skip" id="skipcomp" href="#components">Skip the plan and go to the component list</a></p>
+<div class="mapbox"><div class="planrow">%(PLAN)s%(PLANP)s</div></div><p style="text-align:center"><button type="button" class="btn alt viewbig" id="viewbig">View plan larger</button></p>
+<dialog class="dlg" id="dlg" aria-labelledby="dlgt"><header><p id="dlgt"><b style="color:#f7f7f2">The floor plan, enlarged.</b> Scroll to see all of it. Select a numbered point to open its card.</p><button type="button" class="btn" id="dlgclose">Close</button></header><div class="dlgbody"><div class="dlgplan" id="dlgplan"></div></div></dialog><p class="maptip" id="maptip" aria-live="polite">Select a numbered point or a part of the plan.</p>
 <h3 class="hintline">Or choose by number</h3><div class="chips">%(CHIPS)s</div>
 <h3 class="hintline">Quick walks</h3><div class="quick">%(QUICK)s</div>
 <div class="walk" id="walkbar" aria-live="polite"><p class="ws" id="ws"></p><p class="wd" id="wd"></p><button type="button" class="btn alt" id="wprev">&larr; Previous</button><button type="button" class="btn" id="wnext">Next &rarr;</button><button type="button" class="btn alt" id="wend">End walk</button></div>
 <details class="key"><summary>Color &amp; Material Key</summary><div class="keygrid"><div><h3>COLORS</h3><ul>%(COLORS)s</ul></div><div><h3>MATERIALS</h3><ul>%(MATS)s</ul></div></div><p style="font-size:14px;margin:0 0 14px;color:#aab4c4">These meanings are the guide\u2019s readings. The New Testament does not assign them color by color, so cards that rest on them are marked Inferred.</p></details>
 </div></section>
 
-<section id="components"><div class="wrap"><h2 class="section-title">The Tabernacle Components</h2>
+<section id="components"><div class="wrap"><h2 class="section-title" id="comph" tabindex="-1">The Tabernacle Components</h2>
 <p class="section-sub">Items 0\u201315: the whole tabernacle, the outer court, the holy place and the most holy place. Filter by zone, then open a card.</p>
+%(KEY)s
 <div class="tabs" role="group" aria-label="Filter by zone">%(TABS)s</div>
 <p class="maptip" id="zcount" aria-live="polite"></p>
 <div class="tools"><button type="button" class="q" id="expall">Expand all</button><button type="button" class="q" id="colall">Collapse all</button></div>
@@ -296,15 +405,18 @@ def build():
 
 <section id="priest"><div class="wrap"><h2 class="section-title">The High Priest\u2019s Garments &amp; Ministry</h2>
 <p class="section-sub">Items 16\u201322 compare Aaron\u2019s Levitical high priesthood (Exodus 28; Leviticus 16) with Jesus Christ, our high priest after the order of Melchizedek (Hebrews 4:14\u201316; 7:22\u201328; 9:11\u201314).</p>
+%(ACCESS)s
 %(COMP)s
 <div class="cards grp" id="grpB">%(CB)s</div></div></section>
+
+<section id="teaches"><div class="wrap"><h2 class="section-title">What the Tabernacle Teaches</h2><p class="section-sub">Five statements, each with its source and how firmly the text supports it.</p>%(TEACH)s</div></section>
 
 <section id="godeeper"><div class="wrap"><h2 class="section-title">Go Deeper</h2><p class="section-sub">This guide is a visual finding aid. The passages are argued in the volumes and studies below.</p>%(GD)s</div></section>
 </main>
 <footer class="footer"><strong>\u00a9 Zay-Marie Press</strong><br/>The Tabernacle: Types, Shadows &amp; Fulfillment in Christ \u00b7 A free resource in the Zay-Marie Press Resources library.</footer>
 <script>%(JS)s</script>
 </body>
-</html>'''%dict(T=E(TITLE),D=E(DESC),U=URL,LD=ld.replace('</','<\\/'),CSS=CSS,PV=PDFV,PLAN=plan(),CHIPS=chips,QUICK=quick,COLORS=colors,MATS=mats,TABS=tabs,DEFS=svgs.DEFS,CA=cards_a,CB=cards_b,COMP=comp,GD=gd,JS=js)
+</html>'''%dict(T=E(TITLE),D=E(DESC),U=URL,LD=ld.replace('</','<\\/'),CSS=CSS,PV=PDFV,PLAN=plan(split=True)[0],PLANP=plan(split=True)[1],START=START,KEY=KEY,ACCESS=ACCESS,TEACH=TEACH,CHIPS=chips,QUICK=quick,COLORS=colors,MATS=mats,TABS=tabs,DEFS=svgs.DEFS,CA=cards_a,CB=cards_b,COMP=comp,GD=gd,JS=js)
     open('tabernacle-types-and-shadows.html','w',encoding='utf-8').write(out)
     print('written',len(out))
 if __name__=='__main__':
