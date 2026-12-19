@@ -26,7 +26,7 @@ What it does, in one pass:
     Continue Your Study) and appends it to the END of its theme section;
   * adds the number-index link (new group of 30 when the last is full);
   * updates every static count (theme eyebrow and card, the [data-total] spans,
-    the three meta descriptions, Browse All) so the page is right without scripts.
+    the three meta descriptions ("Explore N Scripture-based"), Browse All) so the page is right without scripts.
 It refuses to run when the entry already exists, and re-parses the result
 (every entry has all panels, ids unique, counts agree) before writing.
 """
@@ -82,7 +82,7 @@ s = s[:sec.end(1)] + entry + s[sec.end(1):]
 old_total = len(re.findall(r'<details class="guide-entry"', s)) - 1
 new_total = old_total + 1
 s = s.replace('<span data-total>%d</span>' % old_total, '<span data-total>%d</span>' % new_total)
-s = s.replace('all %d Zay-Marie Press' % old_total, 'all %d Zay-Marie Press' % new_total)
+s = s.replace('Explore %d Scripture-based' % old_total, 'Explore %d Scripture-based' % new_total)
 def theme_n(tid):
     m = re.search(r'<section class="guide-section[^"]*" id="%s">(.*?)</section>' % re.escape(tid), s, re.S)
     return len(re.findall(r'<details class="guide-entry"', m.group(1)))
