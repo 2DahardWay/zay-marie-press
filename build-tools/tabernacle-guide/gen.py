@@ -114,8 +114,9 @@ def photo(i):
     f='tabernacle-photo-%02d-%s'%(i,SLUG[str(i)])
     cap="Artist\u2019s rendering (AI-generated). Scripture gives the dimensions and materials, not every detail of form."
     if i in NOTE: cap+=' '+NOTE[i]
-    return ('<figure class="ph"><img src="assets/%s.webp" alt="%s, artist\u2019s rendering" loading="lazy" decoding="async" width="1200" height="800"/>'
-            '<figcaption>%s</figcaption></figure>')%(f,E(nm),E(cap))
+    tall=(i==21)
+    return ('<figure class="ph%s"><img src="assets/%s.webp" alt="%s, artist\u2019s rendering" loading="lazy" decoding="async" width="%d" height="%d"/>'
+            '<figcaption>%s</figcaption></figure>')%(' tall' if tall else '',f,E(nm),800 if tall else 1200,1200 if tall else 800,E(cap))
 def card(it):
     i,name,z,dims,refs,typ,ful,tg,ak=it
     pr=' \u00b7 '.join([E(dims),E(refs)])
@@ -189,7 +190,7 @@ section{padding:34px 0}
 .zb,.tg{flex:none;font:700 11px Arial;letter-spacing:.04em;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .z-court{border-color:#d28a4a;color:#e0a56a}.z-holy{border-color:#e8c547;color:#e8c547}.z-most{border-color:#6aa0e0;color:#9cc2f0}.z-priest{border-color:#b08ad8;color:#c9b0ec}.z-struct{border-color:#c4cad4}
 .cbody{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:22px;padding:4px 18px 18px}
-.ph{margin:0 0 10px}.ph img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}.ph figcaption{font-size:12px;color:#aab4c4;margin-top:4px}
+.ph{margin:0 0 10px}.ph img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}.ph.tall img{max-width:340px}.ph figcaption{font-size:12px;color:#aab4c4;margin-top:4px}
 .cart .art{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
 .ctext h4{font:700 13px Arial;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin:14px 0 4px}.ctext h4:first-child{margin-top:0}
 .ctext p{margin:0 0 6px;font-size:15.5px}.refs{color:var(--white)}
