@@ -143,7 +143,7 @@ section{padding:34px 0}
 <h1>The Tabernacle: Types, Shadows &amp; Fulfillment in Christ</h1>
 <h2>An Interactive Visual Guide to the 15 Tabernacle Components, the High Priest’s Garments, and Their Ultimate Fulfillment in Jesus Christ</h2>
 <p class="intro">The wilderness Tabernacle was built according to the heavenly pattern shown to Moses on Mount Sinai (Exod. 25:40; Heb. 8:5) as “a shadow of good things to come” (Heb. 10:1; Col. 2:17). It belonged to Israel under the Law of Moses, and every curtain, board, metal, sacrifice and priestly garment pointed forward to the person and finished work of Jesus Christ. Believers today, in Paul’s Mystery Program, can appreciate that picture of Christ without being placed under Mosaic ritual law.</p>
-<div class="actions"><a class="btn" href="#mapwrap">Explore the Visual Map</a><a class="btn alt" href="pdf-viewer.html?f=assets/The_Tabernacle_Types_Shadows_Christ_Fulfillment_ZayMariePress.pdf" target="_blank" rel="noopener" onclick="if(window.open(this.href,'_blank')){return false}">Download Study Guide PDF (6 pages)</a><button type="button" class="btn alt" id="printbtn">Print This Guide</button></div>
+<div class="actions"><a class="btn" href="#mapwrap">Explore the Visual Map</a><a class="btn alt" href="pdf-viewer.html?f=assets/The_Tabernacle_Types_Shadows_Christ_Fulfillment_ZayMariePress.pdf" target="_blank" rel="noopener" onclick="if(window.open(this.href,'_blank')){return false}">Download Study Guide PDF (6 pages)</a></div>
 <div class="note" style="text-align:left"><b>How to read the cards.</b> Each card gives the object’s Old Testament type and the New Testament passages that speak of its fulfillment in Jesus Christ, in the King James Version. The mark under each card shows the kind of support: <b>Stated</b> (a New Testament passage names Christ or heaven as the fulfillment), <b>Shown by the context</b> (it follows from the passage’s own argument) or <b>Inferred</b> (a pattern reading set beside the text that the Bible does not state). Hebrews and the Gospels are read in their own settings. The Body’s own temple language (1 Corinthians 3:16; Ephesians 2:21–22) is a separate matter and is not a transfer of Israel’s types.</div></div>
 
 <section id="mapwrap"><div class="wrap"><h2 class="section-title">The Tabernacle Floor Plan</h2>
@@ -213,7 +213,6 @@ document.addEventListener('click',function(e){
  if(e.target.id==='wend')endWalk();
  if(e.target.id==='expall'){cards.forEach(function(c){if(!c.hidden)c.open=true})}
  if(e.target.id==='colall'){cards.forEach(function(c){c.open=false})}
- if(e.target.id==='printbtn'){window.print()}
 });
 document.addEventListener('keydown',function(e){var h=e.target.closest&&e.target.closest('.hs');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(h.dataset.id)}});
 function tip(e){var h=e.target.closest&&e.target.closest('.hs,.part');$('#maptip').textContent=h?h.dataset.id+'. '+names[h.dataset.id]:'Select a numbered point or a part of the plan.'}
