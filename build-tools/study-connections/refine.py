@@ -58,7 +58,7 @@ def rebuild(m):
             out.append('<div class="ep-block ep-more"><h3 class="ep-h">%s</h3>%s</div>' % (h, rest))
     q = html.escape(rq[n], quote=False)
     central = ('<div class="ep-block ep-central"><h3 class="ep-h">Central Question</h3>'
-               '<p class="ep-title">Study %d: %s</p><p class="ep-q">%s</p></div>') % (n, titles[n], q)
+               '<p class="ep-q">%s</p></div>') % (q)
     examines = '<div class="ep-block ep-examines"><h3 class="ep-h">What This Study Examines</h3>%s</div>' % intro
     actions = '<a class="ep-btn" href="%s">Preview This Study</a>' % preview
     if has_conn:

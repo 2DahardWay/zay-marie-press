@@ -58,7 +58,7 @@ def links(items):
         i['href'], esc(i['label']), esc(i['note'])) for i in items)
 
 parts = ['<p class="entry-open"><a href="%s">Open Study %d: %s →</a></p>' % (spec['slug_file'], n, esc(title)),
-         '<div class="ep-block ep-central"><h3 class="ep-h">Central Question</h3><p class="ep-title">Study %d: %s</p><p class="ep-q">%s</p></div>' % (n, esc(title), esc(rq)),
+         '<div class="ep-block ep-central"><h3 class="ep-h">Central Question</h3><p class="ep-q">%s</p></div>' % (esc(rq)),
          '<div class="ep-block ep-examines"><h3 class="ep-h">What This Study Examines</h3><p class="entry-intro">%s</p></div>' % esc(spec['examines'])]
 conn = spec.get('connections') or []
 if conn:
