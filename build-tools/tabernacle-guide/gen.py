@@ -292,7 +292,7 @@ def build():
      '<a href="commentary-typology-03-priesthood-typology.html"><b>Priesthood Typology: Aaron, Melchizedek &amp; Christ</b><span>Typology Commentary Series, Volume 3. Aaron\u2019s call, garments and day of atonement, set against the order of Melchizedek.</span></a>'
      '<a href="study-04-israel-and-the-body-of-christ.html"><b>Study 4: Israel and the Body of Christ</b><span>Digital Study. Why the passages about Israel\u2019s worship are kept distinct from the Body\u2019s own teaching.</span></a>'
      '<a href="study-42-one-baptism.html"><b>Study 42: One Baptism</b><span>Digital Study. Washings and baptisms read passage by passage.</span></a>'
-     '<a href="%s" target="_blank" rel="noopener"><span class="free">FREE DOWNLOAD</span><b>The Tabernacle: Types, Shadows &amp; Fulfillment in Christ</b><span>A 5-page landscape PDF summary of the same material, all 23 items.</span></a></div>')%PDFV
+     '<a href="%s" target="_blank" rel="noopener"><span class="free">FREE DOWNLOAD</span><b>The Tabernacle: Types, Shadows &amp; Fulfillment in Christ</b><span>A 6-page landscape PDF summary with a photograph for each of the 23 items.</span></a></div>')%PDFV
     out='''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -317,7 +317,7 @@ def build():
 <h1>The Tabernacle: Types, Shadows &amp; Fulfillment in Christ</h1>
 <h2>An Interactive Visual Guide to the 15 Tabernacle Components, the High Priest\u2019s Garments, and Their Ultimate Fulfillment in Jesus Christ</h2>
 <p class="intro">The wilderness Tabernacle was built according to the heavenly pattern shown to Moses on Mount Sinai (Exod. 25:40; Heb. 8:5) as \u201ca shadow of good things to come\u201d (Heb. 10:1; Col. 2:17). It belonged to Israel under the Law of Moses, and every curtain, board, metal, sacrifice and priestly garment pointed forward to the person and finished work of Jesus Christ. Believers today, in Paul\u2019s Mystery Program, can appreciate that picture of Christ without being placed under Mosaic ritual law.</p>
-<div class="actions"><a class="btn" href="#mapwrap">Explore the Visual Map</a><a class="btn alt" href="%(PV)s" target="_blank" rel="noopener" onclick="if(window.open(this.href,'_blank')){return false}">Download Study Guide PDF (5 pages)</a><button type="button" class="btn alt" id="printbtn">Print This Guide</button></div>
+<div class="actions"><a class="btn" href="#mapwrap">Explore the Visual Map</a><a class="btn alt" href="%(PV)s" target="_blank" rel="noopener" onclick="if(window.open(this.href,'_blank')){return false}">Download Study Guide PDF (6 pages)</a><button type="button" class="btn alt" id="printbtn">Print This Guide</button></div>
 <div class="note" style="text-align:left"><b>How to read the cards.</b> Each card gives the object\u2019s Old Testament type and the New Testament passages that speak of its fulfillment in Jesus Christ, in the King James Version. The mark under each card shows the kind of support: <b>Stated</b> (a New Testament passage names Christ or heaven as the fulfillment), <b>Shown by the context</b> (it follows from the passage\u2019s own argument) or <b>Inferred</b> (a pattern reading set beside the text that the Bible does not state). Hebrews and the Gospels are read in their own settings. The Body\u2019s own temple language (1 Corinthians 3:16; Ephesians 2:21\u201322) is a separate matter and is not a transfer of Israel\u2019s types.</div></div>
 
 <section id="mapwrap"><div class="wrap"><h2 class="section-title">The Tabernacle Floor Plan</h2>
