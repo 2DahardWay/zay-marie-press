@@ -107,14 +107,23 @@ def plan():
     return '<svg id="plan" viewBox="0 0 1060 460" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive floor plan of the tabernacle court and the high priest. Numbered points open the matching card below.">'+''.join(s)+'</svg>'
 
 def zone_of(i): return [x for x in ITEMS if x[0]==i][0][2]
+SLUG={"0": "tabernacle", "1": "gate", "2": "court-fence", "3": "brazen-altar", "4": "offerings", "5": "laver", "6": "coverings-boards", "7": "holy-place", "8": "lampstand", "9": "shewbread-table", "10": "incense-altar", "11": "vail", "12": "most-holy-place", "13": "ark-contents", "14": "mercy-seat", "15": "cloud-fire", "16": "priest-linen", "17": "mitre-plate", "18": "ephod-stones", "19": "breastplate", "20": "robe-hem", "21": "high-priest", "22": "censer"}
+NOTE={4:'A symbolic still life of the five offerings, not a depiction of the sacrifices.',11:'The rendering shows two visible pillars; Exodus 26:32 names four.',15:'Cloud by day and fire by night are shown together as a paired-time composition.',13:'The contents are shown inside the opened ark.'}
+def photo(i):
+    nm=[x[1] for x in ITEMS if x[0]==i][0]
+    f='tabernacle-photo-%02d-%s'%(i,SLUG[str(i)])
+    cap="Artist\u2019s rendering (AI-generated). Scripture gives the dimensions and materials, not every detail of form."
+    if i in NOTE: cap+=' '+NOTE[i]
+    return ('<figure class="ph"><img src="assets/%s.webp" alt="%s, artist\u2019s rendering" loading="lazy" decoding="async" width="1200" height="800"/>'
+            '<figcaption>%s</figcaption></figure>')%(f,E(nm),E(cap))
 def card(it):
     i,name,z,dims,refs,typ,ful,tg,ak=it
     pr=' \u00b7 '.join([E(dims),E(refs)])
     return ('<details class="card" id="item-%d" data-id="%d" data-zone="%s"><summary><span class="num">%d</span><span class="ttl">%s<small>%s</small></span>'
-      '<span class="zb z-%s">%s</span><span class="tg t-%s">%s</span></summary><div class="cbody"><div class="cart">%s</div><div class="ctext">'
+      '<span class="zb z-%s">%s</span><span class="tg t-%s">%s</span></summary><div class="cbody"><div class="cart">%s%s</div><div class="ctext">'
       '<h4>Dimensions &amp; Scripture</h4><p>%s. <span class="refs">%s</span></p><h4>Old Testament Type / Shadow</h4><p>%s</p>'
       '<h4>New Testament Fulfillment in Jesus Christ</h4><p>%s</p><p class="acts"><button type="button" class="showmap">Show on the map</button><span class="tagnote">Evidence: <b>%s</b></span></p></div></div></details>')%(
-      i,i,z,i,E(name),E(dims),z,ZNAME[z],tg,TAGN[tg],art(ak),E(dims),E(refs),E(typ),E(ful),TAGN[tg])
+      i,i,z,i,E(name),E(dims),z,ZNAME[z],tg,TAGN[tg],photo(i),'',E(dims),E(refs),E(typ),E(ful),TAGN[tg])
 
 CSS=r'''
 :root{--navy:#0b1628;--panel:#14223a;--gold:#d4af37;--gold2:#e8c547;--white:#f7f7f2;--parch:#f3efe2;--muted:#c4cad4;--line:#32435f}
@@ -180,6 +189,7 @@ section{padding:34px 0}
 .zb,.tg{flex:none;font:700 11px Arial;letter-spacing:.04em;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .z-court{border-color:#d28a4a;color:#e0a56a}.z-holy{border-color:#e8c547;color:#e8c547}.z-most{border-color:#6aa0e0;color:#9cc2f0}.z-priest{border-color:#b08ad8;color:#c9b0ec}.z-struct{border-color:#c4cad4}
 .cbody{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:22px;padding:4px 18px 18px}
+.ph{margin:0 0 10px}.ph img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}.ph figcaption{font-size:12px;color:#aab4c4;margin-top:4px}
 .cart .art{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
 .ctext h4{font:700 13px Arial;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin:14px 0 4px}.ctext h4:first-child{margin-top:0}
 .ctext p{margin:0 0 6px;font-size:15.5px}.refs{color:var(--white)}
@@ -195,6 +205,7 @@ section{padding:34px 0}
 .gd a:hover{border-color:var(--gold)}.gd b{color:var(--white);font:700 17px Georgia,serif}.gd span{font-size:14px}.gd img{width:70px;height:auto;border-radius:6px;border:1px solid var(--line)}
 .gd .free{color:var(--gold2);font-weight:700;font-size:12px;letter-spacing:.08em}
 .footer{text-align:center;padding:30px 12px 40px;color:#8f9bb0;font-size:14px;border-top:1px solid #1d2a40;margin-top:20px}
+@media(min-width:821px){.cbody{grid-template-columns:minmax(300px,440px) 1fr}}
 @media(max-width:820px){.navlinks{display:none}.cbody{grid-template-columns:1fr}.keygrid{grid-template-columns:1fr}.card summary{flex-wrap:wrap}.zb{order:5}.tg{order:6}.ttl{flex-basis:calc(100% - 60px)}.hero{padding-top:44px}.card summary::after{margin-left:0}}
 @media print{
  body{background:#fff;color:#111;font-size:11pt}.top,.actions,.tabs,.quick,.hintline,.walk,.tools,.mapbox .maptip,.chips,.showmap,.footer,#mapwrap .chips,.noprint{display:none!important}
