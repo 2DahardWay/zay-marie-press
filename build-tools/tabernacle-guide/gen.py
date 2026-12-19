@@ -33,78 +33,36 @@ def hs(i,x,y,name):
             '<circle class="hit" cx="%d" cy="%d" r="22" fill="transparent"/><circle class="dot" cx="%d" cy="%d" r="14"/>'
             '<text x="%d" y="%d" text-anchor="middle" dominant-baseline="central">%d</text></g>')%(i,i,E(name),i,E(name),x,y,x,y,x,y,i)
 N={i[0]:i[1] for i in ITEMS}
-def plan():
+def plan(base=''):
+    S=780/1536.0
+    A=lambda x,y:(round(x*S),round(y*S))
     s=[]
-    ps=svgs
-    s.append('<rect x="0" y="0" width="1060" height="500" fill="url(#gBg)"/>')
-    s.append('<text x="50" y="22" font-size="12" fill="#c4cad4" font-family="Arial" letter-spacing="2">EAST \u2014 ENTRANCE</text><text x="810" y="22" text-anchor="end" font-size="12" fill="#c4cad4" font-family="Arial" letter-spacing="2">WEST \u2014 TOWARD THE SANCTUARY</text>')
-    # court floor with soft light
-    s.append('<defs><linearGradient id="gSand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3d5e"/><stop offset=".5" stop-color="#223250"/><stop offset="1" stop-color="#18243d"/></linearGradient><radialGradient id="gLight" cx=".92" cy=".35" r=".6"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".30"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>')
-    s.append('<rect x="50" y="40" width="760" height="370" fill="url(#gSand)"/><rect x="50" y="40" width="760" height="370" fill="url(#gLight)"/>')
-    # 0 whole
-    s.append('<g class="part" data-id="0"><rect x="42" y="30" width="776" height="414" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="3 7" pointer-events="stroke"/></g>')
-    # 2 fence: curtain faces on the near (south) and side edges, pillars standing upright
-    f=['<g class="part" data-id="2">']
-    f.append('<rect x="50" y="410" width="760" height="32" fill="url(#gLinen)"/><rect x="50" y="410" width="760" height="32" fill="url(#pWeave)"/>'+ps.folds(50,410,760,32,76,.17))
-    f.append('<rect x="50" y="36" width="760" height="6" fill="url(#gLinen)"/><rect x="46" y="40" width="8" height="372" fill="url(#gLinen)"/><rect x="806" y="40" width="8" height="372" fill="url(#gLinen)"/>')
-    f.append('<rect x="48" y="407" width="764" height="5" rx="2" fill="url(#gSilverH)"/>')
-    for x in range(50,811,38): f.append(ps.pillar(x,396,444,9))
-    for y in range(78,412,38): f.append('<circle cx="50" cy="%d" r="4.5" fill="url(#gBrass)" stroke="#4a2509" stroke-width=".8"/><circle cx="810" cy="%d" r="4.5" fill="url(#gBrass)" stroke="#4a2509" stroke-width=".8"/>'%(y,y))
-    for x in range(88,811,38): f.append('<circle cx="%d" cy="39" r="4.5" fill="url(#gBrass)" stroke="#4a2509" stroke-width=".8"/>'%x)
-    f.append('</g>');s.append(''.join(f))
-    # 1 gate (east): upright posts, woven curtain, shadow
-    gt=['<g class="part" data-id="1">']
-    for k,c in enumerate(('gBlue','gPurple','gScarlet','gLinen')): gt.append('<rect x="42" y="%d" width="16" height="38" fill="url(#%s)"/><rect x="42" y="%d" width="16" height="38" fill="url(#pWeave)"/>'%(154+k*38,c,154+k*38))
-    gt.append(ps.folds(42,154,16,152,10,.22))
-    for y in (148,306): gt.append(ps.pillar(50,y-6,y+6,12,False)+'<circle cx="50" cy="%d" r="7" fill="url(#gBrass)" stroke="#4a2509"/>'%y)
-    gt.append('</g>');s.append(''.join(gt))
-    # 3 altar: box with glowing fire and smoke
-    s.append('<g class="part" data-id="3"><circle cx="210" cy="230" r="46" fill="url(#rHalo)" opacity=".75"/>'
-      '<rect x="188" y="226" width="44" height="30" fill="url(#gBrassH)" stroke="#4a2509" stroke-width="1.2" filter="url(#fShadow)"/>'
-      '<rect x="188" y="226" width="44" height="30" fill="url(#pGrain)" opacity=".2"/>'+''.join('<line x1="%d" y1="230" x2="%d" y2="253" stroke="#2a1306" stroke-width="1"/>'%(194+i*8,194+i*8) for i in range(5))+
-      '<path d="M184 207 h52 l-4 19 h-44z" fill="url(#gBrassV)" stroke="#4a2509" stroke-width="1.2"/>'
-      '<ellipse cx="210" cy="212" rx="22" ry="6" fill="url(#rCoal)"/>'
-      '<path d="M184 207 l-3 -9 l7 8z M236 207 l3 -9 l-7 8z" fill="url(#gBrassV)" stroke="#4a2509" stroke-width=".8"/>'
-      +ps.drop(200,213,1.5)+ps.drop(210,211,2.0)+ps.drop(220,213,1.5)+
-      '<g fill="none" stroke="#d6deea" stroke-linecap="round" opacity=".55" filter="url(#fSoft)"><path d="M206 196 q-10 -12 2 -22 q10 -8 -2 -18" stroke-width="5"/><path d="M216 196 q10 -10 -1 -20" stroke-width="4"/></g>'
-      '<rect x="168" y="238" width="84" height="4" rx="2" fill="url(#gWoodH)"/></g>')
-    # 4 offerings
-    s.append('<g class="part" data-id="4">'+ps.drop(178,286,1.0)+'<rect x="170" y="288" width="16" height="10" fill="url(#gBrassH)"/><path d="M196 298 q-2 -14 8 -16" stroke="#e6c35a" stroke-width="2.4" fill="none"/><ellipse cx="214" cy="292" rx="8" ry="5" fill="#d9a65a" stroke="#8a5a1c"/><ellipse cx="230" cy="292" rx="8" ry="5" fill="#c9923f" stroke="#8a5a1c"/><ellipse cx="246" cy="292" rx="9" ry="5.5" fill="#f1ead5"/></g>')
-    # 5 laver
-    s.append('<g class="part" data-id="5"><ellipse cx="352" cy="240" rx="26" ry="9" fill="#000" opacity=".45" filter="url(#fSoft)"/><circle cx="350" cy="230" r="19" fill="url(#gBrassH)" stroke="#4a2509" stroke-width="1.6" filter="url(#fShadow)"/><circle cx="350" cy="230" r="14" fill="url(#gWater)"/><ellipse cx="344" cy="225" rx="7" ry="3" fill="#fff" opacity=".55"/><path d="M340 233 q8 -3 16 0" stroke="#fff" stroke-opacity=".7" fill="none"/></g>')
-    # 6 coverings: four layers rolled back along the north side of the tent
-    s.append('<g class="part" data-id="6">'
-      '<path d="M556 186 h236 l-8 -10 h-228z" fill="#4f5b52" filter="url(#fShadow)"/><path d="M552 176 h244 l-8 -10 h-228z" fill="url(#gScarlet)"/><path d="M548 166 h252 l-8 -10 h-236z" fill="#3a3a40"/><path d="M544 156 h260 l-8 -10 h-244z" fill="url(#gBlue)"/>'
-      '<path d="M544 156 h260 l-8 -10 h-244z" fill="url(#pWeave)"/>'
-      '<rect x="560" y="192" width="228" height="76" fill="none" stroke="url(#gGold)" stroke-width="3"/></g>')
-    # tent interior floor
-    s.append('<rect x="563" y="195" width="146" height="70" fill="#3a2f12"/><rect x="563" y="195" width="146" height="70" fill="url(#gGoldH)" opacity=".22"/><rect x="715" y="195" width="70" height="70" fill="#4a3a12"/>')
-    s.append('<g class="part" data-id="7"><rect x="563" y="195" width="146" height="70" fill="#ffe08a" opacity=".05"/>'
-      '<rect x="560" y="268" width="228" height="30" fill="url(#gGoldH)" filter="url(#fShadow)"/><rect x="560" y="268" width="228" height="30" fill="url(#pGrain)" opacity=".25"/>'+''.join('<rect x="%d" y="268" width="1.6" height="30" fill="#6b4d0a" opacity=".7"/>'%(560+i*19) for i in range(1,12))+
-      ''.join('<rect x="%d" y="294" width="17" height="7" rx="1.5" fill="url(#gSilverH)" stroke="#586072" stroke-width=".6"/>'%(561+i*19) for i in range(12))+'</g>')
-    # 8 candlestick
-    cd='<g class="part" data-id="8"><circle cx="612" cy="210" r="30" fill="url(#rHalo)" opacity=".6"/><rect x="590" y="208" width="44" height="4" rx="2" fill="url(#gGoldH)"/><path d="M612 210 q-18 -2 -20 -14 M612 210 q18 -2 20 -14 M612 210 q-10 -2 -11 -9 M612 210 q10 -2 11 -9" fill="none" stroke="url(#gGold)" stroke-width="2.4"/>'
-    cd+=''.join(ps.drop(x,196,.8) for x in (592,601,612,623,632))+'</g>';s.append(cd)
-    s.append('<g class="part" data-id="9"><rect x="594" y="242" width="40" height="20" rx="2" fill="url(#gGoldV)" stroke="#6b4d0a" filter="url(#fShadow)"/>'+''.join('<rect x="%d" y="%d" width="15" height="6" rx="1.5" fill="#d9a65a" stroke="#8a5a1c" stroke-width=".5"/>'%(598+sx*18,246+y*6) for sx in (0,1) for y in (0,1))+'</g>')
-    s.append('<g class="part" data-id="10"><circle cx="683" cy="230" r="26" fill="url(#rHalo)" opacity=".5"/><rect x="672" y="219" width="22" height="22" fill="url(#gGoldH)" stroke="#6b4d0a" stroke-width="1.5" filter="url(#fShadow)"/><ellipse cx="683" cy="230" rx="7" ry="7" fill="url(#rCoal)"/><g fill="none" stroke="#e1e6f0" stroke-linecap="round" opacity=".5" filter="url(#fSoft)"><path d="M683 220 q-7 -9 0 -16" stroke-width="3.4"/></g></g>')
-    # 11 vail
-    s.append('<g class="part" data-id="11">'+''.join('<rect x="708" y="%d" width="9" height="19" fill="url(#%s)"/>'%(192+k*19,c) for k,c in enumerate(('gBlue','gPurple','gScarlet','gLinen')))+'<rect x="708" y="192" width="9" height="76" fill="url(#pWeave)"/><rect x="706" y="190" width="13" height="3" fill="url(#gGoldH)"/></g>')
-    s.append('<g class="part" data-id="12"><rect x="717" y="196" width="68" height="68" fill="none" stroke="#e8c547" stroke-width="2" stroke-dasharray="6 4"/><rect x="717" y="196" width="68" height="68" fill="url(#rHalo)" opacity=".28"/></g>')
-    s.append('<g class="part" data-id="13"><rect x="730" y="224" width="38" height="22" rx="2" fill="url(#gGoldH)" stroke="#6b4d0a" stroke-width="1.5" filter="url(#fShadow)"/><rect x="726" y="233" width="46" height="3" fill="url(#gWoodH)"/></g>')
-    s.append('<g class="part" data-id="14"><rect x="728" y="214" width="42" height="9" rx="2" fill="url(#gGoldV)" stroke="#6b4d0a"/><path d="M730 212 q8 -12 18 -2 M768 212 q-8 -12 -18 -2" fill="url(#gGoldH)" stroke="#6b4d0a" stroke-width=".8"/><circle cx="749" cy="208" r="9" fill="url(#rSky)"/></g>')
-    s.append('<g class="part" data-id="15"><g filter="url(#fGlow)"><circle cx="722" cy="150" r="17" fill="url(#rCloud)"/><circle cx="746" cy="140" r="22" fill="url(#rCloud)"/><circle cx="772" cy="150" r="16" fill="url(#rCloud)"/><circle cx="740" cy="160" r="16" fill="url(#rCloud)"/></g><path d="M748 196 C736 184 744 176 748 164 C752 176 762 184 748 196z" fill="url(#rFire)" filter="url(#fGlow)"/><circle cx="748" cy="150" r="46" fill="url(#rHalo)" opacity=".5"/></g>')
-    s.append('<text x="430" y="62" text-anchor="middle" font-size="13" fill="#d28a4a" font-family="Arial" letter-spacing="3">OUTER COURT \u00b7 100 \u00d7 50 CUBITS</text>')
-    s.append('<text x="636" y="330" text-anchor="middle" font-size="11" fill="#e8c547" font-family="Arial" letter-spacing="2">HOLY PLACE</text><text x="750" y="330" text-anchor="middle" font-size="11" fill="#e8c547" font-family="Arial" letter-spacing="2">MOST HOLY</text>')
-    pos={0:(62,56),1:(24,230),2:(430,40),3:(150,196),4:(212,320),5:(350,196),6:(640,166),7:(600,284),8:(612,200),9:(612,252),10:(683,205),
-         11:(712,180),12:(750,348),13:(748,260),14:(748,205),15:(748,120)}
-    for i,(x,y) in pos.items(): s.append(hs(i,x,y,N[i]))
-    # priest inset
-    s.append('<rect x="840" y="40" width="200" height="400" rx="8" fill="#14223a" stroke="#32435f"/><text x="940" y="62" text-anchor="middle" font-size="12" fill="#e8c547" font-family="Arial" letter-spacing="2">THE HIGH PRIEST</text>')
-    s.append('<g transform="translate(845 74) scale(.95)">'+svgs.figure_body(None)+
-      ''.join('<rect class="part gar" data-id="%d" x="%d" y="%d" width="%d" height="%d" rx="4" fill="transparent"/>'%(i,*r) for i,r in
-        {17:(78,8,44,28),18:(58,60,84,20),19:(78,84,44,44),21:(62,141,76,16),20:(50,200,100,18),16:(52,222,96,26),22:(138,150,36,44)}.items())+'</g>')
-    for i,(x,y) in {17:(944,92),18:(910,140),19:(940,200),21:(940,230),20:(940,274),16:(940,316),22:(1005,246)}.items(): s.append(hs(i,x,y,N[i]))
-    return '<svg id="plan" viewBox="0 0 1060 460" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive floor plan of the tabernacle court and the high priest. Numbered points open the matching card below.">'+''.join(s)+'</svg>'
+    s.append('<defs><radialGradient id="gGlory" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".55" stop-color="#ffe9a0" stop-opacity=".30"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>')
+    s.append('<rect x="0" y="0" width="1100" height="530" fill="#0f1c33"/>')
+    s.append('<image href="%sassets/tabernacle-plan-photo.webp" x="0" y="0" width="780" height="520" preserveAspectRatio="xMidYMid slice"/>'%base)
+    s.append('<text x="14" y="22" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="Arial" letter-spacing="2">EAST \u2014 ENTRANCE</text><text x="766" y="22" text-anchor="end" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="Arial" letter-spacing="2">WEST \u2014 TOWARD THE SANCTUARY</text>')
+    # glory glow over the tent (item 15): a light overlay, not part of the photograph
+    gx,gy=A(1130,300)
+    s.append('<ellipse cx="%d" cy="%d" rx="70" ry="42" fill="url(#gGlory)" pointer-events="none"/>'%(gx,gy-14))
+    # clickable regions (transparent in the photograph, lit when selected)
+    R=lambda i,x,y,w,h,r=10:'<rect class="part gar" data-id="%d" x="%d" y="%d" width="%d" height="%d" rx="%d" fill="transparent"/>'%(i,*A(x,y),round(w*S),round(h*S),r)
+    s.append('<rect class="part gar" data-id="0" x="%d" y="%d" width="%d" height="%d" rx="6" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="3 7" pointer-events="stroke"/>'%(*A(20,225),round(1500*S),round(540*S)))
+    s.append(R(1,40,330,130,260));s.append(R(3,320,350,200,190));s.append(R(5,615,400,110,110))
+    s.append(R(6,820,285,590,70));s.append(R(7,835,330,570,235));s.append(R(11,1100,320,90,170,6))
+    s.append(R(12,1175,330,230,200));s.append(R(13,1190,360,120,120,6));s.append(R(15,1130,205,240,110,40))
+    pos={0:(40,225),1:(75,470),2:(560,268),3:(415,440),4:(335,575),5:(668,458),6:(905,318),7:(1010,545),8:(960,468),9:(965,372),10:(1058,440),
+         11:(1138,420),12:(1330,470),13:(1235,448),14:(1238,392),15:(1130,262)}
+    for i,(x,y) in pos.items(): s.append(hs(i,*A(x,y),N[i]))
+    # priest panel
+    s.append('<rect x="798" y="6" width="296" height="518" rx="8" fill="#14223a" stroke="#32435f"/><text x="946" y="28" text-anchor="middle" font-size="12" fill="#e8c547" font-family="Arial" letter-spacing="2">THE HIGH PRIEST</text>')
+    s.append('<image href="%sassets/tabernacle-photo-21-high-priest.webp" x="810" y="40" width="272" height="408" preserveAspectRatio="xMidYMid slice"/>'%base)
+    P=272/1024.0
+    Pt=lambda x,y:(round(810+x*P),round(40+y*P))
+    for i,(x,y,w,h) in {17:(470,60,200,70),18:(600,240,170,110),19:(490,350,200,200),21:(410,540,300,90),20:(330,1200,490,130),16:(270,380,150,300),22:(255,950,130,230)}.items():
+        s.append('<rect class="part gar" data-id="%d" x="%d" y="%d" width="%d" height="%d" rx="6" fill="transparent"/>'%(i,*Pt(x,y),round(w*P),round(h*P)))
+    for i,(x,y) in {17:(545,100),18:(690,300),19:(585,455),21:(520,588),20:(580,1265),16:(330,470),22:(300,1030)}.items(): s.append(hs(i,*Pt(x,y),N[i]))
+    s.append('<text x="946" y="470" text-anchor="middle" font-size="11" fill="#c4cad4" font-family="Arial">Aerial view and portrait: AI-generated</text><text x="946" y="488" text-anchor="middle" font-size="11" fill="#c4cad4" font-family="Arial">artist\u2019s renderings; not to scale.</text>')
+    return '<svg id="plan" viewBox="0 0 1100 530" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive floor plan of the tabernacle court and the high priest. Numbered points open the matching card below.">'+''.join(s)+'</svg>'
 
 def zone_of(i): return [x for x in ITEMS if x[0]==i][0][2]
 SLUG={"0": "tabernacle", "1": "gate", "2": "court-fence", "3": "brazen-altar", "4": "offerings", "5": "laver", "6": "coverings-boards", "7": "holy-place", "8": "lampstand", "9": "shewbread-table", "10": "incense-altar", "11": "vail", "12": "most-holy-place", "13": "ark-contents", "14": "mercy-seat", "15": "cloud-fire", "16": "priest-linen", "17": "mitre-plate", "18": "ephod-stones", "19": "breastplate", "20": "robe-hem", "21": "high-priest", "22": "censer"}
