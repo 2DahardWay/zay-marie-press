@@ -47,10 +47,10 @@ def plan(base=''):
     # clickable regions (transparent in the photograph, lit when selected)
     R=lambda i,x,y,w,h,r=10:'<rect class="part gar" data-id="%d" x="%d" y="%d" width="%d" height="%d" rx="%d" fill="transparent"/>'%(i,*A(x,y),round(w*S),round(h*S),r)
     s.append('<rect class="part gar" data-id="0" x="%d" y="%d" width="%d" height="%d" rx="6" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="3 7" pointer-events="stroke"/>'%(*A(20,225),round(1500*S),round(540*S)))
-    s.append(R(1,40,330,130,260));s.append(R(3,320,350,200,190));s.append(R(5,615,400,110,110))
+    s.append(R(1,40,330,130,260));s.append(R(3,320,350,200,190));s.append(R(4,365,370,100,70,12));s.append(R(5,615,400,110,110))
     s.append(R(6,820,285,590,70));s.append(R(7,835,330,570,235));s.append(R(11,1100,320,90,170,6))
     s.append(R(12,1175,330,230,200));s.append(R(13,1190,360,120,120,6));s.append(R(15,1130,205,240,110,40))
-    pos={0:(40,225),1:(75,470),2:(560,268),3:(415,440),4:(335,575),5:(668,458),6:(905,318),7:(1010,545),8:(960,468),9:(965,372),10:(1058,440),
+    pos={0:(40,225),1:(75,470),2:(560,268),3:(405,510),4:(418,408),5:(668,458),6:(905,318),7:(1010,545),8:(960,468),9:(965,372),10:(1058,440),
          11:(1138,420),12:(1330,470),13:(1235,448),14:(1238,392),15:(1130,262)}
     for i,(x,y) in pos.items(): s.append(hs(i,*A(x,y),N[i]))
     # priest panel
